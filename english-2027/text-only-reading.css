@@ -1,0 +1,5 @@
+/* Knowledge reader: no inline raster images, SVG illustrations, embedded scans or PDF viewers. Source files stay on disk. */
+#computerSpecialView :is(img,picture,canvas,object,embed,iframe,video,svg){display:none!important;}
+#computerSpecialView, #computerSpecialView * {background-image:none!important;}
+
+.r9-writing-block{border-top:1px solid #e5ece8;padding:14px 0}.r9-writing-block h6,.adv-card .sentence-merged-case h6{font-size:16px;color:#245e50;margin:0 0 6px}.r9-writing-block .bc-pair{margin-top:8px}.r9-writing-block .bc-source-line{margin:7px 0;line-height:1.75;overflow-wrap:anywhere}.adv-card .sentence-merged-case details[open] .adv-text{margin-top:12px;color:#a92535}.adv-card .sentence-merged-case details{margin-top:8px}

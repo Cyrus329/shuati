@@ -1,0 +1,3374 @@
+[
+  {
+    "id": "1.1.1",
+    "title": "1.1.1　计算技术的发展",
+    "source": "主教材印刷第2—3页",
+    "blankCount": 8,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "1.1.1"
+    ]
+  },
+  {
+    "id": "1.1.2",
+    "title": "1.1.2　现代计算技术基础",
+    "source": "主教材印刷第3—6页",
+    "blankCount": 6,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "1.1.2"
+    ]
+  },
+  {
+    "id": "1.1.3",
+    "title": "1.1.3　计算机的分类",
+    "source": "主教材印刷第6—8页",
+    "blankCount": 2,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "1.1.3"
+    ]
+  },
+  {
+    "id": "1.1.4",
+    "title": "1.1.4　拓展：量子计算机",
+    "source": "主教材印刷第8—10页",
+    "blankCount": 2,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "1.1.4"
+    ]
+  },
+  {
+    "id": "1.2.1",
+    "title": "1.2.1　计算机的硬件系统",
+    "source": "主教材印刷第11—14页",
+    "blankCount": 5,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "1.2.1"
+    ]
+  },
+  {
+    "id": "1.2.2",
+    "title": "1.2.2　计算机的软件系统",
+    "source": "主教材印刷第14—17页",
+    "blankCount": 2,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "1.2.2-lab",
+      "1.2.2"
+    ]
+  },
+  {
+    "id": "1.2.3",
+    "title": "1.2.3　计算机的基本工作原理",
+    "source": "主教材印刷第17—21页",
+    "blankCount": 3,
+    "labCount": 0,
+    "imageCount": 2,
+    "studyKeys": [
+      "1.2.3"
+    ]
+  },
+  {
+    "id": "1.2.4",
+    "title": "1.2.4　拓展：AIGC生成内容",
+    "source": "主教材印刷第21—25页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "1.2.4-lab",
+      "1.2.4"
+    ]
+  },
+  {
+    "id": "1.3.1",
+    "title": "1.3.1　主机系统",
+    "source": "主教材印刷第25—30页",
+    "blankCount": 3,
+    "labCount": 1,
+    "imageCount": 2,
+    "studyKeys": [
+      "1.3.1-lab",
+      "1.3.1"
+    ]
+  },
+  {
+    "id": "1.3.2",
+    "title": "1.3.2　总线与接口",
+    "source": "主教材印刷第30—33页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "1.3.2"
+    ]
+  },
+  {
+    "id": "1.3.3",
+    "title": "1.3.3　输入输出设备",
+    "source": "主教材印刷第33—35页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "1.3.3-lab",
+      "1.3.3"
+    ]
+  },
+  {
+    "id": "1.4.1",
+    "title": "1.4.1　操作系统基础知识",
+    "source": "主教材印刷第35—39页",
+    "blankCount": 5,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "1.4.1"
+    ]
+  },
+  {
+    "id": "1.4.2",
+    "title": "1.4.2　Windows：文件与文件夹",
+    "source": "主教材印刷第39—40、43—44页",
+    "blankCount": 3,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "1.4.2-lab",
+      "1.4.2"
+    ]
+  },
+  {
+    "id": "1.4.2b",
+    "title": "1.4.2b　Windows：程序、进程与线程",
+    "source": "主教材印刷第40—43页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "1.4.2b-lab",
+      "1.4.2b"
+    ]
+  },
+  {
+    "id": "1.4.2c",
+    "title": "1.4.2c　Windows：磁盘与格式化",
+    "source": "主教材印刷第44—46页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "1.4.2c-lab",
+      "1.4.2c"
+    ]
+  },
+  {
+    "id": "1.4.2d",
+    "title": "1.4.2d　Windows：系统设置与常用工具",
+    "source": "主教材印刷第47—50页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "1.4.2d-lab",
+      "1.4.2d"
+    ]
+  },
+  {
+    "id": "1.4.3",
+    "title": "1.4.3　云服务",
+    "source": "主教材印刷第50—52页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "1.4.3-lab",
+      "1.4.3"
+    ]
+  },
+  {
+    "id": "2.1",
+    "title": "2.1　引言：信息、数据与编码",
+    "source": "主教材印刷第55—56页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "2.1"
+    ]
+  },
+  {
+    "id": "2.2.1",
+    "title": "2.2.1　数制的基本概念",
+    "source": "主教材印刷第57—58页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "2.2.1"
+    ]
+  },
+  {
+    "id": "2.2.2a",
+    "title": "2.2.2a　数制转换：十进制与其他进制",
+    "source": "主教材印刷第58—60页",
+    "blankCount": 3,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "2.2.2a-lab",
+      "2.2.2a"
+    ]
+  },
+  {
+    "id": "2.2.2b",
+    "title": "2.2.2b　二、八、十六进制直接转换",
+    "source": "主教材印刷第60—61页",
+    "blankCount": 2,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "2.2.2b-lab",
+      "2.2.2b"
+    ]
+  },
+  {
+    "id": "2.2.3",
+    "title": "2.2.3　拓展：Python实现数制转换",
+    "source": "主教材印刷第61—63页",
+    "blankCount": 0,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "2.2.3-lab",
+      "2.2.3"
+    ]
+  },
+  {
+    "id": "2.3.1a",
+    "title": "2.3.1a　机器数、真值、原码、反码、补码",
+    "source": "主教材印刷第63—66页",
+    "blankCount": 2,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "2.3.1a"
+    ]
+  },
+  {
+    "id": "2.3.1b",
+    "title": "2.3.1b　定点数与浮点数",
+    "source": "主教材印刷第66—67页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "2.3.1b"
+    ]
+  },
+  {
+    "id": "2.3.2a",
+    "title": "2.3.2a　二进制算术运算",
+    "source": "主教材印刷第67—68页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "2.3.2a"
+    ]
+  },
+  {
+    "id": "2.3.2b",
+    "title": "2.3.2b　逻辑运算与真值表",
+    "source": "主教材印刷第68—70页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "2.3.2b"
+    ]
+  },
+  {
+    "id": "2.4.1",
+    "title": "2.4.1　西文字符编码：ASCII与EBCDIC",
+    "source": "主教材印刷第70—72页",
+    "blankCount": 2,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "2.4.1-lab",
+      "2.4.1"
+    ]
+  },
+  {
+    "id": "2.4.2a",
+    "title": "2.4.2a　汉字的输入、交换和机内表示",
+    "source": "主教材印刷第72—74页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "2.4.2a"
+    ]
+  },
+  {
+    "id": "2.4.2b",
+    "title": "2.4.2b　字形码、点阵字库与矢量字形",
+    "source": "主教材印刷第74—75页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "2.4.2b"
+    ]
+  },
+  {
+    "id": "2.4.2c",
+    "title": "2.4.2c　Unicode与字符编码转换",
+    "source": "主教材印刷第75—76页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "2.4.2c-lab",
+      "2.4.2c"
+    ]
+  },
+  {
+    "id": "2.4.3",
+    "title": "2.4.3　拓展：Python字符分类统计",
+    "source": "主教材印刷第76页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "2.4.3"
+    ]
+  },
+  {
+    "id": "2.5.1a",
+    "title": "2.5.1a　声音的基本概念与数字化",
+    "source": "主教材印刷第77—78页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "2.5.1a"
+    ]
+  },
+  {
+    "id": "2.5.1b",
+    "title": "2.5.1b　音频技术指标、容量与文件格式",
+    "source": "主教材印刷第78—80页",
+    "blankCount": 3,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "2.5.1b"
+    ]
+  },
+  {
+    "id": "2.5.2a",
+    "title": "2.5.2a　图形与图像、数字化与色深",
+    "source": "主教材印刷第80—82页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "2.5.2a-lab",
+      "2.5.2a"
+    ]
+  },
+  {
+    "id": "2.5.2b",
+    "title": "2.5.2b　图形图像文件格式",
+    "source": "主教材印刷第82—83页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "2.5.2b"
+    ]
+  },
+  {
+    "id": "2.5.3",
+    "title": "2.5.3　拓展：Python图像文件处理",
+    "source": "主教材印刷第83—86页",
+    "blankCount": 0,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "2.5.3-lab",
+      "2.5.3"
+    ]
+  },
+  {
+    "id": "2.6.1",
+    "title": "2.6.1　一维条码、EAN、ISBN、ISSN与校验位",
+    "source": "主教材印刷第86—89页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "2.6.1"
+    ]
+  },
+  {
+    "id": "2.6.2",
+    "title": "2.6.2　二维条码与QR码结构",
+    "source": "主教材印刷第89—91页",
+    "blankCount": 2,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "2.6.2"
+    ]
+  },
+  {
+    "id": "2.6.3",
+    "title": "2.6.3　拓展：Python生成条码与二维码",
+    "source": "主教材印刷第91—92页",
+    "blankCount": 0,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "2.6.3-lab",
+      "2.6.3"
+    ]
+  },
+  {
+    "id": "2.7.1",
+    "title": "2.7.1　数据压缩的概念与评价指标",
+    "source": "主教材印刷第92—93页",
+    "blankCount": 4,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "2.7.1"
+    ]
+  },
+  {
+    "id": "2.7.2",
+    "title": "2.7.2　无损、有损压缩与JPEG、MPEG标准",
+    "source": "主教材印刷第93—96页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "2.7.2-lab",
+      "2.7.2"
+    ]
+  },
+  {
+    "id": "2.7.3",
+    "title": "2.7.3　拓展：Python实现文本与图像压缩",
+    "source": "主教材印刷第96—99页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "2.7.3"
+    ]
+  },
+  {
+    "id": "3.1.1a",
+    "title": "3.1.1a　程序与IPO运行模式",
+    "source": "主教材印刷第102—103页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "3.1.1a"
+    ]
+  },
+  {
+    "id": "3.1.1b",
+    "title": "3.1.1b　程序设计语言及翻译方式",
+    "source": "主教材印刷第103—106页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "3.1.1b"
+    ]
+  },
+  {
+    "id": "3.1.2",
+    "title": "3.1.2　Python特点、运行方式及编码规则",
+    "source": "主教材印刷第106—107页",
+    "blankCount": 3,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "3.1.2"
+    ]
+  },
+  {
+    "id": "3.1.3",
+    "title": "3.1.3　IDLE、Anaconda与Spyder",
+    "source": "主教材印刷第107—110页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "3.1.3-lab",
+      "3.1.3"
+    ]
+  },
+  {
+    "id": "3.1.4",
+    "title": "3.1.4　拓展：第三方库的安装与导入",
+    "source": "主教材印刷第110—111页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "3.1.4"
+    ]
+  },
+  {
+    "id": "3.2.1",
+    "title": "3.2.1　变量、标识符及常用数据类型",
+    "source": "主教材印刷第111—112页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "3.2.1"
+    ]
+  },
+  {
+    "id": "3.2.2a",
+    "title": "3.2.2a　算术、赋值运算符及表达式",
+    "source": "主教材印刷第112—115页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "3.2.2a-lab",
+      "3.2.2a"
+    ]
+  },
+  {
+    "id": "3.2.2b",
+    "title": "3.2.2b　字符串与列表：连接、索引、切片",
+    "source": "主教材印刷第113—114页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "3.2.2b"
+    ]
+  },
+  {
+    "id": "3.2.2c",
+    "title": "3.2.2c　关系与逻辑表达式",
+    "source": "主教材印刷第113—115页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "3.2.2c"
+    ]
+  },
+  {
+    "id": "3.2.2d",
+    "title": "3.2.2d　常用内置函数与math库",
+    "source": "主教材印刷第115—116页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "3.2.2d"
+    ]
+  },
+  {
+    "id": "3.2.3",
+    "title": "3.2.3　输入、输出与格式控制",
+    "source": "主教材印刷第117—118页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "3.2.3"
+    ]
+  },
+  {
+    "id": "3.2.4",
+    "title": "3.2.4　拓展：设计字符贺卡",
+    "source": "主教材印刷第118—119页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "3.2.4"
+    ]
+  },
+  {
+    "id": "3.3.1",
+    "title": "3.3.1　结构化程序设计：顺序结构",
+    "source": "主教材印刷第119页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "3.3.1-lab",
+      "3.3.1"
+    ]
+  },
+  {
+    "id": "3.3.2",
+    "title": "3.3.2　选择结构：if、elif、else",
+    "source": "主教材印刷第120—122页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 2,
+    "studyKeys": [
+      "3.3.2-lab",
+      "3.3.2"
+    ]
+  },
+  {
+    "id": "3.3.3a",
+    "title": "3.3.3a　for循环与range序列",
+    "source": "主教材印刷第122—124页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "3.3.3a-lab",
+      "3.3.3a"
+    ]
+  },
+  {
+    "id": "3.3.3b",
+    "title": "3.3.3b　while循环与循环条件",
+    "source": "主教材印刷第124—126页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "3.3.3b-lab",
+      "3.3.3b"
+    ]
+  },
+  {
+    "id": "3.3.3c",
+    "title": "3.3.3c　break、continue、pass及循环else",
+    "source": "主教材印刷第126—127页",
+    "blankCount": 2,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "3.3.3c"
+    ]
+  },
+  {
+    "id": "3.3.4",
+    "title": "3.3.4　拓展：计算机破案与枚举",
+    "source": "主教材印刷第127页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "3.3.4"
+    ]
+  },
+  {
+    "id": "3.4.1a",
+    "title": "3.4.1a　函数定义：参数、函数体、返回值",
+    "source": "主教材印刷第127—130页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "3.4.1a-lab",
+      "3.4.1a"
+    ]
+  },
+  {
+    "id": "3.4.1b",
+    "title": "3.4.1b　函数调用及位置、关键字参数",
+    "source": "主教材印刷第130—133页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "3.4.1b-lab",
+      "3.4.1b"
+    ]
+  },
+  {
+    "id": "3.4.2",
+    "title": "3.4.2　拓展：字母移位加密与解密",
+    "source": "主教材印刷第133—134页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "3.4.2"
+    ]
+  },
+  {
+    "id": "3.5.1a",
+    "title": "3.5.1a　可视化流程及NumPy数组",
+    "source": "主教材印刷第134—137页",
+    "blankCount": 0,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "3.5.1a-lab",
+      "3.5.1a"
+    ]
+  },
+  {
+    "id": "3.5.1b",
+    "title": "3.5.1b　Matplotlib绘图区域、图形与修饰参数",
+    "source": "主教材印刷第137—139页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "3.5.1b"
+    ]
+  },
+  {
+    "id": "3.5.1c",
+    "title": "3.5.1c　图形标签及中文字体",
+    "source": "主教材印刷第139—141页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "3.5.1c"
+    ]
+  },
+  {
+    "id": "3.5.2",
+    "title": "3.5.2　统计图、函数图与艺术图",
+    "source": "主教材印刷第141—144页",
+    "blankCount": 0,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "3.5.2-lab",
+      "3.5.2"
+    ]
+  },
+  {
+    "id": "3.5.3",
+    "title": "3.5.3　拓展：图解方程组",
+    "source": "主教材印刷第144—146页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "3.5.3"
+    ]
+  },
+  {
+    "id": "4.1.1a",
+    "title": "4.1.1a　计算思维与问题抽象",
+    "source": "主教材印刷第149—150页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "4.1.1a"
+    ]
+  },
+  {
+    "id": "4.1.1b",
+    "title": "4.1.1b　自动化：从数学模型到程序",
+    "source": "主教材印刷第150—151页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "4.1.1b"
+    ]
+  },
+  {
+    "id": "4.1.2",
+    "title": "4.1.2　问题求解的五个基本步骤",
+    "source": "主教材印刷第152—153页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "4.1.2"
+    ]
+  },
+  {
+    "id": "4.2.1a",
+    "title": "4.2.1a　算法定义、圆周率计算史与级数法",
+    "source": "主教材印刷第153—155页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "4.2.1a"
+    ]
+  },
+  {
+    "id": "4.2.1b",
+    "title": "4.2.1b　算法的两个要素和控制结构",
+    "source": "主教材印刷第155页",
+    "blankCount": 2,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "4.2.1b"
+    ]
+  },
+  {
+    "id": "4.2.1c",
+    "title": "4.2.1c　算法的五个特性",
+    "source": "主教材印刷第155—156页",
+    "blankCount": 2,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "4.2.1c"
+    ]
+  },
+  {
+    "id": "4.2.1d",
+    "title": "4.2.1d　时间复杂度与空间复杂度",
+    "source": "主教材印刷第156—157页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "4.2.1d-lab",
+      "4.2.1d"
+    ]
+  },
+  {
+    "id": "4.2.2a",
+    "title": "4.2.2a　算法表示：自然语言与流程图",
+    "source": "主教材印刷第157—158页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "4.2.2a"
+    ]
+  },
+  {
+    "id": "4.2.2b",
+    "title": "4.2.2b　伪代码与计算机语言",
+    "source": "主教材印刷第158—159页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "4.2.2b"
+    ]
+  },
+  {
+    "id": "4.2.3",
+    "title": "4.2.3　拓展：蒙特卡罗法估算圆周率",
+    "source": "主教材印刷第159—161页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "4.2.3"
+    ]
+  },
+  {
+    "id": "4.3.1",
+    "title": "4.3.1　遍历求最大值与最小值",
+    "source": "主教材印刷第161—162页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "4.3.1"
+    ]
+  },
+  {
+    "id": "4.3.2",
+    "title": "4.3.2　部分级数和、累加、连乘及优化",
+    "source": "主教材印刷第162—163页",
+    "blankCount": 2,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "4.3.2-lab",
+      "4.3.2"
+    ]
+  },
+  {
+    "id": "4.3.3",
+    "title": "4.3.3　迭代法与牛顿迭代",
+    "source": "主教材印刷第163—164页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "4.3.3"
+    ]
+  },
+  {
+    "id": "4.3.4a",
+    "title": "4.3.4a　枚举法：搜索范围与验证条件",
+    "source": "主教材印刷第165页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "4.3.4a"
+    ]
+  },
+  {
+    "id": "4.3.4b",
+    "title": "4.3.4b　逻辑枚举与百元买百鸡",
+    "source": "主教材印刷第165—167页",
+    "blankCount": 0,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "4.3.4b-lab",
+      "4.3.4b"
+    ]
+  },
+  {
+    "id": "4.3.5a",
+    "title": "4.3.5a　递归定义、递推与回归",
+    "source": "主教材印刷第167—169页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "4.3.5a-lab",
+      "4.3.5a"
+    ]
+  },
+  {
+    "id": "4.3.5b",
+    "title": "4.3.5b　递归思维与程序设计步骤",
+    "source": "主教材印刷第169—171页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "4.3.5b-lab",
+      "4.3.5b"
+    ]
+  },
+  {
+    "id": "4.3.6",
+    "title": "4.3.6　拓展：递归生成三角形分形",
+    "source": "主教材印刷第171—173页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "4.3.6"
+    ]
+  },
+  {
+    "id": "4.4.1",
+    "title": "4.4.1　结构化程序设计",
+    "source": "主教材印刷第173—174页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "4.4.1"
+    ]
+  },
+  {
+    "id": "4.4.2",
+    "title": "4.4.2　面向对象程序设计（OOP）",
+    "source": "主教材印刷第174—175页",
+    "blankCount": 2,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "4.4.2"
+    ]
+  },
+  {
+    "id": "4.4.3",
+    "title": "4.4.3　拓展：成绩管理系统与数据库对象",
+    "source": "主教材印刷第176—179页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "4.4.3"
+    ]
+  },
+  {
+    "id": "4.5.review",
+    "title": "4.5.review　章末练习与查漏补缺",
+    "source": "主教材印刷第179—180页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "4.5.review"
+    ]
+  },
+  {
+    "id": "5.1a",
+    "title": "5.1a　数据组织的三个阶段",
+    "source": "主教材印刷第182—183页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "5.1a"
+    ]
+  },
+  {
+    "id": "5.1b",
+    "title": "5.1b　数据仓库与大数据的引入",
+    "source": "主教材印刷第183页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "5.1b"
+    ]
+  },
+  {
+    "id": "5.2a",
+    "title": "5.2a　数据库系统的特点与校园一卡通",
+    "source": "主教材印刷第183—184页",
+    "blankCount": 2,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "5.2a"
+    ]
+  },
+  {
+    "id": "5.2.1a",
+    "title": "5.2.1a　DB、DBMS与DBS",
+    "source": "主教材印刷第184—186页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "5.2.1a"
+    ]
+  },
+  {
+    "id": "5.2.1b",
+    "title": "5.2.1b　桌面数据库、网络数据库与云数据库",
+    "source": "主教材印刷第186页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "5.2.1b"
+    ]
+  },
+  {
+    "id": "5.2.2a",
+    "title": "5.2.2a　层次、网状与关系模型",
+    "source": "主教材印刷第186—189页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "5.2.2a"
+    ]
+  },
+  {
+    "id": "5.2.2b",
+    "title": "5.2.2b　关系术语：记录、属性、关键字和主键",
+    "source": "主教材印刷第187—189页",
+    "blankCount": 3,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "5.2.2b"
+    ]
+  },
+  {
+    "id": "5.2.3",
+    "title": "5.2.3　常用DBMS和Web应用",
+    "source": "主教材印刷第189页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "5.2.3"
+    ]
+  },
+  {
+    "id": "5.3.1a",
+    "title": "5.3.1a　Access对象与数据类型",
+    "source": "主教材印刷第189—191页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "5.3.1a"
+    ]
+  },
+  {
+    "id": "5.3.1b",
+    "title": "5.3.1b　字段属性和数据校验",
+    "source": "主教材印刷第191—192、196页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "5.3.1b"
+    ]
+  },
+  {
+    "id": "5.3.1c",
+    "title": "5.3.1c　建库、设计视图和数据表视图",
+    "source": "主教材印刷第191—193页",
+    "blankCount": 2,
+    "labCount": 1,
+    "imageCount": 3,
+    "studyKeys": [
+      "5.3.1c-lab",
+      "5.3.1c"
+    ]
+  },
+  {
+    "id": "5.3.2a",
+    "title": "5.3.2a　修改表结构与复制、删除、恢复、更名",
+    "source": "主教材印刷第193—195页",
+    "blankCount": 0,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "5.3.2a-lab",
+      "5.3.2a"
+    ]
+  },
+  {
+    "id": "5.3.2b",
+    "title": "5.3.2b　数据导入与导出",
+    "source": "主教材印刷第194—195页",
+    "blankCount": 2,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "5.3.2b-lab",
+      "5.3.2b"
+    ]
+  },
+  {
+    "id": "5.3.3a",
+    "title": "5.3.3a　Access运算符与表达式",
+    "source": "主教材印刷第195—196页",
+    "blankCount": 2,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "5.3.3a"
+    ]
+  },
+  {
+    "id": "5.3.3b",
+    "title": "5.3.3b　内部函数与合计函数",
+    "source": "主教材印刷第196、200—201页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "5.3.3b"
+    ]
+  },
+  {
+    "id": "5.3.4a",
+    "title": "5.3.4a　SQL更新：INSERT",
+    "source": "主教材印刷第196—198页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "5.3.4a-lab",
+      "5.3.4a"
+    ]
+  },
+  {
+    "id": "5.3.4b",
+    "title": "5.3.4b　SQL更新：DELETE、UPDATE",
+    "source": "主教材印刷第198页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "5.3.4b-lab",
+      "5.3.4b"
+    ]
+  },
+  {
+    "id": "5.4a",
+    "title": "5.4a　SELECT基本结构与执行逻辑",
+    "source": "主教材印刷第198—200页",
+    "blankCount": 0,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "5.4a-lab",
+      "5.4a"
+    ]
+  },
+  {
+    "id": "5.4.1a",
+    "title": "5.4.1a　选择字段、别名与去重",
+    "source": "主教材印刷第199—201页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "5.4.1a"
+    ]
+  },
+  {
+    "id": "5.4.1b",
+    "title": "5.4.1b　整表合计与派生列",
+    "source": "主教材印刷第200—201页",
+    "blankCount": 0,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "5.4.1b-lab",
+      "5.4.1b"
+    ]
+  },
+  {
+    "id": "5.4.1c",
+    "title": "5.4.1c　选择记录与排序",
+    "source": "主教材印刷第201—202页",
+    "blankCount": 2,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "5.4.1c-lab",
+      "5.4.1c"
+    ]
+  },
+  {
+    "id": "5.4.2a",
+    "title": "5.4.2a　GROUP BY：单字段、多字段分组",
+    "source": "主教材印刷第202—203页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "5.4.2a-lab",
+      "5.4.2a"
+    ]
+  },
+  {
+    "id": "5.4.2b",
+    "title": "5.4.2b　HAVING和WHERE的区别",
+    "source": "主教材印刷第203—204页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "5.4.2b"
+    ]
+  },
+  {
+    "id": "5.4.2c",
+    "title": "5.4.2c　连接查询与连接后的统计",
+    "source": "主教材印刷第204—205页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "5.4.2c-lab",
+      "5.4.2c"
+    ]
+  },
+  {
+    "id": "5.5.1",
+    "title": "5.5.1　大数据定义、4V与思维方式",
+    "source": "主教材印刷第206—207页",
+    "blankCount": 4,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "5.5.1"
+    ]
+  },
+  {
+    "id": "5.5.2",
+    "title": "5.5.2　大数据应用",
+    "source": "主教材印刷第207页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "5.5.2"
+    ]
+  },
+  {
+    "id": "5.5.3a",
+    "title": "5.5.3a　分布式文件系统",
+    "source": "主教材印刷第207—208页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "5.5.3a"
+    ]
+  },
+  {
+    "id": "5.5.3b",
+    "title": "5.5.3b　NoSQL的四类数据库",
+    "source": "主教材印刷第208—209页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "5.5.3b"
+    ]
+  },
+  {
+    "id": "5.5.4",
+    "title": "5.5.4　大数据平台五项功能",
+    "source": "主教材印刷第209—210页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "5.5.4"
+    ]
+  },
+  {
+    "id": "5.6",
+    "title": "5.6　拓展：华为FusionInsight",
+    "source": "主教材印刷第210—211页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "5.6"
+    ]
+  },
+  {
+    "id": "5.review",
+    "title": "5.review　章末习题与实验复习入口",
+    "source": "主教材印刷第212页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "5.review"
+    ]
+  },
+  {
+    "id": "6.1.1a",
+    "title": "6.1.1a　网络定义与构成",
+    "source": "主教材印刷第214—215页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "6.1.1a"
+    ]
+  },
+  {
+    "id": "6.1.1b",
+    "title": "6.1.1b　网络功能、速率与带宽",
+    "source": "主教材印刷第215页",
+    "blankCount": 2,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "6.1.1b"
+    ]
+  },
+  {
+    "id": "6.1.2",
+    "title": "6.1.2　LAN、MAN、WAN",
+    "source": "主教材印刷第215—216页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "6.1.2"
+    ]
+  },
+  {
+    "id": "6.1.3a",
+    "title": "6.1.3a　网络协议与分层思想",
+    "source": "主教材印刷第216—217页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "6.1.3a"
+    ]
+  },
+  {
+    "id": "6.1.3b",
+    "title": "6.1.3b　OSI七层模型",
+    "source": "主教材印刷第217—218页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "6.1.3b"
+    ]
+  },
+  {
+    "id": "6.1.3c",
+    "title": "6.1.3c　TCP/IP四层模型与协议",
+    "source": "主教材印刷第218—219页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "6.1.3c"
+    ]
+  },
+  {
+    "id": "6.2.1a",
+    "title": "6.2.1a　局域网硬件：服务器、客户机和对等网",
+    "source": "主教材印刷第219—220页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "6.2.1a"
+    ]
+  },
+  {
+    "id": "6.2.1b",
+    "title": "6.2.1b　网卡、交换机、路由器和无线接入",
+    "source": "主教材印刷第220—221页",
+    "blankCount": 2,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "6.2.1b"
+    ]
+  },
+  {
+    "id": "6.2.1c",
+    "title": "6.2.1c　传输介质：双绞线、光纤与无线",
+    "source": "主教材印刷第221—222页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "6.2.1c"
+    ]
+  },
+  {
+    "id": "6.2.1d",
+    "title": "6.2.1d　局域网软件",
+    "source": "主教材印刷第222—223页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "6.2.1d"
+    ]
+  },
+  {
+    "id": "6.2.2a",
+    "title": "6.2.2a　星形与总线型结构",
+    "source": "主教材印刷第223—224页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 2,
+    "studyKeys": [
+      "6.2.2a"
+    ]
+  },
+  {
+    "id": "6.2.2b",
+    "title": "6.2.2b　环形与树形结构",
+    "source": "主教材印刷第224页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "6.2.2b"
+    ]
+  },
+  {
+    "id": "6.2.3a",
+    "title": "6.2.3a　IEEE 802标准、MAC地址与配置检查",
+    "source": "主教材印刷第224—225页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "6.2.3a"
+    ]
+  },
+  {
+    "id": "6.2.3b",
+    "title": "6.2.3b　以太网的发展",
+    "source": "主教材印刷第225页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "6.2.3b"
+    ]
+  },
+  {
+    "id": "6.2.3c",
+    "title": "6.2.3c　无线局域网与家庭组网",
+    "source": "主教材印刷第226页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "6.2.3c"
+    ]
+  },
+  {
+    "id": "6.3.1a",
+    "title": "6.3.1a　IPv4与点分十进制",
+    "source": "主教材印刷第227—228页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "6.3.1a"
+    ]
+  },
+  {
+    "id": "6.3.1b",
+    "title": "6.3.1b　IPv6表示与压缩",
+    "source": "主教材印刷第227—228页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "6.3.1b"
+    ]
+  },
+  {
+    "id": "6.3.1c",
+    "title": "6.3.1c　域名层次及顶级域名",
+    "source": "主教材印刷第228—229页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "6.3.1c"
+    ]
+  },
+  {
+    "id": "6.3.1d",
+    "title": "6.3.1d　IP获取、ISP与接入网",
+    "source": "主教材印刷第229—231页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "6.3.1d"
+    ]
+  },
+  {
+    "id": "6.3.1e",
+    "title": "6.3.1e　WWW服务、网页与URL",
+    "source": "主教材印刷第231—232页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "6.3.1e"
+    ]
+  },
+  {
+    "id": "6.3.1f",
+    "title": "6.3.1f　FTP与电子邮件",
+    "source": "主教材印刷第232—233页",
+    "blankCount": 2,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "6.3.1f"
+    ]
+  },
+  {
+    "id": "6.3.1g",
+    "title": "6.3.1g　Python发送邮件：例6.1",
+    "source": "主教材印刷第233页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "6.3.1g"
+    ]
+  },
+  {
+    "id": "6.3.1h",
+    "title": "6.3.1h　社交媒体、VPN和远程桌面",
+    "source": "主教材印刷第234—235页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "6.3.1h"
+    ]
+  },
+  {
+    "id": "6.3.2a",
+    "title": "6.3.2a　HTML、XHTML与网页",
+    "source": "主教材印刷第235—236页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "6.3.2a"
+    ]
+  },
+  {
+    "id": "6.3.2b",
+    "title": "6.3.2b　浏览信息和搜索引擎",
+    "source": "主教材印刷第236—237页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "6.3.2b"
+    ]
+  },
+  {
+    "id": "6.3.2c",
+    "title": "6.3.2c　学术文献检索与数据库",
+    "source": "主教材印刷第237—238页",
+    "blankCount": 0,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "6.3.2c"
+    ]
+  },
+  {
+    "id": "6.4.1",
+    "title": "6.4.1　物联网定义与智慧校园",
+    "source": "主教材印刷第238—240页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "6.4.1"
+    ]
+  },
+  {
+    "id": "6.4.2",
+    "title": "6.4.2　物联网三层结构与三个特征",
+    "source": "主教材印刷第240—241页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "6.4.2"
+    ]
+  },
+  {
+    "id": "6.4.3a",
+    "title": "6.4.3a　传感技术与RFID",
+    "source": "主教材印刷第241—242页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "6.4.3a"
+    ]
+  },
+  {
+    "id": "6.4.3b",
+    "title": "6.4.3b　嵌入式、位置服务与IPv6",
+    "source": "主教材印刷第242—243页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "6.4.3b"
+    ]
+  },
+  {
+    "id": "6.4.4",
+    "title": "6.4.4　智能家居、交通与医疗",
+    "source": "主教材印刷第243—245页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "6.4.4"
+    ]
+  },
+  {
+    "id": "6.5a",
+    "title": "6.5a　网络爬虫流程与requests",
+    "source": "主教材印刷第245—246页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "6.5a"
+    ]
+  },
+  {
+    "id": "6.5b",
+    "title": "6.5b　正则表达式与findall",
+    "source": "主教材印刷第246—248页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "6.5b"
+    ]
+  },
+  {
+    "id": "6.5c",
+    "title": "6.5c　提取网页信息与保存CSV：例6.3",
+    "source": "主教材印刷第248—251页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "6.5c"
+    ]
+  },
+  {
+    "id": "6.review",
+    "title": "6.review　章末18道习题复习入口",
+    "source": "主教材印刷第251—252页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "6.review"
+    ]
+  },
+  {
+    "id": "7.1",
+    "title": "7.1　网络通信安全要求",
+    "source": "主教材印刷第254页",
+    "blankCount": 3,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "7.1"
+    ]
+  },
+  {
+    "id": "7.1.1a",
+    "title": "7.1.1a　明文、密文、密钥与算法",
+    "source": "主教材印刷第254页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "7.1.1a"
+    ]
+  },
+  {
+    "id": "7.1.1b",
+    "title": "7.1.1b　替换加密：ROT13",
+    "source": "主教材印刷第254—255页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "7.1.1b"
+    ]
+  },
+  {
+    "id": "7.1.1c",
+    "title": "7.1.1c　移位加密：字符重排",
+    "source": "主教材印刷第255页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "7.1.1c"
+    ]
+  },
+  {
+    "id": "7.1.1d",
+    "title": "7.1.1d　对称密钥密码体系",
+    "source": "主教材印刷第255—256页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "7.1.1d"
+    ]
+  },
+  {
+    "id": "7.1.1e",
+    "title": "7.1.1e　非对称密钥密码体系",
+    "source": "主教材印刷第256—257页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 2,
+    "studyKeys": [
+      "7.1.1e"
+    ]
+  },
+  {
+    "id": "7.1.1f",
+    "title": "7.1.1f　RSA密钥与长度",
+    "source": "主教材印刷第256—257页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "7.1.1f"
+    ]
+  },
+  {
+    "id": "7.1.1g",
+    "title": "7.1.1g　RSA密钥生成",
+    "source": "主教材印刷第257—258页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "7.1.1g"
+    ]
+  },
+  {
+    "id": "7.1.1h",
+    "title": "7.1.1h　RSA加密与解密：例7.3",
+    "source": "主教材印刷第258页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "7.1.1h"
+    ]
+  },
+  {
+    "id": "7.1.1i",
+    "title": "7.1.1i　两类加密的比较与混合加密",
+    "source": "主教材印刷第258页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "7.1.1i"
+    ]
+  },
+  {
+    "id": "7.1.2a",
+    "title": "7.1.2a　数字签名的含义与作用",
+    "source": "主教材印刷第258—259页",
+    "blankCount": 2,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "7.1.2a"
+    ]
+  },
+  {
+    "id": "7.1.2b",
+    "title": "7.1.2b　签名与加密传输的区别",
+    "source": "主教材印刷第259页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "7.1.2b"
+    ]
+  },
+  {
+    "id": "7.1.3",
+    "title": "7.1.3　消息摘要与哈希函数",
+    "source": "主教材印刷第259—260页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "7.1.3"
+    ]
+  },
+  {
+    "id": "7.1.4",
+    "title": "7.1.4　对消息附加签名",
+    "source": "主教材印刷第260—261页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "7.1.4"
+    ]
+  },
+  {
+    "id": "7.2.1a",
+    "title": "7.2.1a　比特币的起源与货币概念",
+    "source": "主教材印刷第261—262页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "7.2.1a"
+    ]
+  },
+  {
+    "id": "7.2.1b",
+    "title": "7.2.1b　传统记账与区块账簿",
+    "source": "主教材印刷第262—263页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 2,
+    "studyKeys": [
+      "7.2.1b"
+    ]
+  },
+  {
+    "id": "7.2.1c",
+    "title": "7.2.1c　比特币交易流程",
+    "source": "主教材印刷第263页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "7.2.1c"
+    ]
+  },
+  {
+    "id": "7.2.1d",
+    "title": "7.2.1d　工作量证明、挖矿和矿工",
+    "source": "主教材印刷第263—264页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "7.2.1d"
+    ]
+  },
+  {
+    "id": "7.2.1e",
+    "title": "7.2.1e　奖励机制",
+    "source": "主教材印刷第264页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "7.2.1e"
+    ]
+  },
+  {
+    "id": "7.2.1f",
+    "title": "7.2.1f　私钥、公钥与钱包地址",
+    "source": "主教材印刷第264—265页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 2,
+    "studyKeys": [
+      "7.2.1f"
+    ]
+  },
+  {
+    "id": "7.2.2a",
+    "title": "7.2.2a　区块链定义与区块组成",
+    "source": "主教材印刷第265—266页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "7.2.2a"
+    ]
+  },
+  {
+    "id": "7.2.2b",
+    "title": "7.2.2b　Merkle树根",
+    "source": "主教材印刷第266页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "7.2.2b"
+    ]
+  },
+  {
+    "id": "7.2.2c",
+    "title": "7.2.2c　去中心化、安全性与追溯",
+    "source": "主教材印刷第266—267页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "7.2.2c"
+    ]
+  },
+  {
+    "id": "7.2.3a",
+    "title": "7.2.3a　区块链三个应用阶段",
+    "source": "主教材印刷第267页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "7.2.3a"
+    ]
+  },
+  {
+    "id": "7.2.3b",
+    "title": "7.2.3b　农产品溯源：存证和查证",
+    "source": "主教材印刷第267—269页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 3,
+    "studyKeys": [
+      "7.2.3b"
+    ]
+  },
+  {
+    "id": "7.3a",
+    "title": "7.3a　RSA第三方库及密钥生成：例7.7",
+    "source": "主教材印刷第269页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "7.3a"
+    ]
+  },
+  {
+    "id": "7.3b",
+    "title": "7.3b　RSA库加密与签名：例7.8",
+    "source": "主教材印刷第269—270页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "7.3b"
+    ]
+  },
+  {
+    "id": "7.review",
+    "title": "7.review　章末习题与配套测试复习入口",
+    "source": "主教材印刷第271页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "7.review"
+    ]
+  },
+  {
+    "id": "8.1.1a",
+    "title": "8.1.1a　人工智能的概念与早期发展",
+    "source": "主教材印刷第272—273页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "8.1.1a"
+    ]
+  },
+  {
+    "id": "8.1.1b",
+    "title": "8.1.1b　人工智能发展历程",
+    "source": "主教材印刷第273—274页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "8.1.1b"
+    ]
+  },
+  {
+    "id": "8.1.2a",
+    "title": "8.1.2a　人工智能研究内容与知识工程",
+    "source": "主教材印刷第274页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "8.1.2a"
+    ]
+  },
+  {
+    "id": "8.1.2b",
+    "title": "8.1.2b　机器感知与机器思维",
+    "source": "主教材印刷第274页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "8.1.2b"
+    ]
+  },
+  {
+    "id": "8.1.2c",
+    "title": "8.1.2c　机器学习与机器行为",
+    "source": "主教材印刷第275页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "8.1.2c"
+    ]
+  },
+  {
+    "id": "8.1.3a",
+    "title": "8.1.3a　模式识别与计算机视觉",
+    "source": "主教材印刷第276页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "8.1.3a"
+    ]
+  },
+  {
+    "id": "8.1.3b",
+    "title": "8.1.3b　自然语言处理与搜索技术",
+    "source": "主教材印刷第276—277页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "8.1.3b"
+    ]
+  },
+  {
+    "id": "8.1.3c",
+    "title": "8.1.3c　专家系统",
+    "source": "主教材印刷第277页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "8.1.3c"
+    ]
+  },
+  {
+    "id": "8.1.3d",
+    "title": "8.1.3d　人工神经网络与数据挖掘",
+    "source": "主教材印刷第277—278页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "8.1.3d"
+    ]
+  },
+  {
+    "id": "8.1.3e",
+    "title": "8.1.3e　智能控制与机器人",
+    "source": "主教材印刷第278页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "8.1.3e"
+    ]
+  },
+  {
+    "id": "8.2.1a",
+    "title": "8.2.1a　机器学习过程及传统编程对照",
+    "source": "主教材印刷第278—279页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 3,
+    "studyKeys": [
+      "8.2.1a"
+    ]
+  },
+  {
+    "id": "8.2.1b",
+    "title": "8.2.1b　数据集、训练集与测试集",
+    "source": "主教材印刷第279—280页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "8.2.1b"
+    ]
+  },
+  {
+    "id": "8.2.1c",
+    "title": "8.2.1c　样本、特征、标签",
+    "source": "主教材印刷第280—281页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "8.2.1c"
+    ]
+  },
+  {
+    "id": "8.2.1d",
+    "title": "8.2.1d　特征矩阵与目标数组",
+    "source": "主教材印刷第281页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "8.2.1d"
+    ]
+  },
+  {
+    "id": "8.2.1e",
+    "title": "8.2.1e　监督学习：分类和回归",
+    "source": "主教材印刷第281—283页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 2,
+    "studyKeys": [
+      "8.2.1e"
+    ]
+  },
+  {
+    "id": "8.2.1f",
+    "title": "8.2.1f　无监督学习与聚类",
+    "source": "主教材印刷第283—284页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 2,
+    "studyKeys": [
+      "8.2.1f"
+    ]
+  },
+  {
+    "id": "8.2.1g",
+    "title": "8.2.1g　半监督学习",
+    "source": "主教材印刷第284页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "8.2.1g"
+    ]
+  },
+  {
+    "id": "8.2.1h",
+    "title": "8.2.1h　强化学习与智能体",
+    "source": "主教材印刷第284—285页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "8.2.1h"
+    ]
+  },
+  {
+    "id": "8.2.1i",
+    "title": "8.2.1i　模型评估",
+    "source": "主教材印刷第285页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "8.2.1i"
+    ]
+  },
+  {
+    "id": "8.2.2a",
+    "title": "8.2.2a　线性回归：模型与拟合",
+    "source": "主教材印刷第282—283、285—286页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 2,
+    "studyKeys": [
+      "8.2.2a"
+    ]
+  },
+  {
+    "id": "8.2.2b",
+    "title": "8.2.2b　配套实验1—2：人均消费与GDP",
+    "source": "主教材印刷第285—286页",
+    "blankCount": 0,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "8.2.2b"
+    ]
+  },
+  {
+    "id": "8.2.2c",
+    "title": "8.2.2c　配套实验3：学习时长与成绩",
+    "source": "主教材印刷第286页",
+    "blankCount": 0,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "8.2.2c"
+    ]
+  },
+  {
+    "id": "8.2.2d",
+    "title": "8.2.2d　k近邻算法（kNN）",
+    "source": "主教材印刷第286—288页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "8.2.2d"
+    ]
+  },
+  {
+    "id": "8.2.2e",
+    "title": "8.2.2e　配套实验4—5：kNN分类",
+    "source": "主教材印刷第287—288页",
+    "blankCount": 0,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "8.2.2e"
+    ]
+  },
+  {
+    "id": "8.2.2f",
+    "title": "8.2.2f　k均值聚类（k-means）",
+    "source": "主教材印刷第288—290页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 2,
+    "studyKeys": [
+      "8.2.2f"
+    ]
+  },
+  {
+    "id": "8.2.2g",
+    "title": "8.2.2g　配套实验6：鸢尾花聚类",
+    "source": "主教材印刷第288—290页",
+    "blankCount": 0,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "8.2.2g"
+    ]
+  },
+  {
+    "id": "8.3.1a",
+    "title": "8.3.1a　生物神经元与MP模型",
+    "source": "主教材印刷第290—292页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 3,
+    "studyKeys": [
+      "8.3.1a"
+    ]
+  },
+  {
+    "id": "8.3.2a",
+    "title": "8.3.2a　单层感知机与逻辑运算",
+    "source": "主教材印刷第292—293页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 2,
+    "studyKeys": [
+      "8.3.2a"
+    ]
+  },
+  {
+    "id": "8.3.2b",
+    "title": "8.3.2b　多层前馈网络及参数计算",
+    "source": "主教材印刷第293—295页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 2,
+    "studyKeys": [
+      "8.3.2b"
+    ]
+  },
+  {
+    "id": "8.3.2c",
+    "title": "8.3.2c　多层感知机：Iris分类",
+    "source": "主教材印刷第294—295页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "8.3.2c"
+    ]
+  },
+  {
+    "id": "8.3.2d",
+    "title": "8.3.2d　配套实验7：感知机模型",
+    "source": "主教材印刷第294—295页",
+    "blankCount": 0,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "8.3.2d"
+    ]
+  },
+  {
+    "id": "8.3.3a",
+    "title": "8.3.3a　深度学习与反向传播",
+    "source": "主教材印刷第295—296页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "8.3.3a"
+    ]
+  },
+  {
+    "id": "8.3.3b",
+    "title": "8.3.3b　常见深度学习框架",
+    "source": "主教材印刷第296页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "8.3.3b"
+    ]
+  },
+  {
+    "id": "8.4a",
+    "title": "8.4a　MNIST手写数字与数据准备",
+    "source": "主教材印刷第296—297页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "8.4a"
+    ]
+  },
+  {
+    "id": "8.4b",
+    "title": "8.4b　手写数字模型与训练",
+    "source": "主教材印刷第297—299页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "8.4b"
+    ]
+  },
+  {
+    "id": "8.4c",
+    "title": "8.4c　模型评估与单图预测",
+    "source": "主教材印刷第298—299页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "8.4c"
+    ]
+  },
+  {
+    "id": "8.4d",
+    "title": "8.4d　大模型与AIGC",
+    "source": "主教材印刷第300页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "8.4d"
+    ]
+  },
+  {
+    "id": "8.review",
+    "title": "8.review　章末与配套复习",
+    "source": "主教材印刷第300—301页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "8.review"
+    ]
+  },
+  {
+    "id": "16.1.1",
+    "title": "16.1.1　Word窗口、创建和保存文档",
+    "source": "配套书印刷第90页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "16.1.1-lab",
+      "16.1.1"
+    ]
+  },
+  {
+    "id": "16.1.2",
+    "title": "16.1.2　文档输入与编辑",
+    "source": "配套书印刷第91页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "16.1.2-lab",
+      "16.1.2"
+    ]
+  },
+  {
+    "id": "16.1.3",
+    "title": "16.1.3　查找与替换：文字、格式及特殊字符",
+    "source": "配套书印刷第91—92页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 3,
+    "studyKeys": [
+      "16.1.3-lab",
+      "16.1.3"
+    ]
+  },
+  {
+    "id": "16.2.1",
+    "title": "16.2.1　字符排版与字体对话框",
+    "source": "配套书印刷第92—93页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "16.2.1-lab",
+      "16.2.1"
+    ]
+  },
+  {
+    "id": "16.2.2a",
+    "title": "16.2.2a　段落格式：对齐、缩进及间距",
+    "source": "配套书印刷第94页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "16.2.2a-lab",
+      "16.2.2a"
+    ]
+  },
+  {
+    "id": "16.2.2b",
+    "title": "16.2.2b　段落边框和底纹",
+    "source": "配套书印刷第94—95页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "16.2.2b-lab",
+      "16.2.2b"
+    ]
+  },
+  {
+    "id": "16.2.2c",
+    "title": "16.2.2c　分栏、项目符号与编号",
+    "source": "配套书印刷第109—110页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 2,
+    "studyKeys": [
+      "16.2.2c-lab",
+      "16.2.2c"
+    ]
+  },
+  {
+    "id": "16.2.3a",
+    "title": "16.2.3a　页面设置及页边距",
+    "source": "配套书印刷第95—96页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "16.2.3a-lab",
+      "16.2.3a"
+    ]
+  },
+  {
+    "id": "16.2.3b",
+    "title": "16.2.3b　节、分节符及纸张方向",
+    "source": "配套书印刷第96—97页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 2,
+    "studyKeys": [
+      "16.2.3b-lab",
+      "16.2.3b"
+    ]
+  },
+  {
+    "id": "16.2.3c",
+    "title": "16.2.3c　页眉页脚、域与分页",
+    "source": "配套书印刷第97—98、110页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "16.2.3c-lab",
+      "16.2.3c"
+    ]
+  },
+  {
+    "id": "16.3.1a",
+    "title": "16.3.1a　规则表格的建立",
+    "source": "配套书印刷第98、112—113页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 2,
+    "studyKeys": [
+      "16.3.1a-lab",
+      "16.3.1a"
+    ]
+  },
+  {
+    "id": "16.3.1b",
+    "title": "16.3.1b　不规则表格与单元格编辑",
+    "source": "配套书印刷第99、112—113页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 2,
+    "studyKeys": [
+      "16.3.1b-lab",
+      "16.3.1b"
+    ]
+  },
+  {
+    "id": "16.3.1c",
+    "title": "16.3.1c　表格格式化与内容对齐",
+    "source": "配套书印刷第99、113页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "16.3.1c-lab",
+      "16.3.1c"
+    ]
+  },
+  {
+    "id": "16.3.2a",
+    "title": "16.3.2a　图片插入、调整与裁剪",
+    "source": "配套书印刷第99—100、114—115页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 3,
+    "studyKeys": [
+      "16.3.2a-lab",
+      "16.3.2a"
+    ]
+  },
+  {
+    "id": "16.3.2b",
+    "title": "16.3.2b　绘制图形与组合",
+    "source": "配套书印刷第100—101、116—117页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "16.3.2b-lab",
+      "16.3.2b"
+    ]
+  },
+  {
+    "id": "16.3.2c",
+    "title": "16.3.2c　文字图形效果：首字下沉",
+    "source": "配套书印刷第101—102页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "16.3.2c-lab",
+      "16.3.2c"
+    ]
+  },
+  {
+    "id": "16.3.2d",
+    "title": "16.3.2d　艺术字与文本效果",
+    "source": "配套书印刷第102、114页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 2,
+    "studyKeys": [
+      "16.3.2d-lab",
+      "16.3.2d"
+    ]
+  },
+  {
+    "id": "16.3.2e",
+    "title": "16.3.2e　公式编辑",
+    "source": "配套书印刷第103、115—116页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "16.3.2e-lab",
+      "16.3.2e"
+    ]
+  },
+  {
+    "id": "16.3.2f",
+    "title": "16.3.2f　嵌入型、浮动型与文字环绕",
+    "source": "配套书印刷第103—105页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 3,
+    "studyKeys": [
+      "16.3.2f-lab",
+      "16.3.2f"
+    ]
+  },
+  {
+    "id": "16.3.2g",
+    "title": "16.3.2g　水印与图文混排综合排版",
+    "source": "配套书印刷第115、117—118页",
+    "blankCount": 0,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "16.3.2g-lab",
+      "16.3.2g"
+    ]
+  },
+  {
+    "id": "16.4a",
+    "title": "16.4a　长文档标题样式",
+    "source": "配套书印刷第105—106、119—120页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "16.4a-lab",
+      "16.4a"
+    ]
+  },
+  {
+    "id": "16.4b",
+    "title": "16.4b　分节及不同页码格式",
+    "source": "配套书印刷第105—106页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "16.4b-lab",
+      "16.4b"
+    ]
+  },
+  {
+    "id": "16.4c",
+    "title": "16.4c　自动生成三级目录",
+    "source": "配套书印刷第106—107、120—122页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 3,
+    "studyKeys": [
+      "16.4c-lab",
+      "16.4c"
+    ]
+  },
+  {
+    "id": "17.1a",
+    "title": "17.1a　电子表格与Excel基本概念",
+    "source": "配套书印刷第123—124页",
+    "blankCount": 2,
+    "labCount": 1,
+    "imageCount": 2,
+    "studyKeys": [
+      "17.1a-lab",
+      "17.1a"
+    ]
+  },
+  {
+    "id": "17.1b",
+    "title": "17.1b　数据类型与输入",
+    "source": "配套书印刷第124页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "17.1b-lab",
+      "17.1b"
+    ]
+  },
+  {
+    "id": "17.1c",
+    "title": "17.1c　自动填充与数据序列",
+    "source": "配套书印刷第124—125页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "17.1c-lab",
+      "17.1c"
+    ]
+  },
+  {
+    "id": "17.1d",
+    "title": "17.1d　单元格格式化与工作表编辑",
+    "source": "配套书印刷第125—127、155—157页",
+    "blankCount": 0,
+    "labCount": 1,
+    "imageCount": 2,
+    "studyKeys": [
+      "17.1d-lab",
+      "17.1d"
+    ]
+  },
+  {
+    "id": "17.1e",
+    "title": "17.1e　条件格式",
+    "source": "配套书印刷第126—127、156—157页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 3,
+    "studyKeys": [
+      "17.1e-lab",
+      "17.1e"
+    ]
+  },
+  {
+    "id": "17.2a",
+    "title": "17.2a　公式与运算符",
+    "source": "配套书印刷第127—128页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "17.2a-lab",
+      "17.2a"
+    ]
+  },
+  {
+    "id": "17.2b",
+    "title": "17.2b　函数格式及常用统计函数",
+    "source": "配套书印刷第128—130页",
+    "blankCount": 0,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "17.2b-lab",
+      "17.2b"
+    ]
+  },
+  {
+    "id": "17.2c",
+    "title": "17.2c　排名与条件计数",
+    "source": "配套书印刷第129—130、155页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 5,
+    "studyKeys": [
+      "17.2c-lab",
+      "17.2c"
+    ]
+  },
+  {
+    "id": "17.2d",
+    "title": "17.2d　IF逻辑判断及嵌套",
+    "source": "配套书印刷第130—131、154—155页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "17.2d-lab",
+      "17.2d"
+    ]
+  },
+  {
+    "id": "17.2e",
+    "title": "17.2e　AND和OR逻辑函数",
+    "source": "配套书印刷第131页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "17.2e"
+    ]
+  },
+  {
+    "id": "17.2f",
+    "title": "17.2f　PMT财务函数",
+    "source": "配套书印刷第131—132页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "17.2f"
+    ]
+  },
+  {
+    "id": "17.2g",
+    "title": "17.2g　相对、绝对和混合引用",
+    "source": "配套书印刷第132—133页",
+    "blankCount": 3,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "17.2g-lab",
+      "17.2g"
+    ]
+  },
+  {
+    "id": "17.2h",
+    "title": "17.2h　复制、选择性粘贴与转置",
+    "source": "配套书印刷第155—156页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "17.2h-lab",
+      "17.2h"
+    ]
+  },
+  {
+    "id": "17.3a",
+    "title": "17.3a　单字段与多字段排序",
+    "source": "配套书印刷第133—134、158—159页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 3,
+    "studyKeys": [
+      "17.3a-lab",
+      "17.3a"
+    ]
+  },
+  {
+    "id": "17.3b",
+    "title": "17.3b　数据筛选及自定义条件",
+    "source": "配套书印刷第134—135、159—160页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 2,
+    "studyKeys": [
+      "17.3b-lab",
+      "17.3b"
+    ]
+  },
+  {
+    "id": "17.3c",
+    "title": "17.3c　分类汇总与分级显示",
+    "source": "配套书印刷第135—137、160页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 4,
+    "studyKeys": [
+      "17.3c-lab",
+      "17.3c"
+    ]
+  },
+  {
+    "id": "17.3d",
+    "title": "17.3d　嵌套分类汇总",
+    "source": "配套书印刷第137、160—162页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "17.3d-lab",
+      "17.3d"
+    ]
+  },
+  {
+    "id": "17.3e",
+    "title": "17.3e　数据透视表",
+    "source": "配套书印刷第137—138、161—162页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 3,
+    "studyKeys": [
+      "17.3e-lab",
+      "17.3e"
+    ]
+  },
+  {
+    "id": "17.4a",
+    "title": "17.4a　图表数据源、系列和图表对象",
+    "source": "配套书印刷第138—140页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "17.4a"
+    ]
+  },
+  {
+    "id": "17.4b",
+    "title": "17.4b　创建图表",
+    "source": "配套书印刷第140—141、162—163页",
+    "blankCount": 0,
+    "labCount": 1,
+    "imageCount": 2,
+    "studyKeys": [
+      "17.4b-lab",
+      "17.4b"
+    ]
+  },
+  {
+    "id": "17.4c",
+    "title": "17.4c　编辑图表类型与数据系列",
+    "source": "配套书印刷第141—142、163—164页",
+    "blankCount": 0,
+    "labCount": 1,
+    "imageCount": 2,
+    "studyKeys": [
+      "17.4c-lab",
+      "17.4c"
+    ]
+  },
+  {
+    "id": "17.4d",
+    "title": "17.4d　说明文字和图表格式",
+    "source": "配套书印刷第143、164页",
+    "blankCount": 0,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "17.4d-lab",
+      "17.4d"
+    ]
+  },
+  {
+    "id": "17.4e",
+    "title": "17.4e　折线图、饼图与样式",
+    "source": "配套书印刷第165—166页",
+    "blankCount": 0,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "17.4e-lab",
+      "17.4e"
+    ]
+  },
+  {
+    "id": "17.5a",
+    "title": "17.5a　添加分析工具库",
+    "source": "配套书印刷第143—144页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 2,
+    "studyKeys": [
+      "17.5a"
+    ]
+  },
+  {
+    "id": "17.5b",
+    "title": "17.5b　抽样分析",
+    "source": "配套书印刷第144—145页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "17.5b"
+    ]
+  },
+  {
+    "id": "17.5c",
+    "title": "17.5c　排位与百分比排位",
+    "source": "配套书印刷第145—146页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 2,
+    "studyKeys": [
+      "17.5c"
+    ]
+  },
+  {
+    "id": "17.5d",
+    "title": "17.5d　描述统计：集中趋势",
+    "source": "配套书印刷第147—148页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "17.5d"
+    ]
+  },
+  {
+    "id": "17.5e",
+    "title": "17.5e　描述统计：方差、标准差、峰度、偏度",
+    "source": "配套书印刷第147—148页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "17.5e"
+    ]
+  },
+  {
+    "id": "17.5f",
+    "title": "17.5f　回归分析的模型与条件",
+    "source": "配套书印刷第148—149页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 0,
+    "studyKeys": [
+      "17.5f"
+    ]
+  },
+  {
+    "id": "17.5g",
+    "title": "17.5g　一元线性回归：GDP与发电量",
+    "source": "配套书印刷第149—150页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 2,
+    "studyKeys": [
+      "17.5g"
+    ]
+  },
+  {
+    "id": "17.5h",
+    "title": "17.5h　二元线性回归：轿车保有量",
+    "source": "配套书印刷第150—152页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 3,
+    "studyKeys": [
+      "17.5h"
+    ]
+  },
+  {
+    "id": "18.1a",
+    "title": "18.1a　演示文稿与新建空白文稿",
+    "source": "配套书印刷第167、175—177页",
+    "blankCount": 2,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "18.1a-lab",
+      "18.1a"
+    ]
+  },
+  {
+    "id": "18.1b",
+    "title": "18.1b　模板与主题",
+    "source": "配套书印刷第167、178—179页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "18.1b-lab",
+      "18.1b"
+    ]
+  },
+  {
+    "id": "18.1c",
+    "title": "18.1c　演示文稿的视图方式",
+    "source": "配套书印刷第167—168页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "18.1c-lab",
+      "18.1c"
+    ]
+  },
+  {
+    "id": "18.2a",
+    "title": "18.2a　幻灯片版式及插入对象",
+    "source": "配套书印刷第168、176—177页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "18.2a-lab",
+      "18.2a"
+    ]
+  },
+  {
+    "id": "18.2b",
+    "title": "18.2b　SmartArt图形与颜色",
+    "source": "配套书印刷第168—169、177、180—181页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 2,
+    "studyKeys": [
+      "18.2b-lab",
+      "18.2b"
+    ]
+  },
+  {
+    "id": "18.2c",
+    "title": "18.2c　插入音频、视频及背景音乐",
+    "source": "配套书印刷第169—170、180—181页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 2,
+    "studyKeys": [
+      "18.2c-lab",
+      "18.2c"
+    ]
+  },
+  {
+    "id": "18.2d",
+    "title": "18.2d　文本超链接及链接目标",
+    "source": "配套书印刷第170—171、180页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 2,
+    "studyKeys": [
+      "18.2d-lab",
+      "18.2d"
+    ]
+  },
+  {
+    "id": "18.2e",
+    "title": "18.2e　动作按钮与统一导航",
+    "source": "配套书印刷第170—171页",
+    "blankCount": 1,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "18.2e"
+    ]
+  },
+  {
+    "id": "18.2f",
+    "title": "18.2f　日期、页脚与幻灯片编号",
+    "source": "配套书印刷第171—172、177页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 2,
+    "studyKeys": [
+      "18.2f-lab",
+      "18.2f"
+    ]
+  },
+  {
+    "id": "18.3a",
+    "title": "18.3a　两类动画效果与切换",
+    "source": "配套书印刷第172、180页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "18.3a-lab",
+      "18.3a"
+    ]
+  },
+  {
+    "id": "18.3b",
+    "title": "18.3b　添加对象动画与组合使用",
+    "source": "配套书印刷第172—173、180页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 2,
+    "studyKeys": [
+      "18.3b-lab",
+      "18.3b"
+    ]
+  },
+  {
+    "id": "18.3c",
+    "title": "18.3c　动画窗格与播放方式",
+    "source": "配套书印刷第174、180页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "18.3c-lab",
+      "18.3c"
+    ]
+  },
+  {
+    "id": "18.3d",
+    "title": "18.3d　动画重新排序、效果选项和计时",
+    "source": "配套书印刷第174、180页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "18.3d-lab",
+      "18.3d"
+    ]
+  },
+  {
+    "id": "18.3e",
+    "title": "18.3e　动作路径组合示范：神舟飞船发射",
+    "source": "配套书印刷第174—175页",
+    "blankCount": 0,
+    "labCount": 0,
+    "imageCount": 1,
+    "studyKeys": [
+      "18.3e"
+    ]
+  },
+  {
+    "id": "18.4a",
+    "title": "18.4a　实验一：表格与成绩图",
+    "source": "配套书印刷第176页",
+    "blankCount": 0,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "18.4a-lab",
+      "18.4a"
+    ]
+  },
+  {
+    "id": "18.4b",
+    "title": "18.4b　实验一：幻灯片母版统一格式",
+    "source": "配套书印刷第177页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "18.4b-lab",
+      "18.4b"
+    ]
+  },
+  {
+    "id": "18.4c",
+    "title": "18.4c　实验一：逐张排版与项目符号",
+    "source": "配套书印刷第177—178页",
+    "blankCount": 0,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "18.4c-lab",
+      "18.4c"
+    ]
+  },
+  {
+    "id": "18.4d",
+    "title": "18.4d　实验一：自我介绍成品检查",
+    "source": "配套书印刷第175—179页",
+    "blankCount": 0,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "18.4d-lab",
+      "18.4d"
+    ]
+  },
+  {
+    "id": "18.4e",
+    "title": "18.4e　实验二：动画、链接与背景音乐综合",
+    "source": "配套书印刷第180—181页",
+    "blankCount": 0,
+    "labCount": 1,
+    "imageCount": 0,
+    "studyKeys": [
+      "18.4e-lab",
+      "18.4e"
+    ]
+  },
+  {
+    "id": "18.4f",
+    "title": "18.4f　实验二：三种放映方式与排练计时",
+    "source": "配套书印刷第181页",
+    "blankCount": 1,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "18.4f-lab",
+      "18.4f"
+    ]
+  },
+  {
+    "id": "18.4g",
+    "title": "18.4g　实验二：自主实验“中国梦”",
+    "source": "配套书印刷第182页",
+    "blankCount": 0,
+    "labCount": 1,
+    "imageCount": 1,
+    "studyKeys": [
+      "18.4g-lab",
+      "18.4g"
+    ]
+  }
+]

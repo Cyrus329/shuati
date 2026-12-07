@@ -1,0 +1,1128 @@
+{
+  "version": "C017",
+  "chapter": 8,
+  "provenance": "从C016累计HTML恢复的阅读数据，非早期原始JSON；图像和完整排版以index.html为准",
+  "sections": [
+    {
+      "id": "8.1.1a",
+      "title": "8.1.1a　人工智能的概念与早期发展",
+      "source": "主教材印刷第272—273页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "8.1.1a"
+      ],
+      "readingText": "人工智能（AI）研究如何用计算机模拟人类智能。应用包括语音助手、人脸识别、智能家居、自动驾驶和工业机器人。教材列举的三项发展要素为数据、算法、算力。1943年McCulloch和Pitts提出MP神经元模型；1950年Turing提出图灵测试；1951年出现早期棋类程序；1956年达特茅斯会议提出人工智能这一概念，标志AI作为独立学科诞生。",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套测试15 · 核答与辨析单选1 A；2 D。"
+      ],
+      "examples": [],
+      "notes": [],
+      "code": [],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "legacy-8.1.1a-1",
+          "answer": "MP神经元模型"
+        }
+      ]
+    },
+    {
+      "id": "8.1.1b",
+      "title": "8.1.1b　人工智能发展历程",
+      "source": "主教材印刷第273—274页",
+      "blankCount": 0,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "8.1.1b"
+      ],
+      "readingText": "20世纪60年代的ELIZA实现文本对话；70年代因理论和技术瓶颈出现低潮；80年代专家系统兴起；90年代机器学习成为热点，1997年Deep Blue战胜国际象棋世界冠军。21世纪深度学习与大数据结合，推动视觉、语音、语言处理等应用。教材列举2016年AlphaGo与李世石、2017年与柯洁的比赛，以及ChatGPT等生成式模型。教材还列举早稻田大学人形机器人，能进行简单对话、走动及抓取物体；大模型浪潮举文心一言、Copilot、LLaMA、SAM、Sora为例。",
+      "supplements": [
+        "教材还列举早稻田大学人形机器人，能进行简单对话、走动及抓取物体；大模型浪潮举文心一言、Copilot、LLaMA、SAM、Sora为例。"
+      ],
+      "labText": [],
+      "testText": [],
+      "examples": [],
+      "notes": [
+        "教材口径与辨析教材273页将2022年11月发布的ChatGPT称作ChatGPT4.0，此处仅保留事件与时间，不将版本号当作确定事实；本轮不做外部产品时效检索。"
+      ],
+      "code": [],
+      "figures": [],
+      "blanks": []
+    },
+    {
+      "id": "8.1.2a",
+      "title": "8.1.2a　人工智能研究内容与知识工程",
+      "source": "主教材印刷第274页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "8.1.2a"
+      ],
+      "readingText": "教材将研究内容归为知识工程、机器感知、机器思维、机器学习、机器行为五方面。知识工程研究将专家知识转换为计算机能够处理的形式，涉及知识表示、获取、推理、集成与存储。专家系统、推荐系统等可利用相关技术。",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套测试15 · 核答与辨析单选3 D；6 C；16 A（依教材知识工程分类）。"
+      ],
+      "examples": [],
+      "notes": [],
+      "code": [],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "legacy-8.1.2a-1",
+          "answer": "知识工程、机器感知、机器思维、机器学习、机器行为"
+        }
+      ]
+    },
+    {
+      "id": "8.1.2b",
+      "title": "8.1.2b　机器感知与机器思维",
+      "source": "主教材印刷第274页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "8.1.2b"
+      ],
+      "readingText": "机器感知研究机器如何获取和理解外界信息，典型方式是机器视觉与机器听觉。摄像头、激光雷达、温湿度传感器等提供输入信息。机器思维分为基于规则（利用预设知识和逻辑推理）及基于数据（学习规律后进行判断）两类。机器视觉的教材实例：人脸识别、目标追踪、自动驾驶；机器听觉实例：语音识别、语音合成。基于规则的思维常见于专家系统和决策支持系统。",
+      "supplements": [
+        "机器视觉的教材实例：人脸识别、目标追踪、自动驾驶；机器听觉实例：语音识别、语音合成。基于规则的思维常见于专家系统和决策支持系统。"
+      ],
+      "labText": [],
+      "testText": [],
+      "examples": [],
+      "notes": [],
+      "code": [],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "c017-8.1.2b",
+          "answer": "机器视觉与机器听觉"
+        }
+      ]
+    },
+    {
+      "id": "8.1.2c",
+      "title": "8.1.2c　机器学习与机器行为",
+      "source": "主教材印刷第275页",
+      "blankCount": 0,
+      "labCount": 0,
+      "imageCount": 1,
+      "studyKeys": [
+        "8.1.2c"
+      ],
+      "readingText": "机器学习研究通过数据学习知识和改善性能。深度学习使用深层神经网络，是机器学习的重要分支，机器学习又是人工智能的重要领域。机器行为涉及对话、表达、移动、抓取等行动能力；机器思维为机器行为提供基础。教材印刷275页 · 图8.1 深度学习、机器学习与人工智能关系",
+      "supplements": [
+        "教材印刷275页 · 图8.1 深度学习、机器学习与人工智能关系"
+      ],
+      "labText": [],
+      "testText": [
+        "配套测试15 · 核答与辨析单选4 A；5 B；18 D。"
+      ],
+      "examples": [],
+      "notes": [],
+      "code": [],
+      "figures": [
+        "教材印刷275页 · 图8.1 深度学习、机器学习与人工智能关系"
+      ],
+      "blanks": []
+    },
+    {
+      "id": "8.1.3a",
+      "title": "8.1.3a　模式识别与计算机视觉",
+      "source": "主教材印刷第276页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 1,
+      "studyKeys": [
+        "8.1.3a"
+      ],
+      "readingText": "模式指数据呈现的规律或特征。模式识别通常经历预处理、特征提取、训练及识别分类，应用于手写数字、语音、面部、医学图像等。计算机视觉利用图像或视频实现识别、测量、跟踪等任务；静态图像与视频都需要视任务而定的处理。教材印刷276页 · 图8.2 模式识别中的模式教材用8幅不同写法的数字3说明“共同特征相同、具体模式不同”。模式识别还应用于金融风险评估。",
+      "supplements": [
+        "教材印刷276页 · 图8.2 模式识别中的模式",
+        "教材用8幅不同写法的数字3说明“共同特征相同、具体模式不同”。模式识别还应用于金融风险评估。"
+      ],
+      "labText": [],
+      "testText": [
+        "配套测试15 · 核答与辨析单选10 D（按列举的传统应用）；11 B；17 C；填空1 模式识别（计算机视觉也是相关技术）；2 计算机视觉。"
+      ],
+      "examples": [],
+      "notes": [
+        "教材口径与辨析文件类型识别也可能使用模式识别方法；单选10仅按配套题常见分类作答，不作为技术绝对边界。"
+      ],
+      "code": [],
+      "figures": [
+        "教材印刷276页 · 图8.2 模式识别中的模式"
+      ],
+      "blanks": [
+        {
+          "id": "legacy-8.1.3a-1",
+          "answer": "模式识别"
+        }
+      ]
+    },
+    {
+      "id": "8.1.3b",
+      "title": "8.1.3b　自然语言处理与搜索技术",
+      "source": "主教材印刷第276—277页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "8.1.3b"
+      ],
+      "readingText": "自然语言处理（NLP）使计算机能够分析、理解和生成自然语言，应用于翻译、问答、情感分析、摘要、文本分类及对话。搜索技术用于寻找满足目标的解答或方案，适用于博弈、定理证明、问题求解等。",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套测试15 · 核答与辨析单选8 C（按配套书的应用分类，ChatGPT属于聊天机器人）。"
+      ],
+      "examples": [],
+      "notes": [],
+      "code": [],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "c017-8.1.3b",
+          "answer": "自然语言处理"
+        }
+      ]
+    },
+    {
+      "id": "8.1.3c",
+      "title": "8.1.3c　专家系统",
+      "source": "主教材印刷第277页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "8.1.3c"
+      ],
+      "readingText": "专家系统模拟特定领域专家解决问题的过程。教材归纳四个组成：知识库存储领域知识和规则，推理引擎进行推理判断，用户界面负责交互，知识获取模块维护和更新知识。应用例有医疗辅助诊断、金融分析、法律咨询。",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套测试15 · 核答与辨析填空3 专家系统。"
+      ],
+      "examples": [],
+      "notes": [],
+      "code": [],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "legacy-8.1.3c-1",
+          "answer": "知识库"
+        }
+      ]
+    },
+    {
+      "id": "8.1.3d",
+      "title": "8.1.3d　人工神经网络与数据挖掘",
+      "source": "主教材印刷第277—278页",
+      "blankCount": 0,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "8.1.3d"
+      ],
+      "readingText": "人工神经网络（ANN）由相互连接的人工神经元组成，通过学习调整连接权重，从输入映射到输出。深度学习利用多层网络形成复杂表示。数据挖掘是从大量数据中提取有价值的信息及知识，常见任务为分类、聚类、关联规则、预测、异常检测。",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套测试15 · 核答与辨析单选23 D；填空9 人工神经网络。"
+      ],
+      "examples": [],
+      "notes": [],
+      "code": [],
+      "figures": [],
+      "blanks": []
+    },
+    {
+      "id": "8.1.3e",
+      "title": "8.1.3e　智能控制与机器人",
+      "source": "主教材印刷第278页",
+      "blankCount": 0,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "8.1.3e"
+      ],
+      "readingText": "智能控制将AI引入控制系统，利用模糊逻辑、神经网络、自适应控制、预测控制等处理复杂和不确定问题。教材把机器人分为三代：第一代工业机器人执行重复任务，第二代自适应机器人能感知和适应环境，第三代智能机器人具备学习能力。智能控制的应用举例：无人驾驶、家庭自动化、电力系统、医疗设备。智能机器人具有感知、推理及决策能力。",
+      "supplements": [
+        "智能控制的应用举例：无人驾驶、家庭自动化、电力系统、医疗设备。智能机器人具有感知、推理及决策能力。"
+      ],
+      "labText": [],
+      "testText": [],
+      "examples": [],
+      "notes": [],
+      "code": [],
+      "figures": [],
+      "blanks": []
+    },
+    {
+      "id": "8.2.1a",
+      "title": "8.2.1a　机器学习过程及传统编程对照",
+      "source": "主教材印刷第278—279页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 3,
+      "studyKeys": [
+        "8.2.1a"
+      ],
+      "readingText": "传统编程以编写程序实现给定规则为主：数据与程序产生结果。机器学习从训练数据中建立模型，再利用模型预测新输入。教材的一般过程为数据整理、模型训练、模型评估、数据预测。学习得到的模型可保存、部署和改进。教材印刷279页 · 图8.3—8.4 模型训练及预测教材印刷279页 · 图8.5 传统编程示意教材印刷279页 · 图8.6 机器学习的一般过程教材把传统编程的目的概括为程序，把机器学习的目的概括为性能良好的模型；并指出机器学习所得知识可积累和传播。",
+      "supplements": [
+        "教材印刷279页 · 图8.3—8.4 模型训练及预测",
+        "教材印刷279页 · 图8.5 传统编程示意",
+        "教材印刷279页 · 图8.6 机器学习的一般过程",
+        "教材把传统编程的目的概括为程序，把机器学习的目的概括为性能良好的模型；并指出机器学习所得知识可积累和传播。"
+      ],
+      "labText": [],
+      "testText": [],
+      "examples": [],
+      "notes": [],
+      "code": [],
+      "figures": [
+        "教材印刷279页 · 图8.3—8.4 模型训练及预测",
+        "教材印刷279页 · 图8.5 传统编程示意",
+        "教材印刷279页 · 图8.6 机器学习的一般过程"
+      ],
+      "blanks": [
+        {
+          "id": "legacy-8.2.1a-1",
+          "answer": "数据整理、模型训练、模型评估、数据预测"
+        }
+      ]
+    },
+    {
+      "id": "8.2.1b",
+      "title": "8.2.1b　数据集、训练集与测试集",
+      "source": "主教材印刷第279—280页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 1,
+      "studyKeys": [
+        "8.2.1b"
+      ],
+      "readingText": "数据集是样本数据的集合。训练集用于学习参数，测试集用于独立评价训练后模型的性能。教材举例小数据集可按7:3或8:2划分，大数据集可使用9:1或99:1。Iris数据集有150个样本、3个类别；教材图8.7取15个样本，其中12个训练、3个测试。Iris数据集由Ronald Fisher于1936年收集整理；教材另举Adult（成年人口）、Wine（红酒）数据集。教材印刷280页 · 图8.7 数据集、训练集和测试集",
+      "supplements": [
+        "Iris数据集由Ronald Fisher于1936年收集整理；教材另举Adult（成年人口）、Wine（红酒）数据集。",
+        "教材印刷280页 · 图8.7 数据集、训练集和测试集"
+      ],
+      "labText": [],
+      "testText": [
+        "配套测试15 · 核答与辨析单选7 A；9 A。"
+      ],
+      "examples": [],
+      "notes": [
+        "教材口径与辨析训练数据越多不必然越好，数据质量和代表性也重要。实际调参应另用验证集或交叉验证，避免反复利用测试集选择模型。"
+      ],
+      "code": [],
+      "figures": [
+        "教材印刷280页 · 图8.7 数据集、训练集和测试集"
+      ],
+      "blanks": [
+        {
+          "id": "c017-8.2.1b",
+          "answer": "训练集"
+        }
+      ]
+    },
+    {
+      "id": "8.2.1c",
+      "title": "8.2.1c　样本、特征、标签",
+      "source": "主教材印刷第280—281页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "8.2.1c"
+      ],
+      "readingText": "一个样本代表一个实例，在表格中通常对应一行。特征是该实例用于建模的属性，标签是要预测的目标（分类时为类别，回归时可为数值）。一朵鸢尾花具有萼片长度、萼片宽度、花瓣长度、花瓣宽度四个特征，品种编号是分类标签。样本可带标签，也可不带。教材区分训练样本和测试样本；特征可为数值、文本、音频或图像，选择何种特征影响模型性能，选择何种标签取决于应用目的。",
+      "supplements": [
+        "教材区分训练样本和测试样本；特征可为数值、文本、音频或图像，选择何种特征影响模型性能，选择何种标签取决于应用目的。"
+      ],
+      "labText": [],
+      "testText": [
+        "配套测试15 · 核答与辨析单选14 C；填空4 样本。"
+      ],
+      "examples": [
+        "教材讲解示范／辅助计算图8.7首行：特征向量(5.1,3.5,1.4,0.2)，标签0。"
+      ],
+      "notes": [],
+      "code": [],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "c017-8.2.1c",
+          "answer": "标签"
+        }
+      ]
+    },
+    {
+      "id": "8.2.1d",
+      "title": "8.2.1d　特征矩阵与目标数组",
+      "source": "主教材印刷第281页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 1,
+      "studyKeys": [
+        "8.2.1d"
+      ],
+      "readingText": "n个样本每个有p个特征，则特征矩阵X形状为n×p，每行为一个样本，每列对应一个特征。目标数组y记录各样本的类别或连续目标，教材常用一维数组表示单目标任务。监督学习一般使用X与y进行训练。教材印刷281页 · 图8.8—8.9 特征矩阵X和目标数组y",
+      "supplements": [
+        "教材印刷281页 · 图8.8—8.9 特征矩阵X和目标数组y"
+      ],
+      "labText": [],
+      "testText": [],
+      "examples": [
+        "教材讲解示范／辅助计算完整Iris数据X为150×4，y为150个类别编号。"
+      ],
+      "notes": [],
+      "code": [],
+      "figures": [
+        "教材印刷281页 · 图8.8—8.9 特征矩阵X和目标数组y"
+      ],
+      "blanks": [
+        {
+          "id": "legacy-8.2.1d-1",
+          "answer": "n×p"
+        }
+      ]
+    },
+    {
+      "id": "8.2.1e",
+      "title": "8.2.1e　监督学习：分类和回归",
+      "source": "主教材印刷第281—283页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 2,
+      "studyKeys": [
+        "8.2.1e"
+      ],
+      "readingText": "机器学习按教材分为监督、无监督、半监督、强化学习四类。监督学习从带标签样本学习特征与目标的关系。分类输出离散类别；回归输出连续值。常见方法有线性回归、k近邻、决策树、支持向量机及神经网络。教材印刷282页 · 图8.10 机器学习的分类教材印刷282页 · 图8.11 监督学习教材图8.11的11个已知样本中有6个三角形、5个圆点；坐标形成特征矩阵，形状类别形成标签。",
+      "supplements": [
+        "教材印刷282页 · 图8.10 机器学习的分类",
+        "教材印刷282页 · 图8.11 监督学习",
+        "教材图8.11的11个已知样本中有6个三角形、5个圆点；坐标形成特征矩阵，形状类别形成标签。"
+      ],
+      "labText": [],
+      "testText": [
+        "配套测试15 · 核答与辨析单选12 A；19 A（教材常规分类任务口径）。"
+      ],
+      "examples": [],
+      "notes": [],
+      "code": [],
+      "figures": [
+        "教材印刷282页 · 图8.10 机器学习的分类",
+        "教材印刷282页 · 图8.11 监督学习"
+      ],
+      "blanks": [
+        {
+          "id": "legacy-8.2.1e-1",
+          "answer": "监督学习"
+        }
+      ]
+    },
+    {
+      "id": "8.2.1f",
+      "title": "8.2.1f　无监督学习与聚类",
+      "source": "主教材印刷第283—284页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 2,
+      "studyKeys": [
+        "8.2.1f"
+      ],
+      "readingText": "无监督学习使用不带目标标签的训练数据，发现内在结构和规律。聚类按相似程度形成若干簇，降维等也属于常见无监督任务。聚类与分类不同：分类学习给定类别，聚类不依赖预先给出的类别标签。教材印刷283页 · 图8.13 无监督学习教材印刷284页 · 图8.14 电影数据聚类教材还列举降维、生成模型等无监督学习方法，图8.13展示30个无标签点经过学习形成3类。",
+      "supplements": [
+        "教材印刷283页 · 图8.13 无监督学习",
+        "教材印刷284页 · 图8.14 电影数据聚类",
+        "教材还列举降维、生成模型等无监督学习方法，图8.13展示30个无标签点经过学习形成3类。"
+      ],
+      "labText": [],
+      "testText": [
+        "配套测试15 · 核答与辨析单选20 B。"
+      ],
+      "examples": [],
+      "notes": [],
+      "code": [],
+      "figures": [
+        "教材印刷283页 · 图8.13 无监督学习",
+        "教材印刷284页 · 图8.14 电影数据聚类"
+      ],
+      "blanks": [
+        {
+          "id": "c017-8.2.1f",
+          "answer": "不带目标标签"
+        }
+      ]
+    },
+    {
+      "id": "8.2.1g",
+      "title": "8.2.1g　半监督学习",
+      "source": "主教材印刷第284页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 1,
+      "studyKeys": [
+        "8.2.1g"
+      ],
+      "readingText": "半监督学习同时利用少量带标签数据与大量无标签数据，目的在于减少标注成本并利用未标注样本提高模型性能。图8.15示意带类别信息和不带类别信息的数据共同参与训练。教材印刷284页 · 图8.15 半监督学习",
+      "supplements": [
+        "教材印刷284页 · 图8.15 半监督学习"
+      ],
+      "labText": [],
+      "testText": [
+        "配套测试15 · 核答与辨析单选15 C。"
+      ],
+      "examples": [],
+      "notes": [],
+      "code": [],
+      "figures": [
+        "教材印刷284页 · 图8.15 半监督学习"
+      ],
+      "blanks": [
+        {
+          "id": "legacy-8.2.1g-1",
+          "answer": "半监督学习"
+        }
+      ]
+    },
+    {
+      "id": "8.2.1h",
+      "title": "8.2.1h　强化学习与智能体",
+      "source": "主教材印刷第284—285页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 1,
+      "studyKeys": [
+        "8.2.1h"
+      ],
+      "readingText": "强化学习通过智能体与环境交互获得反馈，学习能使长期奖励较高的行为策略。五个要素：智能体(agent)执行动作并学习；环境(environment)是外部情境；状态(state)描述当前情况；行动(action)改变环境；奖励(reward)为行动反馈。教材列举马尔可夫决策过程、动态规划、时间差分学习，深度强化学习结合深度网络。教材印刷284页 · 图8.16 强化学习教材以2016年AlphaGo举例，说明强化学习是其中的关键技术之一。",
+      "supplements": [
+        "教材印刷284页 · 图8.16 强化学习",
+        "教材以2016年AlphaGo举例，说明强化学习是其中的关键技术之一。"
+      ],
+      "labText": [],
+      "testText": [
+        "配套测试15 · 核答与辨析单选13 D。"
+      ],
+      "examples": [],
+      "notes": [],
+      "code": [],
+      "figures": [
+        "教材印刷284页 · 图8.16 强化学习"
+      ],
+      "blanks": [
+        {
+          "id": "c017-8.2.1h",
+          "answer": "奖励"
+        }
+      ]
+    },
+    {
+      "id": "8.2.1i",
+      "title": "8.2.1i　模型评估",
+      "source": "主教材印刷第285页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "8.2.1i"
+      ],
+      "readingText": "分类准确率为正确预测样本数÷总样本数。例如20朵花识别正确16朵，准确率为0.8。类别不平衡时准确率可能误导，应结合精确率、召回率、混淆矩阵、ROC曲线等评价。",
+      "supplements": [],
+      "labText": [],
+      "testText": [],
+      "examples": [],
+      "notes": [
+        "教材口径与辨析补充辨析：精确率TP/(TP+FP)，召回率TP/(TP+FN)；需要指定正类。回归问题不使用分类准确率作为默认评分。"
+      ],
+      "code": [],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "legacy-8.2.1i-1",
+          "answer": "正确预测样本数÷总样本数"
+        }
+      ]
+    },
+    {
+      "id": "8.2.2a",
+      "title": "8.2.2a　线性回归：模型与拟合",
+      "source": "主教材印刷第282—283、285—286页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 2,
+      "studyKeys": [
+        "8.2.2a"
+      ],
+      "readingText": "一元线性回归的模型为y=a₀+a₁x，其中a₀是截距，a₁是斜率。常用普通最小二乘法求使残差平方和最小的参数。sklearn.linear_model.LinearRegression创建模型，fit(X,y)训练，intercept_与coef_查看参数，predict(Xnew)预测。输入X必须为二维，单特征数据可reshape(-1,1)。教材印刷283页 · 图8.12 线性回归教材印刷286页 · 图8.17 列表转换为二维矩阵表8.1 数学和物理成绩（原书数据）序号数学物理113697212591312292487765108936113857111828707899478107473",
+      "supplements": [
+        "教材印刷283页 · 图8.12 线性回归",
+        "教材印刷286页 · 图8.17 列表转换为二维矩阵",
+        "表8.1 数学和物理成绩（原书数据）序号数学物理113697212591312292487765108936113857111828707899478107473"
+      ],
+      "labText": [],
+      "testText": [
+        "配套测试15 · 核答与辨析单选22 B；填空5 回归分析（题目定义泛指回归分析，不限线性回归）。"
+      ],
+      "examples": [
+        "教材讲解示范／辅助计算原书例8.1按代码中的10对成绩拟合，截距49.643379、斜率0.335160。题干要求数学100和110分时，物理预测约83.1594、86.5110；原书代码使用167和175，结果约105.6151、108.2963。"
+      ],
+      "notes": [
+        "教材口径与辨析教材282—283页以点到直线距离之和最短解释，普通最小二乘线性回归实际最小化纵向残差平方和。286页题干与预测输入冲突，已分别计算。"
+      ],
+      "code": [
+        "import numpy as np\nfrom sklearn.linear_model import LinearRegression\nX = np.array([136,125,122,87,108,113,111,70,94,74]).reshape(-1,1)\ny = [97,91,92,76,93,85,82,78,78,73]\nlr = LinearRegression().fit(X,y)\nprint(lr.intercept_,lr.coef_)\nprint(lr.predict([[100],[110]]))"
+      ],
+      "figures": [
+        "教材印刷283页 · 图8.12 线性回归",
+        "教材印刷286页 · 图8.17 列表转换为二维矩阵"
+      ],
+      "blanks": [
+        {
+          "id": "c017-8.2.2a",
+          "answer": "最小二乘法"
+        }
+      ]
+    },
+    {
+      "id": "8.2.2b",
+      "title": "8.2.2b　配套实验1—2：人均消费与GDP",
+      "source": "主教材印刷第285—286页",
+      "blankCount": 0,
+      "labCount": 1,
+      "imageCount": 0,
+      "studyKeys": [
+        "8.2.2b"
+      ],
+      "readingText": "配套表7.1给出2015—2024年人均GDP与消费支出。以GDP为自变量、消费为因变量，建立线性回归。Excel可使用散点图添加线性趋势线并显示公式与R²；Python可用同一数据训练模型。配套表7.1 居民人均消费支出与GDP年份人均消费支出/元人均GDP/元20151571249351201617111539802017183225966020181985364644201921559708922020212107244720212410080976202224538856982023267968935820242822795749",
+      "supplements": [
+        "配套表7.1 居民人均消费支出与GDP年份人均消费支出/元人均GDP/元20151571249351201617111539802017183225966020181985364644201921559708922020212107244720212410080976202224538856982023267968935820242822795749"
+      ],
+      "labText": [
+        "配套上机指导配套38—39页任务1—2：在Excel计算截距、权重、R²，再用Python预测GDP=100000时的消费。独立拟合结果：截距2588.205338，斜率0.26502196，R²=0.99112650，预测29090.4013元。"
+      ],
+      "testText": [],
+      "examples": [],
+      "notes": [
+        "教材口径与辨析Excel界面未实机运行；计算结果使用同一组数据在sklearn验证。"
+      ],
+      "code": [
+        "import numpy as np\nfrom sklearn.linear_model import LinearRegression\nX=np.array([49351,53980,59660,64644,70892,72447,80976,85698,89358,95749]).reshape(-1,1)\ny=[15712,17111,18322,19853,21559,21210,24100,24538,26796,28227]\nlr=LinearRegression().fit(X,y)\nprint(lr.intercept_,lr.coef_,lr.score(X,y),lr.predict([[100000]]))"
+      ],
+      "figures": [],
+      "blanks": []
+    },
+    {
+      "id": "8.2.2c",
+      "title": "8.2.2c　配套实验3：学习时长与成绩",
+      "source": "主教材印刷第286页",
+      "blankCount": 0,
+      "labCount": 1,
+      "imageCount": 0,
+      "studyKeys": [
+        "8.2.2c"
+      ],
+      "readingText": "对表7.2的学习时间和成绩建立一元回归。需要补全类名、训练方法与预测方法。配套表7.2 学习时间和成绩学习时间/h成绩0.5101131.5202502.5483753.5734814.5645905.593",
+      "supplements": [
+        "配套表7.2 学习时间和成绩学习时间/h成绩0.5101131.5202502.5483753.5734814.5645905.593"
+      ],
+      "labText": [
+        "配套上机指导配套39页任务3：依次填LinearRegression、fit、predict。预测3.25和4.25小时的成绩分别约60.3727、77.5。"
+      ],
+      "testText": [],
+      "examples": [],
+      "notes": [],
+      "code": [
+        "import numpy as np\nfrom sklearn.linear_model import LinearRegression\nX=np.arange(0.5,6,0.5).reshape(-1,1)\ny=[10,13,20,50,48,75,73,81,64,90,93]\nlds=LinearRegression().fit(X,y)\nprint(lds.predict([[3.25],[4.25]]))"
+      ],
+      "figures": [],
+      "blanks": []
+    },
+    {
+      "id": "8.2.2d",
+      "title": "8.2.2d　k近邻算法（kNN）",
+      "source": "主教材印刷第286—288页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "8.2.2d"
+      ],
+      "readingText": "kNN分类先计算待预测样本与训练样本的距离（常用欧氏距离），再选距离最小的k个邻居，最后按多数投票决定类别。k是需要合理选择的参数。KNeighborsClassifier(n_neighbors=3)创建模型；fit训练；score测试；predict预测。特征不同量纲时应考虑缩放。教材将kNN的步骤概括为计算距离、选择邻居、决策分类；图8.11在k=3时两个邻居为三角、一个为圆点，故判为三角。train_test_split的默认拆分比例为75:25，返回训练及测试特征矩阵、训练及测试目标数组。k近邻最常用的决策规则是多数投票。",
+      "supplements": [
+        "教材将kNN的步骤概括为计算距离、选择邻居、决策分类；图8.11在k=3时两个邻居为三角、一个为圆点，故判为三角。train_test_split的默认拆分比例为75:25，返回训练及测试特征矩阵、训练及测试目标数组。",
+        "k近邻最常用的决策规则是多数投票。"
+      ],
+      "labText": [],
+      "testText": [
+        "配套测试15 · 核答与辨析单选21 A；填空6 score(Xtest,ytest)；7 predict(Xnew)。"
+      ],
+      "examples": [
+        "教材讲解示范／辅助计算例8.2：Iris数据按random_state=0拆分，k=3，默认测试集比例25%。本环境准确率约0.973684，输入[[4,3,5,3]]预测为类别2。"
+      ],
+      "notes": [],
+      "code": [
+        "from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsClassifier\nX,y=load_iris(return_X_y=True)\nXtr,Xte,ytr,yte=train_test_split(X,y,random_state=0)\nknn=KNeighborsClassifier(n_neighbors=3).fit(Xtr,ytr)\nprint(knn.score(Xte,yte),knn.predict([[4,3,5,3]]))"
+      ],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "c015-3",
+          "answer": "多数投票"
+        }
+      ]
+    },
+    {
+      "id": "8.2.2e",
+      "title": "8.2.2e　配套实验4—5：kNN分类",
+      "source": "主教材印刷第287—288页",
+      "blankCount": 0,
+      "labCount": 1,
+      "imageCount": 0,
+      "studyKeys": [
+        "8.2.2e"
+      ],
+      "readingText": "使用已标注样本训练k近邻分类器，预测输入必须为二维。实验4用两类动作次数判定电影类别；实验5用年龄、收入预测潜在客户。",
+      "supplements": [],
+      "labText": [
+        "配套上机指导配套39—41页任务4：空格np、knn、0，k=2，预测(5,29)类别1。任务5：k未指定，示范取3，填3、X、predict；预测(42,85)类别1。"
+      ],
+      "testText": [],
+      "examples": [],
+      "notes": [
+        "教材口径与辨析这两个小样本仅作算法演示，不能证明实际预测可靠；任务5的k=3为本讲义选定值，并非题目唯一指定值。"
+      ],
+      "code": [
+        "from sklearn.neighbors import KNeighborsClassifier\nX=[[100,5],[95,3],[105,31],[2,59],[3,60],[10,80]]\ny=[0,0,0,1,1,1]\nprint(KNeighborsClassifier(n_neighbors=2).fit(X,y).predict([[5,29]]))\nX=[[a,2*a] for a in range(25,71,5)]\ny=[0,0,1,1,1,1,0,0,0,0]\nprint(KNeighborsClassifier(n_neighbors=3).fit(X,y).predict([[42,85]]))"
+      ],
+      "figures": [],
+      "blanks": []
+    },
+    {
+      "id": "8.2.2f",
+      "title": "8.2.2f　k均值聚类（k-means）",
+      "source": "主教材印刷第288—290页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 2,
+      "studyKeys": [
+        "8.2.2f"
+      ],
+      "readingText": "k均值将n个无标签样本分为k个互不相交的簇。初始化k个中心，将样本分配给距离最近的中心，再以各簇样本均值更新中心，反复迭代直至稳定或达到停止条件。sklearn.cluster.KMeans(n_clusters=k)构造模型，fit(X)训练，predict(X)输出簇编号。教材印刷288页 · 图8.18 k均值算法基本思想教材印刷290页 · 图8.19 k均值聚类结果表8.2 电影数据电影动作A动作B战狼1005红海行动953碟中谍610531前任3259春娇与志明360泰坦尼克号1080",
+      "supplements": [
+        "教材印刷288页 · 图8.18 k均值算法基本思想",
+        "教材印刷290页 · 图8.19 k均值聚类结果",
+        "表8.2 电影数据电影动作A动作B战狼1005红海行动953碟中谍610531前任3259春娇与志明360泰坦尼克号1080"
+      ],
+      "labText": [],
+      "testText": [],
+      "examples": [
+        "教材讲解示范／辅助计算例8.3：按表8.2的六部电影数据聚为两簇。前三部动作A较多，后三部动作B较多。簇编号可以互换，不是已知类别标签。"
+      ],
+      "notes": [
+        "教材口径与辨析教材289页表中(100,5)、(95,3)、(2,59)、(3,60)与代码中的(100,25)、(95,43)、(26,60)、(33,70)不同。本例按表8.2重编；原书import Kmeans大小写也不正确，应为KMeans。"
+      ],
+      "code": [
+        "from sklearn.cluster import KMeans\nX=[[100,5],[95,3],[105,31],[2,59],[3,60],[10,80]]\nmodel=KMeans(n_clusters=2,random_state=0,n_init=10).fit(X)\nprint(model.labels_,model.cluster_centers_)"
+      ],
+      "figures": [
+        "教材印刷288页 · 图8.18 k均值算法基本思想",
+        "教材印刷290页 · 图8.19 k均值聚类结果"
+      ],
+      "blanks": [
+        {
+          "id": "c017-8.2.2f",
+          "answer": "各簇样本均值"
+        }
+      ]
+    },
+    {
+      "id": "8.2.2g",
+      "title": "8.2.2g　配套实验6：鸢尾花聚类",
+      "source": "主教材印刷第288—290页",
+      "blankCount": 0,
+      "labCount": 1,
+      "imageCount": 0,
+      "studyKeys": [
+        "8.2.2g"
+      ],
+      "readingText": "用萼片长和宽两列特征对12个样本做无监督聚类，指定k=3。散点图根据簇编号着色。配套表7.5 鸢尾花特征值sepal_length/cmsepal_width/cm5.13.54.934.73.24.63.173.26.43.26.93.15.52.36.33.35.82.77.136.32.9",
+      "supplements": [
+        "配套表7.5 鸢尾花特征值sepal_length/cmsepal_width/cm5.13.54.934.73.24.63.173.26.43.26.93.15.52.36.33.35.82.77.136.32.9"
+      ],
+      "labText": [
+        "配套上机指导配套41—42页任务6：补全KMeans、3、fit。下面固定random_state和n_init，便于重复演示；聚类编号本身无物种意义。"
+      ],
+      "testText": [],
+      "examples": [],
+      "notes": [],
+      "code": [
+        "from sklearn.cluster import KMeans\nX=[[5.1,3.5],[4.9,3],[4.7,3.2],[4.6,3.1],[7,3.2],[6.4,3.2],[6.9,3.1],[5.5,2.3],[6.3,3.3],[5.8,2.7],[7.1,3],[6.3,2.9]]\nm=KMeans(n_clusters=3,random_state=0,n_init=10).fit(X)\nprint(m.labels_)"
+      ],
+      "figures": [],
+      "blanks": []
+    },
+    {
+      "id": "8.3.1a",
+      "title": "8.3.1a　生物神经元与MP模型",
+      "source": "主教材印刷第290—292页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 3,
+      "studyKeys": [
+        "8.3.1a"
+      ],
+      "readingText": "生物神经元由细胞体、树突、轴突等组成；树突接收信号，细胞体综合信号，轴突输出信号。MP模型抽象为输入、处理、输出三个环节：对输入xᵢ乘以连接权重wᵢ，求加权和，减去阈值θ，再由激活函数得到输出。教材阶跃函数在净输入≥0时输出1，否则输出0。教材印刷291页 · 图8.20 神经元结构教材印刷291页 · 图8.21 MP模型教材印刷292页 · 图8.22 阶跃函数教材说明细胞体接受信号后改变电位，超过阈值时兴奋，通过轴突向其他神经元发送信号；阶跃输出1和0分别代表激活与抑制。阶跃函数输出1和0，分别对应激活、抑制。",
+      "supplements": [
+        "教材印刷291页 · 图8.20 神经元结构",
+        "教材印刷291页 · 图8.21 MP模型",
+        "教材印刷292页 · 图8.22 阶跃函数",
+        "教材说明细胞体接受信号后改变电位，超过阈值时兴奋，通过轴突向其他神经元发送信号；阶跃输出1和0分别代表激活与抑制。",
+        "阶跃函数输出1和0，分别对应激活、抑制。"
+      ],
+      "labText": [],
+      "testText": [
+        "配套测试15 · 核答与辨析单选24 A；25 C（遗漏激活函数）；填空8 阈值。"
+      ],
+      "examples": [
+        "教材讲解示范／辅助计算净输入z=Σwᵢxᵢ−θ；输出y=sgn(z)，此处sgn表示教材二值阶跃函数，并非通常三值符号函数。"
+      ],
+      "notes": [],
+      "code": [],
+      "figures": [
+        "教材印刷291页 · 图8.20 神经元结构",
+        "教材印刷291页 · 图8.21 MP模型",
+        "教材印刷292页 · 图8.22 阶跃函数"
+      ],
+      "blanks": [
+        {
+          "id": "c015-4",
+          "answer": "激活、抑制"
+        }
+      ]
+    },
+    {
+      "id": "8.3.2a",
+      "title": "8.3.2a　单层感知机与逻辑运算",
+      "source": "主教材印刷第292—293页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 2,
+      "studyKeys": [
+        "8.3.2a"
+      ],
+      "readingText": "感知机由传递特征的输入层和执行MP计算的输出层组成。学习调整权重和阈值；单个线性阈值单元可处理二类线性可分问题。w₁=w₂=1时，阈值2实现逻辑与，阈值1实现逻辑或。单个感知机不能实现异或。教材印刷292页 · 图8.23 感知机教材印刷293页 · 图8.24—8.25 与运算和或运算教材记载1957年Frank Rosenblatt提出感知机，输入层神经元数量取决于样本的特征数。",
+      "supplements": [
+        "教材印刷292页 · 图8.23 感知机",
+        "教材印刷293页 · 图8.24—8.25 与运算和或运算",
+        "教材记载1957年Frank Rosenblatt提出感知机，输入层神经元数量取决于样本的特征数。"
+      ],
+      "labText": [],
+      "testText": [
+        "配套测试15 · 核答与辨析填空10 1；11 0。"
+      ],
+      "examples": [
+        "教材讲解示范／辅助计算配套图15.1：x₁=x₂=1、θ=1，净输入1，输出1。图15.2两个隐含单元净输入均为−0.5，输出均0；输出层净输入−0.5，最终0。"
+      ],
+      "notes": [],
+      "code": [
+        "def step(z):\n    return int(z>=0)\nfor a,b in [(0,0),(0,1),(1,0),(1,1)]:\n    print(a,b,step(a+b-2),step(a+b-1))\nassert step(step(.5-.5-.5)+step(.5-.5-.5)-.5)==0"
+      ],
+      "figures": [
+        "教材印刷292页 · 图8.23 感知机",
+        "教材印刷293页 · 图8.24—8.25 与运算和或运算"
+      ],
+      "blanks": [
+        {
+          "id": "c017-8.3.2a",
+          "answer": "异或"
+        }
+      ]
+    },
+    {
+      "id": "8.3.2b",
+      "title": "8.3.2b　多层前馈网络及参数计算",
+      "source": "主教材印刷第293—295页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 2,
+      "studyKeys": [
+        "8.3.2b"
+      ],
+      "readingText": "教材用输入层、隐含层与输出层描述多层感知机。前馈网络的数据沿输入到输出单向传播；教材所画全连接MLP相邻层全连接，同层不连接。权重与阈值（或偏置）是模型参数。若各层节点为n₀,n₁,…，参数数为相邻层权重乘积与后一层偏置数之和。图8.26为48个权重+9个阈值=57；图8.27为72+15=87。教材印刷293页 · 图8.26 单隐含层神经网络教材印刷294页 · 图8.27 双隐含层神经网络",
+      "supplements": [
+        "教材印刷293页 · 图8.26 单隐含层神经网络",
+        "教材印刷294页 · 图8.27 双隐含层神经网络"
+      ],
+      "labText": [],
+      "testText": [
+        "配套测试15 · 核答与辨析单选26 C；27 D。"
+      ],
+      "examples": [],
+      "notes": [
+        "教材口径与辨析全连接、无跨层连接描述的是教材绘制的MLP，不是全部前馈网络的必要条件。"
+      ],
+      "code": [],
+      "figures": [
+        "教材印刷293页 · 图8.26 单隐含层神经网络",
+        "教材印刷294页 · 图8.27 双隐含层神经网络"
+      ],
+      "blanks": [
+        {
+          "id": "c017-8.3.2b",
+          "answer": "隐含层"
+        }
+      ]
+    },
+    {
+      "id": "8.3.2c",
+      "title": "8.3.2c　多层感知机：Iris分类",
+      "source": "主教材印刷第294—295页",
+      "blankCount": 0,
+      "labCount": 0,
+      "imageCount": 1,
+      "studyKeys": [
+        "8.3.2c"
+      ],
+      "readingText": "MLPClassifier创建多层感知机，教材例8.4默认4个输入、100个隐含单元、3个输出。随机种子random_state控制随机初始化等过程；fit训练，predict预测。教材报告最大迭代次数200时可能尚未收敛。教材印刷295页 · 图8.28 鸢尾花分类感知机",
+      "supplements": [
+        "教材印刷295页 · 图8.28 鸢尾花分类感知机"
+      ],
+      "labText": [],
+      "testText": [],
+      "examples": [],
+      "notes": [
+        "教材口径与辨析教材294页第二个“y特征矩阵”应理解为目标数组。例8.4使用整个数据集训练，仅展示预测，不是独立泛化评估。"
+      ],
+      "code": [
+        "from sklearn.datasets import load_iris\nfrom sklearn.neural_network import MLPClassifier\nX,y=load_iris(return_X_y=True)\nmlp=MLPClassifier(random_state=11,max_iter=200).fit(X,y)\nprint(mlp.predict([[4,3,5,3]]))"
+      ],
+      "figures": [
+        "教材印刷295页 · 图8.28 鸢尾花分类感知机"
+      ],
+      "blanks": []
+    },
+    {
+      "id": "8.3.2d",
+      "title": "8.3.2d　配套实验7：感知机模型",
+      "source": "主教材印刷第294—295页",
+      "blankCount": 0,
+      "labCount": 1,
+      "imageCount": 0,
+      "studyKeys": [
+        "8.3.2d"
+      ],
+      "readingText": "教材配套任务以身高和体重作为两个输入特征，以表中二元标签训练MLPClassifier。实验目的仅是了解模型调用方式。",
+      "supplements": [],
+      "labText": [
+        "配套上机指导配套42—43页任务7：程序空格MLPClassifier、mlp、1。实验表7.6属于人为构造的微型数据，实际结果依赖训练；身高体重不能可靠推断个人性别，不应用于现实身份判断。"
+      ],
+      "testText": [],
+      "examples": [],
+      "notes": [
+        "教材口径与辨析保留配套代码填空关联，不将此预测任务用于现实个人识别。本轮未运行该实验。"
+      ],
+      "code": [],
+      "figures": [],
+      "blanks": []
+    },
+    {
+      "id": "8.3.3a",
+      "title": "8.3.3a　深度学习与反向传播",
+      "source": "主教材印刷第295—296页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "8.3.3a"
+      ],
+      "readingText": "深度学习利用具有多个隐含层的深度神经网络。训练常用前向传播获得预测，计算预测与标签的损失，再用反向传播（BP）计算梯度，优化器依据梯度更新参数。反向传播与梯度下降不是同一概念：前者计算梯度，后者使用梯度优化参数。",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套测试15 · 核答与辨析单选29 A。"
+      ],
+      "examples": [],
+      "notes": [],
+      "code": [],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "legacy-8.3.3a-1",
+          "answer": "反向传播（BP）"
+        }
+      ]
+    },
+    {
+      "id": "8.3.3b",
+      "title": "8.3.3b　常见深度学习框架",
+      "source": "主教材印刷第296页",
+      "blankCount": 0,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "8.3.3b"
+      ],
+      "readingText": "教材列出TensorFlow、PyTorch、Keras、PaddlePaddle。它们提供数据处理、模型构建、训练、评估与部署的API。TensorFlow由Google推出，PyTorch源自Facebook，PaddlePaddle由百度推出；教材将Keras介绍为TensorFlow的高层API之一。教材对框架的用途举例：TensorFlow主要用于工业界；PyTorch基于Python、常用于大学机器学习课程；Keras提供高层API；PaddlePaddle用于图像、语音、自然语言处理和推荐等。",
+      "supplements": [
+        "教材对框架的用途举例：TensorFlow主要用于工业界；PyTorch基于Python、常用于大学机器学习课程；Keras提供高层API；PaddlePaddle用于图像、语音、自然语言处理和推荐等。"
+      ],
+      "labText": [],
+      "testText": [
+        "配套测试15 · 核答与辨析单选30 D（Anaconda是环境和包管理相关发行平台，不是深度学习框架）。"
+      ],
+      "examples": [],
+      "notes": [
+        "教材口径与辨析框架归属与版本是教材出版时口径，不将其当作当前软件版本说明。"
+      ],
+      "code": [],
+      "figures": [],
+      "blanks": []
+    },
+    {
+      "id": "8.4a",
+      "title": "8.4a　MNIST手写数字与数据准备",
+      "source": "主教材印刷第296—297页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "8.4a"
+      ],
+      "readingText": "MNIST数据集含60000张训练图像和10000张测试图像，每张28×28像素灰度图，对应0—9数字类别。教材从CSV读取数据，首列是标签，其余784列像素；像素转float32，标签转int64，再转PyTorch张量，通过TensorDataset与DataLoader组织批次。MNIST英文全称为Modified National Institute of Standards and Technology；原书安装命令为pip install torch，以及pip install torch torchvision torchaudio。教材数据路径分别为C:/TEST/mnist_train.csv及C:/TEST/mnist_test.csv。教材代码步骤（按原书变量及流程整理）import numpy as np\nimport pandas as pd\nimport torch\nimport torch.nn as nn\nimport torch.utils.data\nimport matplotlib.pyplot as plt\ndf_train = pd.read_csv('C:/TEST/mnist_train.csv', header=None)\ndf_test = pd.read_csv('C:/TEST/mnist_test.csv', header=None)\nX_train = df_train.iloc[:, 1:].values.astype(np.float32)\ny_train = df_train.iloc[:, 0].values.astype(np.int64)\nX_test = df_test.iloc[:, 1:].values.astype(np.float32)\ny_test = df_test.iloc[:, 0].values.astype(np.int64)\nX_train, y_train = torch.tensor(X_train), torch.tensor(y_train)\nX_test, y_test = torch.tensor(X_test), torch.tensor(y_test)\ntrain_loader = torch.utils.data.DataLoader(torch.utils.data.TensorDataset(X_train,y_train), batch_size=64, shuffle=True)\ntest_loader = torch.utils.data.DataLoader(torch.utils.data.TensorDataset(X_test,y_test), batch_size=1000, shuffle=False)",
+      "supplements": [
+        "MNIST英文全称为Modified National Institute of Standards and Technology；原书安装命令为pip install torch，以及pip install torch torchvision torchaudio。教材数据路径分别为C:/TEST/mnist_train.csv及C:/TEST/mnist_test.csv。",
+        "教材代码步骤（按原书变量及流程整理）import numpy as np\nimport pandas as pd\nimport torch\nimport torch.nn as nn\nimport torch.utils.data\nimport matplotlib.pyplot as plt\ndf_train = pd.read_csv('C:/TEST/mnist_train.csv', header=None)\ndf_test = pd.read_csv('C:/TEST/mnist_test.csv', header=None)\nX_train = df_train.iloc[:, 1:].values.astype(np.float32)\ny_train = df_train.iloc[:, 0].values.astype(np.int64)\nX_test = df_test.iloc[:, 1:].values.astype(np.float32)\ny_test = df_test.iloc[:, 0].values.astype(np.int64)\nX_train, y_train = torch.tensor(X_train), torch.tensor(y_train)\nX_test, y_test = torch.tensor(X_test), torch.tensor(y_test)\ntrain_loader = torch.utils.data.DataLoader(torch.utils.data.TensorDataset(X_train,y_train), batch_size=64, shuffle=True)\ntest_loader = torch.utils.data.DataLoader(torch.utils.data.TensorDataset(X_test,y_test), batch_size=1000, shuffle=False)"
+      ],
+      "labText": [],
+      "testText": [
+        "配套测试15 · 核答与辨析单选28 B。"
+      ],
+      "examples": [],
+      "notes": [],
+      "code": [
+        "import numpy as np\nimport pandas as pd\nimport torch\nimport torch.nn as nn\nimport torch.utils.data\nimport matplotlib.pyplot as plt\ndf_train = pd.read_csv('C:/TEST/mnist_train.csv', header=None)\ndf_test = pd.read_csv('C:/TEST/mnist_test.csv', header=None)\nX_train = df_train.iloc[:, 1:].values.astype(np.float32)\ny_train = df_train.iloc[:, 0].values.astype(np.int64)\nX_test = df_test.iloc[:, 1:].values.astype(np.float32)\ny_test = df_test.iloc[:, 0].values.astype(np.int64)\nX_train, y_train = torch.tensor(X_train), torch.tensor(y_train)\nX_test, y_test = torch.tensor(X_test), torch.tensor(y_test)\ntrain_loader = torch.utils.data.DataLoader(torch.utils.data.TensorDataset(X_train,y_train), batch_size=64, shuffle=True)\ntest_loader = torch.utils.data.DataLoader(torch.utils.data.TensorDataset(X_test,y_test), batch_size=1000, shuffle=False)"
+      ],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "c017-8.4a",
+          "answer": "28×28"
+        }
+      ]
+    },
+    {
+      "id": "8.4b",
+      "title": "8.4b　手写数字模型与训练",
+      "source": "主教材印刷第297—299页",
+      "blankCount": 0,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "8.4b"
+      ],
+      "readingText": "教材模型依次为Flatten、Linear(784,128)、ReLU、Linear(128,64)、ReLU、Linear(64,10)。训练用CrossEntropyLoss与SGD(lr=0.01)，10个epoch，训练批次64、测试批次1000。训练循环按前向传播、计算损失、zero_grad清梯度、backward求梯度、step更新参数执行。可选择CUDA或CPU。教材代码步骤（按原书变量及流程整理）model = nn.Sequential(nn.Flatten(), nn.Linear(28*28,128), nn.ReLU(), nn.Linear(128,64), nn.ReLU(), nn.Linear(64,10))\ndevice = torch.device('cuda' if torch.cuda.is_available() else 'cpu')\nmodel.to(device)\ncriterion = nn.CrossEntropyLoss()\noptimizer = torch.optim.SGD(model.parameters(), lr=0.01)\nnum_epochs = 10\nfor epoch in range(num_epochs):\n    model.train()\n    for batch_idx, (images, labels) in enumerate(train_loader):\n        images, labels = images.to(device), labels.to(device)\n        outputs = model(images)\n        loss = criterion(outputs, labels)\n        optimizer.zero_grad()\n        loss.backward()\n        optimizer.step()\n        if (batch_idx+1) % 100 == 0:\n            print(f'Epoch [{epoch+1}/{num_epochs}], Step [{batch_idx+1}/{len(train_loader)}], Loss: {loss.item():.4f}')",
+      "supplements": [
+        "教材代码步骤（按原书变量及流程整理）model = nn.Sequential(nn.Flatten(), nn.Linear(28*28,128), nn.ReLU(), nn.Linear(128,64), nn.ReLU(), nn.Linear(64,10))\ndevice = torch.device('cuda' if torch.cuda.is_available() else 'cpu')\nmodel.to(device)\ncriterion = nn.CrossEntropyLoss()\noptimizer = torch.optim.SGD(model.parameters(), lr=0.01)\nnum_epochs = 10\nfor epoch in range(num_epochs):\n    model.train()\n    for batch_idx, (images, labels) in enumerate(train_loader):\n        images, labels = images.to(device), labels.to(device)\n        outputs = model(images)\n        loss = criterion(outputs, labels)\n        optimizer.zero_grad()\n        loss.backward()\n        optimizer.step()\n        if (batch_idx+1) % 100 == 0:\n            print(f'Epoch [{epoch+1}/{num_epochs}], Step [{batch_idx+1}/{len(train_loader)}], Loss: {loss.item():.4f}')"
+      ],
+      "labText": [],
+      "testText": [],
+      "examples": [
+        "教材讲解示范／辅助计算网络参数：784×128+128+128×64+64+64×10+10=109386个（辅助计算）。"
+      ],
+      "notes": [
+        "教材口径与辨析教材示范未附CSV素材，不能声称完整训练已运行；真实训练通常需检查数据预处理、归一化与收敛情况。"
+      ],
+      "code": [
+        "model = nn.Sequential(nn.Flatten(), nn.Linear(28*28,128), nn.ReLU(), nn.Linear(128,64), nn.ReLU(), nn.Linear(64,10))\ndevice = torch.device('cuda' if torch.cuda.is_available() else 'cpu')\nmodel.to(device)\ncriterion = nn.CrossEntropyLoss()\noptimizer = torch.optim.SGD(model.parameters(), lr=0.01)\nnum_epochs = 10\nfor epoch in range(num_epochs):\n    model.train()\n    for batch_idx, (images, labels) in enumerate(train_loader):\n        images, labels = images.to(device), labels.to(device)\n        outputs = model(images)\n        loss = criterion(outputs, labels)\n        optimizer.zero_grad()\n        loss.backward()\n        optimizer.step()\n        if (batch_idx+1) % 100 == 0:\n            print(f'Epoch [{epoch+1}/{num_epochs}], Step [{batch_idx+1}/{len(train_loader)}], Loss: {loss.item():.4f}')"
+      ],
+      "figures": [],
+      "blanks": []
+    },
+    {
+      "id": "8.4c",
+      "title": "8.4c　模型评估与单图预测",
+      "source": "主教材印刷第298—299页",
+      "blankCount": 0,
+      "labCount": 0,
+      "imageCount": 1,
+      "studyKeys": [
+        "8.4c"
+      ],
+      "readingText": "预测时模型输出10个类别分数，通过最大值索引取得数字。首张测试图片可reshape(28,28)并用matplotlib灰度显示；教材图8.29展示识别结果7。教材代码步骤（按原书变量及流程整理）sample_image = X_test[0].reshape(28,28)\nsample_image_tensor = torch.tensor(sample_image, dtype=torch.float32).unsqueeze(0).unsqueeze(0).to(device)\nsample_image_tensor.requires_grad = False\noutput = model(sample_image_tensor)\n_, prediction = torch.max(output.data, 1)\npredicted_digit = prediction.item()\nprint(f'The predicted digit for the sample image is: {predicted_digit}')\nplt.imshow(sample_image, cmap='gray')\nplt.title(f'Predicted Digit: {predicted_digit}')\nplt.show()教材印刷299页 · 图8.29 识别的手写数字",
+      "supplements": [
+        "教材代码步骤（按原书变量及流程整理）sample_image = X_test[0].reshape(28,28)\nsample_image_tensor = torch.tensor(sample_image, dtype=torch.float32).unsqueeze(0).unsqueeze(0).to(device)\nsample_image_tensor.requires_grad = False\noutput = model(sample_image_tensor)\n_, prediction = torch.max(output.data, 1)\npredicted_digit = prediction.item()\nprint(f'The predicted digit for the sample image is: {predicted_digit}')\nplt.imshow(sample_image, cmap='gray')\nplt.title(f'Predicted Digit: {predicted_digit}')\nplt.show()",
+        "教材印刷299页 · 图8.29 识别的手写数字"
+      ],
+      "labText": [],
+      "testText": [],
+      "examples": [],
+      "notes": [
+        "教材口径与辨析教材299页解释包含测试集accuracy_score，但298页展示的代码没有完整测试集评估循环；应明确切换model.eval()、torch.no_grad()并遍历测试集统计正确数，而不是把单张预测当作测试准确率。该扩展操作未实机训练。"
+      ],
+      "code": [
+        "sample_image = X_test[0].reshape(28,28)\nsample_image_tensor = torch.tensor(sample_image, dtype=torch.float32).unsqueeze(0).unsqueeze(0).to(device)\nsample_image_tensor.requires_grad = False\noutput = model(sample_image_tensor)\n_, prediction = torch.max(output.data, 1)\npredicted_digit = prediction.item()\nprint(f'The predicted digit for the sample image is: {predicted_digit}')\nplt.imshow(sample_image, cmap='gray')\nplt.title(f'Predicted Digit: {predicted_digit}')\nplt.show()"
+      ],
+      "figures": [
+        "教材印刷299页 · 图8.29 识别的手写数字"
+      ],
+      "blanks": []
+    },
+    {
+      "id": "8.4d",
+      "title": "8.4d　大模型与AIGC",
+      "source": "主教材印刷第300页",
+      "blankCount": 0,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "8.4d"
+      ],
+      "readingText": "教材把大模型描述为大规模参数与复杂网络结构的模型，大语言模型（LLM）学习文本规律，执行语言相关任务。AIGC指利用AI生成或编辑文字、图像、音乐、视频等。GPT全称Generative Pre-trained Transformer，采用Transformer架构；ChatGPT是面向对话的应用。教材以Sora说明文生视频。按原书出版时的描述，Sora是文生视频大模型，书中举最长60秒的视频为例；GPT参数主要指网络连接权重和阈值。这里仅记录教材描述。",
+      "supplements": [
+        "按原书出版时的描述，Sora是文生视频大模型，书中举最长60秒的视频为例；GPT参数主要指网络连接权重和阈值。这里仅记录教材描述。"
+      ],
+      "labText": [],
+      "testText": [],
+      "examples": [],
+      "notes": [
+        "教材口径与辨析教材关于GPT3.5参数数量及具体Sora时长为历史表述，本轮未外部验证，不作为确定的现行产品规格。GPT预训练通常属于自监督学习，完整对话系统的训练也可能含监督微调等环节，不能简单归为单一无监督算法。"
+      ],
+      "code": [],
+      "figures": [],
+      "blanks": []
+    },
+    {
+      "id": "8.review",
+      "title": "8.review　章末与配套复习",
+      "source": "主教材印刷第300—301页",
+      "blankCount": 0,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "8.review"
+      ],
+      "readingText": "章末12题已按主题关联：1—3 AI定义、模式识别、AI/ML/DL关系；4—10 机器学习过程、数据、标签、分类、聚类和智能体；11—12 MP、BP及深度学习框架。配套第15组测试30道单选与11道填空分散到各知识点。",
+      "supplements": [],
+      "labText": [],
+      "testText": [],
+      "examples": [],
+      "notes": [
+        "教材口径与辨析配套书官方二维码答案未取得，核答为独立判断；本版不将全书所有原题变为题库。"
+      ],
+      "code": [],
+      "figures": [],
+      "blanks": []
+    }
+  ]
+}

@@ -1,1 +1,1 @@
-window.CONFIRMED_PROGRESS=[];
+window.CONFIRMED_PROGRESS = [];

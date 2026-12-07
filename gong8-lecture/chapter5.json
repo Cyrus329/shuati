@@ -1,0 +1,950 @@
+{
+  "version": "C017",
+  "chapter": 5,
+  "provenance": "从C016累计HTML恢复的阅读数据，非早期原始JSON；图像和完整排版以index.html为准",
+  "sections": [
+    {
+      "id": "5.1a",
+      "title": "5.1a　数据组织的三个阶段",
+      "source": "主教材印刷第182—183页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "5.1a"
+      ],
+      "readingText": "早期科学计算的数据量较小，数据常直接写在程序内，不能共享，重复存储较多。随着数据量和应用领域扩大，教材把数据组织与管理的发展概括为文件、数据库、大数据三个阶段。文件有自己的结构，如文本、Excel、Word、图像和音乐文件；不同格式需相应的处理程序。数据库把较大规模的数据统一组织和管理，用户通过查询等操作使用数据，无须了解数据的物理位置。",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试12单选1 D：网络不属于本书归纳的三种数据组织方式。测试12答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [
+        "教材示范 / SQL重编图5.1—5.3：10个成绩66、55、75、42、86、77、96、89、78、56。读文本需打开、读取、分割、转换数值、统计；组织成Data表后，可用SELECT Avg(Num) FROM Data查询平均成绩72。SELECT AVG(Num) AS 平均成绩 FROM Data;"
+      ],
+      "notes": [],
+      "code": [
+        "SELECT AVG(Num) AS 平均成绩 FROM Data;"
+      ],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "b89",
+          "answer": "文件、数据库、大数据"
+        }
+      ]
+    },
+    {
+      "id": "5.1b",
+      "title": "5.1b　数据仓库与大数据的引入",
+      "source": "主教材印刷第183页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "5.1b"
+      ],
+      "readingText": "数据仓库面向决策分析：从分散数据库抽取、清洗数据，再加工、汇总并组织，主要操作为查询，不等于单纯扩大数据库。教材列举Redshift、Greenplum、Hive。海量、快速增长且类型多样的数据使传统处理能力面临挑战。大数据技术借助新的处理方式支持决策、洞察和流程优化。教材举公共服务、电子商务、企业管理、金融、娱乐及个人服务等应用。",
+      "supplements": [],
+      "labText": [],
+      "testText": [],
+      "examples": [],
+      "notes": [],
+      "code": [],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "c017-5.1b",
+          "answer": "数据仓库"
+        }
+      ]
+    },
+    {
+      "id": "5.2a",
+      "title": "5.2a　数据库系统的特点与校园一卡通",
+      "source": "主教材印刷第183—184页",
+      "blankCount": 2,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "5.2a"
+      ],
+      "readingText": "校园一卡通把借书、购物、食堂消费、缴费等活动连接起来，教材例5.1强调计算机网络技术和数据库技术共同支撑。前者实现连通，后者管理学生及教师信息。教材归纳数据库系统的五个特点：采用一定的数据模型；较低的数据冗余度；较高的数据独立性；安全性；完整性。冗余指重复存储，可能浪费空间并产生不一致。数据独立性使程序尽量不依赖物理存储结构；安全性通过权限与恢复机制保护数据；完整性通过规则约束保证数据符合要求。",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试12单选5 C（数据多样性并非本书列举的数据库系统特点）。测试12答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [],
+      "notes": [],
+      "code": [],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "b90",
+          "answer": "计算机网络技术和数据库技术"
+        },
+        {
+          "id": "b91",
+          "answer": "较低的数据冗余度"
+        }
+      ]
+    },
+    {
+      "id": "5.2.1a",
+      "title": "5.2.1a　DB、DBMS与DBS",
+      "source": "主教材印刷第184—186页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 1,
+      "studyKeys": [
+        "5.2.1a"
+      ],
+      "readingText": "数据库（DB）是长期保存在外存、按数据模型组织的、可共享的结构化数据集合。数据库管理系统（DBMS）是管理数据库的软件，运行在操作系统支持下，提供查询、更新、控制等接口，是数据库系统核心。数据库系统（DBS）是由硬件、数据库、DBMS、应用程序及相关人员共同构成的人机系统。数据库管理员负责建立、使用和维护；应用程序开发人员负责开发软件；最终用户一般经应用程序使用数据。用户通过应用程序或DBMS提供的接口访问数据。教材举C/C++、Python用于客户端开发，ASP.NET用于浏览器/服务器模式的服务端开发。教材将DBMS置于用户（或应用程序）与操作系统之间，其提供的数据库语言是用户与数据库交互的接口。图5.5将数据库管理员、应用开发人员、用户、应用程序、DBMS、操作系统及数据库绘成系统关系图。教材印刷186页 · 图5.5 数据库系统",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试12单选3 A；填空1 数据库管理系统，2 DBMS。测试12答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [],
+      "notes": [],
+      "code": [],
+      "figures": [
+        "教材印刷186页 · 图5.5 数据库系统"
+      ],
+      "blanks": [
+        {
+          "id": "b92",
+          "answer": "DBMS"
+        }
+      ]
+    },
+    {
+      "id": "5.2.1b",
+      "title": "5.2.1b　桌面数据库、网络数据库与云数据库",
+      "source": "主教材印刷第186页",
+      "blankCount": 0,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "5.2.1b"
+      ],
+      "readingText": "桌面数据库适合个人、小规模应用，教材以Access为例；网络数据库支持网络环境中的较大规模应用，教材举SQL Server、MySQL、Oracle。云数据库部署于云端，可减少本地安装及硬件维护，利用备份、故障切换、并发能力和弹性扩展按需使用。教材列举云数据库的优势：管理便捷、稳定可靠、性能与性价比。实际能力取决于服务配置、网络、工作负载和成本，不能理解成云数据库必然更快或零故障。",
+      "supplements": [],
+      "labText": [],
+      "testText": [],
+      "examples": [],
+      "notes": [],
+      "code": [],
+      "figures": [],
+      "blanks": []
+    },
+    {
+      "id": "5.2.2a",
+      "title": "5.2.2a　层次、网状与关系模型",
+      "source": "主教材印刷第186—189页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "5.2.2a"
+      ],
+      "readingText": "数据模型规定数据的组织形式。层次模型采用树形结构，如IMS；网状模型用网状结构表达实体联系，如DBTG；关系模型用二维表描述实体及其联系，理论基础与E.F.Codd的研究有关。教材强调关系模型较易理解，使用查询语句操作数据，与层次、网状模型常用指针链导航的方式不同。实际关系数据库也会使用索引等内部结构。",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试12单选2 B、8 C；填空3 关系模型。测试12答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [],
+      "notes": [],
+      "code": [],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "b93",
+          "answer": "二维表"
+        }
+      ]
+    },
+    {
+      "id": "5.2.2b",
+      "title": "5.2.2b　关系术语：记录、属性、关键字和主键",
+      "source": "主教材印刷第187—189页",
+      "blankCount": 3,
+      "labCount": 0,
+      "imageCount": 1,
+      "studyKeys": [
+        "5.2.2b"
+      ],
+      "readingText": "关系对应一张二维表，关系模式为关系名(属性1, 属性2, …)。一行是记录（元组），一列是属性（字段），值域是属性允许的取值范围。能够唯一标识记录的属性或属性组合是关键字，实际选用一个作为主键，主键可以由多列组成。教材的Students表中学号可唯一识别学生；Scores表中同一学生可以有多门课程，单独学号不能作主键。可在学号、课程组合唯一的前提下用两列作为主键。关系的基本规范要求每个分量是原子数据项，例如将工资拆成应发工资和实发工资，而非在一个字段中再嵌入两个子字段。教材图5.6中Students有9条记录，Scores有14条记录、3个属性，其中(240001，大学计算机，82)是一条记录。性别的值域为男、女，成绩的值域为0—100，专业的值域为学校各专业的集合。教材表5.1与表5.2对比工资字段内部还含应发工资、实发工资的情况：将二者拆成独立字段后，每一数据项不再包含子表，符合书中关系规范化的基本要求。教材印刷187页 · 图5.6 关系模型",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试12单选9 B；填空5 主键。测试12答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [
+        "教材示范 / SQL重编主教材图5.6：Students(学号,姓名,性别,党员,专业,出生年月,助学金,照片)；Scores(学号,课程,成绩)。两表通过学号联系。"
+      ],
+      "notes": [],
+      "code": [],
+      "figures": [
+        "教材印刷187页 · 图5.6 关系模型"
+      ],
+      "blanks": [
+        {
+          "id": "b94",
+          "answer": "记录（元组）"
+        },
+        {
+          "id": "b95",
+          "answer": "属性（字段）"
+        },
+        {
+          "id": "b96",
+          "answer": "主键"
+        }
+      ]
+    },
+    {
+      "id": "5.2.3",
+      "title": "5.2.3　常用DBMS和Web应用",
+      "source": "主教材印刷第189页",
+      "blankCount": 0,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "5.2.3"
+      ],
+      "readingText": "教材介绍Access、MySQL、SQL Server、Oracle、GaussDB。Access用于中小型数据库应用，MySQL是广泛使用的开源关系DBMS，SQL Server为Microsoft的产品，Oracle常用于大型系统，GaussDB为华为数据库产品。Web数据库应用中浏览器发出请求，服务端应用通过SQL与数据库交互，返回处理结果。HTML、ASP、PHP、JSP是教材列举的相关技术。HTML本身不是负责执行服务器SQL的程序。教材按应用规模描述Access用于中小型数据库，SQL Server面向中大型应用，Oracle适用于大型数据库；MySQL广泛用于Web开发；GaussDB支持关系及非关系数据处理需求。",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试12单选4 B（Android是操作系统），7 D（Excel是电子表格软件）。测试12答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [],
+      "notes": [],
+      "code": [],
+      "figures": [],
+      "blanks": []
+    },
+    {
+      "id": "5.3.1a",
+      "title": "5.3.1a　Access对象与数据类型",
+      "source": "主教材印刷第189—191页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "5.3.1a"
+      ],
+      "readingText": "Access是关系数据库管理系统，提供可视化操作工具及VBA开发能力。数据库文件扩展名为.accdb，表、查询等对象集中保存在同一文件内。表是存储数据的基本对象，窗体用于交互、报表用于呈现、查询用于获取或处理数据。建立表先确定字段名、类型和属性。学号、身份证号、电话号码等不参加算术运算的标识宜用短文本，以保留前导零。文本长度按字符而非字节计算。自动编号在新增记录时由系统生成，不等同于保证无间断连续编号。OLE对象用于嵌入或链接文档、图像、声音等。按表5.3的教材口径，是/否字段长度为1位，自动编号为4字节，长文本最大2GB，OLE对象最大1GB。教材注明OLE对象需通过窗体或报表的对象框显示；自动编号可递增或随机生成。",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试12单选10 B（表可以没有主键，但建议设主键），11 D、12 B、13 A、18 B；填空6 accdb、7 OLE对象、8 货币。测试12答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [],
+      "notes": [
+        "教材口径与辨析教材表5.3列的是常用8种类型而非Access全部类型。长文本、OLE的最大容量受具体版本、输入方式及整个数据库容量限制。是/否的逻辑含义与实际物理存储大小不是一回事。"
+      ],
+      "code": [],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "b97",
+          "answer": ".accdb"
+        }
+      ]
+    },
+    {
+      "id": "5.3.1b",
+      "title": "5.3.1b　字段属性和数据校验",
+      "source": "主教材印刷第191—192、196页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 1,
+      "studyKeys": [
+        "5.3.1b"
+      ],
+      "readingText": "字段大小限定短文本长度或数字的子类型；格式指定显示形式；小数位数用于数字和货币的显示；默认值是新增记录时自动提供的值。教材图5.8将性别长度设为1、默认值男，图5.9设置货币显示格式。数据的验证规则是表达式，例如成绩字段Between 0 And 100；设置后拒绝不满足规则的值。显示格式不会改变实际存储的值。教材性别字段属性示例：字段大小1，默认值男；助学金字段使用货币显示格式。格式可从预定义项中选择，也可以为OLE对象以外的数据类型设定自定义格式。教材印刷191页 · 图5.8—5.9 字段属性",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试12填空16：编号、部门、姓名、性别、职务、职称、政治面貌、联系电话可用短文本；出生日期为日期/时间（8字节）、工资货币（8字节）、简历长文本、照片OLE对象。短文本具体宽度须结合数据长度设计；性别可用1字符，编号/电话不能随意规定固定宽度。测试12答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [
+        "教材示范 / SQL重编按教材设计思路：教师号短文本6字符，姓名短文本4字符，性别短文本1字符；年龄使用数字的字节子类型。"
+      ],
+      "notes": [],
+      "code": [],
+      "figures": [
+        "教材印刷191页 · 图5.8—5.9 字段属性"
+      ],
+      "blanks": [
+        {
+          "id": "c017-5.3.1b",
+          "answer": "默认值"
+        }
+      ]
+    },
+    {
+      "id": "5.3.1c",
+      "title": "5.3.1c　建库、设计视图和数据表视图",
+      "source": "主教材印刷第191—193页",
+      "blankCount": 2,
+      "labCount": 1,
+      "imageCount": 3,
+      "studyKeys": [
+        "5.3.1c-lab",
+        "5.3.1c"
+      ],
+      "readingText": "教材例5.2先建空数据库学生.accdb，再把默认表切换到设计视图，保存为Students，删除默认ID字段并输入字段结构，将学号设为主键。切换到数据表视图输入各行实际数据。设计视图负责表结构，数据表视图用于浏览、录入及编辑记录。主键虽非每张表强制要求，但实际设计中应尽量使用。Students字段数据类型字段宽度（教材表5.4）学号Short Text6字符姓名Short Text4字符性别Short Text1字符党员Yes/No1二进制位专业Short Text20字符出生年月Date/Time8字节助学金Currency8字节照片OLE Object不确定依据教材印刷191—192页整理教材印刷193页 · 图5.11 数据表设计视图",
+      "supplements": [],
+      "labText": [
+        "配套上机指导配套实验5-1（30—31页）：新建Test1.accdb；按表5.1建Teachers，主键教师号，录入表5.2的6条记录；按表5.3建Students（学号、姓名、性别、教师号、分数），录入10条记录。字段类型及宽度见下方重编表。 已完成上机"
+      ],
+      "testText": [
+        "配套自测与讲解（点击展开）测试12单选6 A：数据库包含表，不是表包含多个数据库。测试12答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [
+        "教材示范 / SQL重编先建Teachers后建Students；教师号字段两表类型及长度一致，便于建立对应关系。"
+      ],
+      "notes": [],
+      "code": [],
+      "figures": [
+        "教材印刷193页 · 图5.11 数据表设计视图",
+        "配套实验印刷30页，表5.2 Teachers 原始数据",
+        "配套实验印刷31页，表5.3 Students 原始数据"
+      ],
+      "blanks": [
+        {
+          "id": "b98",
+          "answer": "设计视图"
+        },
+        {
+          "id": "b99",
+          "answer": "数据表视图"
+        }
+      ]
+    },
+    {
+      "id": "5.3.2a",
+      "title": "5.3.2a　修改表结构与复制、删除、恢复、更名",
+      "source": "主教材印刷第193—195页",
+      "blankCount": 0,
+      "labCount": 1,
+      "imageCount": 0,
+      "studyKeys": [
+        "5.3.2a-lab",
+        "5.3.2a"
+      ],
+      "readingText": "关闭正在使用的表后在设计视图修改字段名、类型、属性、顺序和主键。涉及关系的字段需谨慎处理关联；更改字段名称可能影响依赖该字段的查询、窗体和报表。修改前备份并保存设计记录。教材把复制、删除、恢复、重命名与Windows文件操作类比；实际恢复能力取决于撤销和备份等条件，不能认为删除表一定可恢复。按原书管理步骤：先关闭表，网络环境下须确保使用该表的用户均退出；需修改关联字段时，先去除关联，同步修改相关字段，再建立关联。对表复制、删除、恢复和更名前同样先关闭有关的表。",
+      "supplements": [],
+      "labText": [
+        "配套上机指导配套实验5-1（31页）：将Teachers复制成Teachers1、Teachers2；在Teachers1中把姓名宽度从4改为6，增加职称字段（短文本4字符），录入教授、副教授、讲师、助教等，将党员字段移到参加工作年月之前。 已完成上机"
+      ],
+      "testText": [],
+      "examples": [],
+      "notes": [],
+      "code": [],
+      "figures": [],
+      "blanks": []
+    },
+    {
+      "id": "5.3.2b",
+      "title": "5.3.2b　数据导入与导出",
+      "source": "主教材印刷第194—195页",
+      "blankCount": 2,
+      "labCount": 1,
+      "imageCount": 0,
+      "studyKeys": [
+        "5.3.2b-lab",
+        "5.3.2b"
+      ],
+      "readingText": "导出把数据库表保存成其他格式，如文本或Excel；导入将外部数据引入数据库。文本导出可选带分隔符或固定宽度：前者用逗号、制表符等分隔字段，后者用空格等使字段在列内对齐。教材例5.3导出Students，按向导选择路径、格式及分隔符，结束后用记事本查看。教材导出示例使用Students文本文件：打开表→导出到文本文件→指定文件名→带分隔符或固定宽度→选择分隔符→记事本查看。带分隔符示例中字符项带引号，各字段以逗号分隔。",
+      "supplements": [],
+      "labText": [
+        "配套上机指导配套实验5-1（31页）：将Teachers2导出为Teachers.txt及Teachers.xlsx，检查字段名、记录数、前导零、日期和货币格式。 已完成上机"
+      ],
+      "testText": [],
+      "examples": [],
+      "notes": [],
+      "code": [],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "b100",
+          "answer": "带分隔符"
+        },
+        {
+          "id": "b101",
+          "answer": "固定宽度"
+        }
+      ]
+    },
+    {
+      "id": "5.3.3a",
+      "title": "5.3.3a　Access运算符与表达式",
+      "source": "主教材印刷第195—196页",
+      "blankCount": 2,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "5.3.3a"
+      ],
+      "readingText": "表达式由字段名或变量、常量、运算符、函数及括号组成。算术：+、−、*、/、^、\\（整除）、MOD；关系：<、<=、<>、>、>=、Between、Like；逻辑：Not、And、Or；字符串连接：&。字符常量用引号，Access日期常量用#包围。教材的Like通配符采用Access常见ANSI-89口径：?匹配一个字符，*匹配零个或多个字符，#匹配一个数字。查询SQL视图需要完整表达式，设计视图的条件行可省略当前字段名；字段验证规则用于限制有效取值。运算符类别教材表5.5算术+、-、*、/、^、\\（整除）、MOD关系<、<=、<>、>、>=、Between、Like逻辑Not、And、Or字符串&依据教材印刷195页整理",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试12填空4 #；单选16 A（女且工资额大于2000）。测试12答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [
+        "教材示范 / SQL重编5 MOD 3=2；\"ABC\" & \"1234\"得到\"ABC1234\"；姓名 Like \"张*\"查询张姓，姓名 Not Like \"张*\"排除张姓。"
+      ],
+      "notes": [
+        "教材口径与辨析补充辨析：Access ANSI-92模式与常见SQL使用%和_，不要直接混用不同方言。"
+      ],
+      "code": [],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "b102",
+          "answer": "#"
+        },
+        {
+          "id": "b210",
+          "answer": "&"
+        }
+      ]
+    },
+    {
+      "id": "5.3.3b",
+      "title": "5.3.3b　内部函数与合计函数",
+      "source": "主教材印刷第196、200—201页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "5.3.3b"
+      ],
+      "readingText": "Date()返回系统日期，Year(日期)提取年份。合计函数Avg、Sum、Max、Min分别求平均、和、最大、最小值；Count(*)统计记录行数，Count(字段)统计该字段非Null的行数。First、Last用于取得组内第一、最后记录的某字段值，但没有确定顺序时不能保证是期望的首末记录。没有GROUP BY时，教材示范对整张表进行合计；存在GROUP BY时每组产生合计结果。函数教材用途Date()系统日期Year(日期)年份；Year(#12/1/1982#)为1982Avg(列名)平均值Count(*)记录数Count(列名)列值个数Sum(列名)总和Max(列名) / Min(列名)最大值 / 最小值First(列名) / Last(列名)每组首条 / 末条记录的列值依据教材印刷196页整理",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试12单选14 A、15 B。测试12答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [],
+      "notes": [
+        "教材口径与辨析教材201页说Count(专业)返回3个专业，错误；该表9行专业均非空，结果为9。若要统计不同专业，Access可先SELECT DISTINCT专业保存成查询，再对查询Count(*)。"
+      ],
+      "code": [],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "c017-5.3.3b",
+          "answer": "Count(*)"
+        }
+      ]
+    },
+    {
+      "id": "5.3.4a",
+      "title": "5.3.4a　SQL更新：INSERT",
+      "source": "主教材印刷第196—198页",
+      "blankCount": 1,
+      "labCount": 1,
+      "imageCount": 0,
+      "studyKeys": [
+        "5.3.4a-lab",
+        "5.3.4a"
+      ],
+      "readingText": "SQL（Structured Query Language）是关系数据库的标准语言。教材重点区分查询SELECT与更新命令INSERT、UPDATE、DELETE。INSERT INTO 表名(字段列表) VALUES(值列表)插入一条记录；从查询结果追加记录可使用INSERT INTO 表名(字段列表) SELECT ...。字段次序和值须对应；未提供的列可能使用默认值、Null，或因非空约束失败。教材按一般情形介绍自动编号无需显式提供。原书执行SQL的操作顺序：创建→查询设计，不选择表或查询，关闭弹窗建立空查询→切换SQL视图→输入语句→执行查询→打开表查看结果。是/否常量可用True/False、Yes/No或On/Off。例5.4：插入学生记录（教材实例）INSERT INTO Students (学号, 姓名, 性别, 党员, 专业, 出生年月, 助学金)\nVALUES (\"240301\", \"杨国强\", \"男\", TRUE, \"化学\", #12/28/2006#, 2600);依据教材印刷197页重编",
+      "supplements": [],
+      "labText": [
+        "配套上机指导配套实验5-1（31—32页）：复制后的Teachers2上建立空查询（创建→查询设计，关闭添加表对话框→SQL视图），执行追加语句；先录入完整记录600001，再只提供600002的教师号、姓名、年龄。回表检查自动补值与Null。 已完成上机"
+      ],
+      "testText": [
+        "配套自测与讲解（点击展开）测试12填空9：教材拟Null；若设默认值或约束，结论不一定成立。测试12答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [
+        "例5.4：插入学生记录（教材实例）INSERT INTO Students (学号, 姓名, 性别, 党员, 专业, 出生年月, 助学金)\nVALUES (\"240301\", \"杨国强\", \"男\", TRUE, \"化学\", #12/28/2006#, 2600);依据教材印刷197页重编",
+        "教材示范 / SQL重编重编教材例5.5：向Scores插入240301、大学计算机、98。INSERT INTO Scores (学号, 课程, 成绩)\nVALUES ('240301', '大学计算机', 98);"
+      ],
+      "notes": [
+        "教材口径与辨析教材197页格式2写VALUES子查询；常规INSERT…SELECT不加VALUES。示范使用单引号，Access日期常量仍以#包围。"
+      ],
+      "code": [
+        "INSERT INTO Students (学号, 姓名, 性别, 党员, 专业, 出生年月, 助学金)\nVALUES (\"240301\", \"杨国强\", \"男\", TRUE, \"化学\", #12/28/2006#, 2600);",
+        "INSERT INTO Scores (学号, 课程, 成绩)\nVALUES ('240301', '大学计算机', 98);"
+      ],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "c017-5.3.4a",
+          "answer": "INSERT、UPDATE、DELETE"
+        }
+      ]
+    },
+    {
+      "id": "5.3.4b",
+      "title": "5.3.4b　SQL更新：DELETE、UPDATE",
+      "source": "主教材印刷第198页",
+      "blankCount": 1,
+      "labCount": 1,
+      "imageCount": 0,
+      "studyKeys": [
+        "5.3.4b-lab",
+        "5.3.4b"
+      ],
+      "readingText": "DELETE FROM 表 WHERE 条件删除符合条件的行；不带WHERE会删除全部记录，但不删除表结构。UPDATE 表 SET 字段=表达式 WHERE 条件修改符合条件的记录；不带WHERE会修改全部记录。修改关联字段可能破坏跨表一致性，应检查关联完整性，并使用备份、事务或级联更新等适当机制。例5.6、5.8：删除记录与修改姓名（教材语句）DELETE FROM Students WHERE 学号=\"240301\";\nUPDATE Students SET 姓名=\"王宝球\"\nWHERE 姓名=\"王涛\";依据教材印刷198页重编",
+      "supplements": [],
+      "labText": [
+        "配套上机指导配套实验5-1（32—33页）：仅在Teachers2副本操作。删除指定姓名的记录；删除年龄小于40且为女的记录；所有年龄加1；按工龄条件给应发工资增加20%。先用SELECT核对筛选范围，再执行更新。教材以Year(Date())−Year(参加工作年月)计算工龄近似值。 已完成上机"
+      ],
+      "testText": [
+        "配套自测与讲解（点击展开）测试12填空10 UPDATE、11 DELETE。测试12答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [
+        "例5.6、5.8：删除记录与修改姓名（教材语句）DELETE FROM Students WHERE 学号=\"240301\";\nUPDATE Students SET 姓名=\"王宝球\"\nWHERE 姓名=\"王涛\";依据教材印刷198页重编",
+        "教材示范 / SQL重编例5.7删除低于70分的成绩；例5.9把低于1000元的助学金加200。以下为独立示范，不要直接对原数据运行。DELETE FROM Scores WHERE 成绩 < 70;\nUPDATE Students SET 助学金 = 助学金 + 200\nWHERE 助学金 < 1000;"
+      ],
+      "notes": [
+        "教材口径与辨析配套实验称工龄“超过15年”，提示却用>=15且只比较年份；严格超过应使用相应日期界限。"
+      ],
+      "code": [
+        "DELETE FROM Students WHERE 学号=\"240301\";\nUPDATE Students SET 姓名=\"王宝球\"\nWHERE 姓名=\"王涛\";",
+        "DELETE FROM Scores WHERE 成绩 < 70;\nUPDATE Students SET 助学金 = 助学金 + 200\nWHERE 助学金 < 1000;"
+      ],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "c017-5.3.4b",
+          "answer": "不删除表结构"
+        }
+      ]
+    },
+    {
+      "id": "5.4a",
+      "title": "5.4a　SELECT基本结构与执行逻辑",
+      "source": "主教材印刷第198—200页",
+      "blankCount": 0,
+      "labCount": 1,
+      "imageCount": 0,
+      "studyKeys": [
+        "5.4a-lab",
+        "5.4a"
+      ],
+      "readingText": "SELECT查询不修改原表数据。教材常用结构为SELECT [ALL|DISTINCT] 目标列 FROM 表或查询，随后可有WHERE、GROUP BY、HAVING及ORDER BY。方括号在语法说明中表示可选，不是实际SQL语句要照写的括号。目标列选择字段，WHERE筛选记录，GROUP BY分组，HAVING过滤组，ORDER BY排序。常见理解顺序是FROM→WHERE→GROUP BY→HAVING→SELECT→DISTINCT→ORDER BY，实际执行计划可被优化。原书将SELECT划为四部分：不可缺少的基本部分SELECT…FROM…，以及可省略的WHERE、GROUP BY（可带HAVING）、ORDER BY子句。原书说明Access可视化查询在后台也会构造相应的SELECT语句。",
+      "supplements": [],
+      "labText": [
+        "配套上机指导配套实验5-2（33页）：在Test1.accdb建立空查询并切到SQL视图，分别查询Teachers全部字段、教师号姓名性别年龄、教师号姓名及实发工资。每条语句分别执行查看结果。 已完成上机"
+      ],
+      "testText": [
+        "配套自测与讲解（点击展开）测试12填空12 AS、13 ORDER BY、14 GROUP BY、15 DISTINCT。测试12答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [],
+      "notes": [],
+      "code": [],
+      "figures": [],
+      "blanks": []
+    },
+    {
+      "id": "5.4.1a",
+      "title": "5.4.1a　选择字段、别名与去重",
+      "source": "主教材印刷第199—201页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "5.4.1a"
+      ],
+      "readingText": "SELECT后指定字段相当于竖向选择；*代表所有字段；AS为结果列设置别名，不改变原字段名。DISTINCT针对所选列组成的完整结果行去重。多表查询中重名列应加表名前缀，避免歧义。",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试12单选17：A为按表达式排序的写法；B使用结果列别名，通用SQL可支持，但具体Access版本需实机核验，暂不认定唯一正确选项。C、D的FROM次序错误；E的双引号表名不是本书使用的常规标识符写法。测试12答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [
+        "教材示范 / SQL重编例5.11仅查询不同专业，得到物理、数学、计算机3种；不加DISTINCT则返回9行。SELECT DISTINCT 专业 FROM Students;\nSELECT 教师号, 姓名, 应发工资-扣除工资 AS 实发工资\nFROM Teachers;"
+      ],
+      "notes": [],
+      "code": [
+        "SELECT DISTINCT 专业 FROM Students;\nSELECT 教师号, 姓名, 应发工资-扣除工资 AS 实发工资\nFROM Teachers;"
+      ],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "c017-5.4.1a",
+          "answer": "DISTINCT"
+        }
+      ]
+    },
+    {
+      "id": "5.4.1b",
+      "title": "5.4.1b　整表合计与派生列",
+      "source": "主教材印刷第200—201页",
+      "blankCount": 0,
+      "labCount": 1,
+      "imageCount": 0,
+      "studyKeys": [
+        "5.4.1b-lab",
+        "5.4.1b"
+      ],
+      "readingText": "SELECT Count(*)、Min(助学金)、Max(助学金)、Avg(助学金)可在一次查询中返回整表统计。按教材Students表数据，9人，最低800，最高2400，平均1166.67元（四舍五入）。Year(Date())−Year(出生年月)是按年份差估算年龄，并非严格周岁。例5.12—5.13：整表统计SELECT Count(*) AS 人数,\n Min(助学金) AS 最低助学金,\n Max(助学金) AS 最高助学金,\n Avg(助学金) AS 平均助学金\nFROM Students;\nSELECT Count(*) AS 人数,\n Avg(Year(Date())-Year(出生年月)) AS 平均年龄\nFROM Students;依据教材印刷201页重编",
+      "supplements": [],
+      "labText": [
+        "配套上机指导配套实验5-2（33页）：计算教师人数及平均实发工资，实发工资为应发工资−扣除工资，Avg(应发工资−扣除工资)求平均。根据表5.2原数据重新计算结果，见核验记录。 按表5.2计算的实发工资明细与图示差异见下表。 已完成上机"
+      ],
+      "testText": [],
+      "examples": [
+        "例5.12—5.13：整表统计SELECT Count(*) AS 人数,\n Min(助学金) AS 最低助学金,\n Max(助学金) AS 最高助学金,\n Avg(助学金) AS 平均助学金\nFROM Students;\nSELECT Count(*) AS 人数,\n Avg(Year(Date())-Year(出生年月)) AS 平均年龄\nFROM Students;依据教材印刷201页重编",
+        "教材示范 / SQL重编SELECT Count(*) AS 人数, Avg(应发工资-扣除工资) AS 平均实发工资\nFROM Teachers;"
+      ],
+      "notes": [
+        "教材口径与辨析配套图5.3的100001实发工资显示13,980，表5.2的16200−2200实际为14,000。按表5.2重算，6人平均实发工资为11191.00元；图5.4为11,187.67元。以表5.2原始数据为准，保留差异。"
+      ],
+      "code": [
+        "SELECT Count(*) AS 人数,\n Min(助学金) AS 最低助学金,\n Max(助学金) AS 最高助学金,\n Avg(助学金) AS 平均助学金\nFROM Students;\nSELECT Count(*) AS 人数,\n Avg(Year(Date())-Year(出生年月)) AS 平均年龄\nFROM Students;",
+        "SELECT Count(*) AS 人数, Avg(应发工资-扣除工资) AS 平均实发工资\nFROM Teachers;"
+      ],
+      "figures": [],
+      "blanks": []
+    },
+    {
+      "id": "5.4.1c",
+      "title": "5.4.1c　选择记录与排序",
+      "source": "主教材印刷第201—202页",
+      "blankCount": 2,
+      "labCount": 1,
+      "imageCount": 0,
+      "studyKeys": [
+        "5.4.1c-lab",
+        "5.4.1c"
+      ],
+      "readingText": "WHERE筛选满足条件的记录，相当于横向选择；AND要求两个条件同时满足，OR要求至少一个满足。ORDER BY指定顺序，ASC升序（默认），DESC降序；多字段排序先第一关键字，只有它相同时才比较下一关键字。例5.14：查询非计算机专业学生SELECT 学号, 姓名, Year(Date())-Year(出生年月) AS 年龄\nFROM Students\nWHERE 专业<>\"计算机\";依据教材印刷201—202页重编教材多关键字排序示例ORDER BY 专业 ASC, 助学金 DESC：先按专业升序排列，同一专业内部再按助学金降序排列。",
+      "supplements": [],
+      "labText": [
+        "配套上机指导配套实验5-2（33—34页）：查询指定姓名、男教师、2010年以前参加工作的教师，以及党员教师号姓名并按年龄降序。对严格“2010年以前”与教材提示“<=2010”须分开理解；严格日期界限可用< #1/1/2010#。 已完成上机"
+      ],
+      "testText": [],
+      "examples": [
+        "例5.14：查询非计算机专业学生SELECT 学号, 姓名, Year(Date())-Year(出生年月) AS 年龄\nFROM Students\nWHERE 专业<>\"计算机\";依据教材印刷201—202页重编",
+        "教材示范 / SQL重编例5.15查询2005年及以前出生的女生；例5.16按助学金升序查询党员。SELECT 姓名, 出生年月 FROM Students\nWHERE 出生年月 < #1/1/2006# AND 性别='女';\nSELECT 学号, 姓名 FROM Students\nWHERE 党员=True ORDER BY 助学金 ASC;"
+      ],
+      "notes": [],
+      "code": [
+        "SELECT 学号, 姓名, Year(Date())-Year(出生年月) AS 年龄\nFROM Students\nWHERE 专业<>\"计算机\";",
+        "SELECT 姓名, 出生年月 FROM Students\nWHERE 出生年月 < #1/1/2006# AND 性别='女';\nSELECT 学号, 姓名 FROM Students\nWHERE 党员=True ORDER BY 助学金 ASC;"
+      ],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "b103",
+          "answer": "ASC"
+        },
+        {
+          "id": "b104",
+          "answer": "DESC"
+        }
+      ]
+    },
+    {
+      "id": "5.4.2a",
+      "title": "5.4.2a　GROUP BY：单字段、多字段分组",
+      "source": "主教材印刷第202—203页",
+      "blankCount": 1,
+      "labCount": 1,
+      "imageCount": 1,
+      "studyKeys": [
+        "5.4.2a-lab",
+        "5.4.2a"
+      ],
+      "readingText": "GROUP BY把指定字段值相同的记录归入同组；多个分组字段时，所有分组字段都相同才在一组。合计函数作用于每一组。通常SELECT中的普通字段应列入GROUP BY，其他列使用合计函数。教材Students表按专业分成物理2人、数学3人、计算机4人；按专业与性别组合分为5组。例5.18：多列分组SELECT 专业, 性别, Avg(助学金) AS 平均助学金\nFROM Students\nGROUP BY 专业, 性别;依据教材印刷203页重编教材印刷203页 · 图5.22 按专业分组",
+      "supplements": [],
+      "labText": [
+        "配套上机指导配套实验5-2（34页）：Students按性别统计分数的Min、Max、Avg；Teachers按性别统计实发工资最小、最大、平均值；按党员字段统计人数及平均年龄。 已完成上机"
+      ],
+      "testText": [],
+      "examples": [
+        "例5.18：多列分组SELECT 专业, 性别, Avg(助学金) AS 平均助学金\nFROM Students\nGROUP BY 专业, 性别;依据教材印刷203页重编",
+        "教材示范 / SQL重编教材例5.17印刷式缺GROUP BY，以下为订正后的写法。SELECT 专业, Count(*) AS 学生人数 FROM Students\nGROUP BY 专业 ORDER BY 专业;"
+      ],
+      "notes": [
+        "教材口径与辨析教材202页例5.17仅写ORDER BY专业，203页文字却使用GROUP BY专业；应补入GROUP BY。"
+      ],
+      "code": [
+        "SELECT 专业, 性别, Avg(助学金) AS 平均助学金\nFROM Students\nGROUP BY 专业, 性别;",
+        "SELECT 专业, Count(*) AS 学生人数 FROM Students\nGROUP BY 专业 ORDER BY 专业;"
+      ],
+      "figures": [
+        "教材印刷203页 · 图5.22 按专业分组"
+      ],
+      "blanks": [
+        {
+          "id": "c017-5.4.2a",
+          "answer": "GROUP BY"
+        }
+      ]
+    },
+    {
+      "id": "5.4.2b",
+      "title": "5.4.2b　HAVING和WHERE的区别",
+      "source": "主教材印刷第203—204页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 1,
+      "studyKeys": [
+        "5.4.2b"
+      ],
+      "readingText": "WHERE是在分组前过滤单行记录；HAVING是在分组后过滤组，常使用合计函数。不能把HAVING与WHERE简单视为同义词。教材例5.19先保留成绩≥75的记录，再按学号分组，最后留下课程数≥2的组。教材图5.24从原始Scores表开始，先由WHERE选择成绩不低于75的行，再按学号分组统计，最后由HAVING选出课程数不低于2的组。图中保留两条最终记录。教材印刷204页 · 图5.24 WHERE与HAVING的处理过程",
+      "supplements": [],
+      "labText": [],
+      "testText": [],
+      "examples": [
+        "教材示范 / SQL重编按书中Scores数据筛选，240001、240204满足至少两门成绩≥75。SELECT 学号, Count(*) AS 课程数 FROM Scores\nWHERE 成绩 >= 75\nGROUP BY 学号\nHAVING Count(*) >= 2;"
+      ],
+      "notes": [
+        "教材口径与辨析教材204页称无GROUP BY时HAVING等同WHERE，并不普遍成立；Access及其他SQL方言有各自规则，HAVING仍与聚合结果过滤相关。"
+      ],
+      "code": [
+        "SELECT 学号, Count(*) AS 课程数 FROM Scores\nWHERE 成绩 >= 75\nGROUP BY 学号\nHAVING Count(*) >= 2;"
+      ],
+      "figures": [
+        "教材印刷204页 · 图5.24 WHERE与HAVING的处理过程"
+      ],
+      "blanks": [
+        {
+          "id": "c017-5.4.2b",
+          "answer": "HAVING"
+        }
+      ]
+    },
+    {
+      "id": "5.4.2c",
+      "title": "5.4.2c　连接查询与连接后的统计",
+      "source": "主教材印刷第204—205页",
+      "blankCount": 1,
+      "labCount": 1,
+      "imageCount": 1,
+      "studyKeys": [
+        "5.4.2c-lab",
+        "5.4.2c"
+      ],
+      "readingText": "数据分布于多张表时可通过公共字段匹配。教材例5.20把Students与Scores按学号相等连接，再输出学生姓名、课程和成绩；无匹配成绩的学生不会出现在这种内连接结果中，同一学生多门成绩会形成多行。例5.21再增加课程条件筛选高等数学。重名列使用表名.列名。例5.20—5.21：连接查询SELECT Students.学号, Students.姓名, Scores.课程, Scores.成绩\nFROM Students, Scores\nWHERE Students.学号=Scores.学号;\nSELECT Students.学号, Students.姓名, Scores.成绩\nFROM Students, Scores\nWHERE Students.学号=Scores.学号 AND Scores.课程=\"高等数学\";依据教材印刷205页重编教材印刷205页 · 图5.25 连接查询",
+      "supplements": [],
+      "labText": [
+        "配套上机指导配套实验5-2（35页）：Teachers与Students按教师号连接；查指定学号教师信息；按教师号分组统计人数、最高分、最低分、平均分。图5.10中没有学生的教师未出现，这是内连接结果；若要求包括零学生教师，应改用外连接并Count(Students.学号)。 已完成上机"
+      ],
+      "testText": [],
+      "examples": [
+        "例5.20—5.21：连接查询SELECT Students.学号, Students.姓名, Scores.课程, Scores.成绩\nFROM Students, Scores\nWHERE Students.学号=Scores.学号;\nSELECT Students.学号, Students.姓名, Scores.成绩\nFROM Students, Scores\nWHERE Students.学号=Scores.学号 AND Scores.课程=\"高等数学\";依据教材印刷205页重编",
+        "教材示范 / SQL重编配套实验写学号010002，表5.3实际是110002；按原表010002无匹配，使用110002才得到教师号200002。SELECT Teachers.教师号, Teachers.姓名, Teachers.性别\nFROM Teachers, Students\nWHERE Teachers.教师号=Students.教师号\nAND Students.学号='110002';"
+      ],
+      "notes": [
+        "教材口径与辨析实验原式保留在说明中，订正示范以表5.3为依据。"
+      ],
+      "code": [
+        "SELECT Students.学号, Students.姓名, Scores.课程, Scores.成绩\nFROM Students, Scores\nWHERE Students.学号=Scores.学号;\nSELECT Students.学号, Students.姓名, Scores.成绩\nFROM Students, Scores\nWHERE Students.学号=Scores.学号 AND Scores.课程=\"高等数学\";",
+        "SELECT Teachers.教师号, Teachers.姓名, Teachers.性别\nFROM Teachers, Students\nWHERE Teachers.教师号=Students.教师号\nAND Students.学号='110002';"
+      ],
+      "figures": [
+        "教材印刷205页 · 图5.25 连接查询"
+      ],
+      "blanks": [
+        {
+          "id": "c017-5.4.2c",
+          "answer": "公共字段"
+        }
+      ]
+    },
+    {
+      "id": "5.5.1",
+      "title": "5.5.1　大数据定义、4V与思维方式",
+      "source": "主教材印刷第206—207页",
+      "blankCount": 4,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "5.5.1"
+      ],
+      "readingText": "大数据是规模和复杂度超出传统工具在获取、存储、管理及分析方面能力范围的数据集合。教材4V：Volume（数据量大）、Variety（类型繁多）、Velocity（速度快）、Value（价值密度低）。教材按二进制口径给出PB≈2⁵⁰、EB≈2⁶⁰、ZB≈2⁷⁰字节。教材概括三种处理思维：面向全体样本而非仅抽样、允许数据混杂和一定误差、重视相关关系而非仅因果关系。大数据处理需要云计算、虚拟化、网络、采集、存储、计算、展示与交互等技术。教材举网页、微信、图片、音频、视频、点击流、传感器数据、地理位置及网络日志说明数据类型繁多；原书比例示意为约5%结构性数据、95%非结构性数据。",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试12单选19 A（教材口径PB级）、20 C（教材二进制口径ZB）、21 C、22 C。测试12答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [],
+      "notes": [
+        "教材口径与辨析补充辨析：严格单位PB、EB、ZB采用十进制；2⁵⁰、2⁶⁰、2⁷⁰字节是PiB、EiB、ZiB。没有统一的PB最低门槛；样本完整性、误差和因果分析不能被简单忽略。教材的5%/95%是概括性描述，不作普遍固定比例。"
+      ],
+      "code": [],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "b105",
+          "answer": "Volume（数据量大）"
+        },
+        {
+          "id": "b106",
+          "answer": "Variety（类型繁多）"
+        },
+        {
+          "id": "b107",
+          "answer": "Velocity（速度快）"
+        },
+        {
+          "id": "b108",
+          "answer": "Value（价值密度低）"
+        }
+      ]
+    },
+    {
+      "id": "5.5.2",
+      "title": "5.5.2　大数据应用",
+      "source": "主教材印刷第207页",
+      "blankCount": 0,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "5.5.2"
+      ],
+      "readingText": "教材介绍交通、医疗、商业三大应用领域：交通流评估、拼车与出行推荐、铁路票务；医疗数据分析、智能诊疗辅助及精准医疗；商业用户画像、购物行为分析、需求预测和个性化推荐。应用目的在于从数据中提取有效信息，支持服务和决策。医疗或推荐分析的相关性不等同于确定结论。",
+      "supplements": [],
+      "labText": [],
+      "testText": [],
+      "examples": [],
+      "notes": [],
+      "code": [],
+      "figures": [],
+      "blanks": []
+    },
+    {
+      "id": "5.5.3a",
+      "title": "5.5.3a　分布式文件系统",
+      "source": "主教材印刷第207—208页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "5.5.3a"
+      ],
+      "readingText": "分布式文件系统（DFS）将网络连接的多个存储节点组合起来，缓解单机容量瓶颈，并提供可扩展性、可用性和高吞吐访问等能力。教材列举HDFS（Hadoop Distributed File System）和GFS（Google File System）。扩容依然受硬件、成本和系统设计约束，并非真正无限容量。",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试12单选24 D（HDFS）。测试12答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [],
+      "notes": [],
+      "code": [],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "b109",
+          "answer": "DFS"
+        }
+      ]
+    },
+    {
+      "id": "5.5.3b",
+      "title": "5.5.3b　NoSQL的四类数据库",
+      "source": "主教材印刷第208—209页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 1,
+      "studyKeys": [
+        "5.5.3b"
+      ],
+      "readingText": "教材介绍四种非关系型数据库：键值、列式（列族）、文档、图数据库。键值模型以唯一key快速取得value，教材举Redis等；列式模型强调按列存放、利于大规模聚合分析，教材列举HBase、BigTable、Redshift、Vertica及Cassandra；文档模型以JSON、XML等结构的文档为基本数据单位，教材举MongoDB、CouchDB等；图模型用节点、边和属性描述复杂联系，如Neo4j等，适合社交关系、推荐及知识图谱。按行存储把一条记录集中组织，按列存储便于只读取所需字段；频繁更新单条记录时未必适合列存储。表5.7以城市名作为键、地图指针作为值；教材列出Redis、Riak、Memcached实例。图5.26—5.28通过4条学生记录对照列存与行存：列存将同一属性的数据集中组织，行存则将同一记录的各字段组织在一起。教材所列文档数据库另有RavenDB、Amazon DynamoDB，图数据库另有Amazon Neptune、ArangoDB。教材印刷208页 · 图5.27—5.28 列存与行存",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试12单选23 A（关系型数据库不属于题列NoSQL分类）。测试12答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [],
+      "notes": [
+        "教材口径与辨析教材把列存关系数据库与NoSQL列族数据库放在同一说明中；列式是存储组织方式，不能据此断定Redshift、Vertica都是NoSQL。DynamoDB等也可能同时支持多种模型。"
+      ],
+      "code": [],
+      "figures": [
+        "教材印刷208页 · 图5.27—5.28 列存与行存"
+      ],
+      "blanks": [
+        {
+          "id": "b110",
+          "answer": "键值、列式（列族）、文档、图数据库"
+        }
+      ]
+    },
+    {
+      "id": "5.5.4",
+      "title": "5.5.4　大数据平台五项功能",
+      "source": "主教材印刷第209—210页",
+      "blankCount": 0,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "5.5.4"
+      ],
+      "readingText": "平台把数据采集、存储、管理、处理分析及展示集成起来，服务决策。教材主要功能：数据采集与集成（NiFi、Talend）；分布式存储（HDFS、Amazon S3）；批处理与实时分析（Hadoop、Spark）；机器学习及人工智能（TensorFlow、Mahout）；数据可视化与报告（Tableau、Power BI、Superset）。上述名称是教材举例，不代表最新产品名单。",
+      "supplements": [],
+      "labText": [],
+      "testText": [],
+      "examples": [],
+      "notes": [],
+      "code": [],
+      "figures": [],
+      "blanks": []
+    },
+    {
+      "id": "5.6",
+      "title": "5.6　拓展：华为FusionInsight",
+      "source": "主教材印刷第210—211页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 1,
+      "studyKeys": [
+        "5.6"
+      ],
+      "readingText": "教材图5.29将FusionInsight表示为多层平台：底层Hadoop、Spark、Storm及MPPDB等计算和数据组件；中层进行数据集成、数据服务与数据分析；上层支持实时搜索、实时决策、统一SQL、关系引擎、多租户等企业功能。Hadoop在教材中主要介绍HDFS与MapReduce（Map映射、Reduce规约）；Spark是统一数据处理框架，可借助HDFS等外部存储；Storm面向实时数据流，强调低延迟、高吞吐；MPPDB采用大规模并行处理思路。教材以电信网络优化、金融风险监测、零售推荐和智慧城市为应用例。教材介绍FusionInsight的两个特点：包含多种计算引擎的全栈平台；将统一SQL、实时搜索、实时决策、关系引擎、多租户融为一体的企业化平台。Hadoop的核心组件分别是HDFS分布式文件系统和MapReduce分布式计算框架。教材印刷210页 · 图5.29 FusionInsight架构",
+      "supplements": [],
+      "labText": [],
+      "testText": [],
+      "examples": [],
+      "notes": [
+        "教材口径与辨析教材称Spark依赖HDFS，准确理解为可使用HDFS而非唯一存储选择；教材图为所述版本架构，不据此断言当前产品架构。"
+      ],
+      "code": [],
+      "figures": [
+        "教材印刷210页 · 图5.29 FusionInsight架构"
+      ],
+      "blanks": [
+        {
+          "id": "b211",
+          "answer": "MapReduce"
+        }
+      ]
+    },
+    {
+      "id": "5.review",
+      "title": "5.review　章末习题与实验复习入口",
+      "source": "主教材印刷第212页",
+      "blankCount": 0,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "5.review"
+      ],
+      "readingText": "章末10题：数据库及组成、特点、关系模型、关键字与主键；第5题8个SQL更新及查询子题，第6题3个连接或分组子题；大数据定义、应用、DFS、NoSQL。复习SQL先明确表及字段、选择输出列、筛选条件、分组统计与排序，再在副本验证。第5题使用Teachers，第6题增加Students(学号,教师号,成绩)。配套实验与之相近但分数/成绩字段名有差异，运行时必须按具体表结构调整。",
+      "supplements": [],
+      "labText": [],
+      "testText": [],
+      "examples": [],
+      "notes": [
+        "教材口径与辨析本轮将章末题关联到正文，不把全部原题复制成题库。官方测试参考答案为配套书二维码，未获取。"
+      ],
+      "code": [],
+      "figures": [],
+      "blanks": []
+    }
+  ]
+}

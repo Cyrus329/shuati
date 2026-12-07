@@ -1,0 +1,140 @@
+#computerSpecialView .computer-r300-chapter {
+  display:inline-block;
+  margin-inline-start:.55em;
+  padding:.1em .4em;
+  border:1px solid currentColor;
+  border-radius:.4rem;
+  font-size:.73em;
+  font-weight:600;
+}
+#computerSpecialView .computer-r300-change {
+  --r300-trace:#26734f;
+  margin-block:.8rem;
+  padding-inline-start:.85rem;
+  border-inline-start:3px solid var(--r300-trace);
+}
+#computerSpecialView [data-r300-change="revised"] { --r300-trace:#856113; }
+#computerSpecialView [data-r300-change="removed"] { --r300-trace:#9b4d4d; }
+#computerSpecialView .computer-r300-meta {
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:.6rem;
+}
+#computerSpecialView .computer-r300-badge {
+  border:1px solid var(--r300-trace);
+  border-radius:.4rem;
+  padding-inline:.4em;
+  font-size:.78em;
+}
+#computerSpecialView .computer-r300-sources a { margin-inline-end:.6rem; font-size:.78em; }
+#computerSpecialView .computer-r300-change > p.cloze-paragraph { margin-block:.25rem .45rem; }
+#computerSpecialView [data-r300-change="removed"] > p.cloze-paragraph { font-size:.88em; }
+
+#computerSpecialView .computer-r300-compare {
+  margin-block:.5rem;
+}
+#computerSpecialView .computer-r300-compare[hidden] {display:none}
+#computerSpecialView .computer-r300-compare small {font-weight:700}
+#computerSpecialView .computer-r300-prior {
+  margin:.12rem 0 0;
+  font-size:inherit;
+  line-height:inherit;
+}
+#computerSpecialView [data-r300-change="revised"] [data-computer-panel="prior"] {
+  color:#624514;
+}
+#computerSpecialView [data-computer-panel="deleted"],
+#computerSpecialView [data-r300-change="removed"] .computer-r300-compare,
+#computerSpecialView button.computer-r300-deleted-toggle {
+  color:#86252d;
+}
+#computerSpecialView button.computer-r300-badge {
+  color:var(--r300-trace);
+  background:transparent;
+  cursor:pointer;
+}
+#computerSpecialView button.computer-r300-deleted-toggle {color:#86252d;border-color:currentColor}
+#computerSpecialView [data-r300-change="added"] {color:#205940}
+#computerSpecialView [data-r300-change="evidence"] {--r300-trace:#134d7c;color:#173b58}
+#computerSpecialView [data-r300-change="evidence"] a {color:#134d7c;text-decoration:underline}
+#computerSpecialView .computer-case-heading {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:.28rem .65rem;
+  margin-block:1rem .55rem;
+}
+#computerSpecialView .computer-case-heading .cloze-case {margin:0}
+#computerSpecialView .computer-case-provenance {
+  display:inline;
+  color:#492775;
+  font-size:.84em;
+  line-height:1.55;
+}
+#computerSpecialView .computer-case-provenance > * + * {margin-inline-start:.45em}
+#computerSpecialView .computer-case-source-badge,
+#computerSpecialView .computer-case-provenance a {font-weight:700}
+#computerSpecialView .computer-case-provenance a {color:inherit;text-decoration:underline}
+#computerSpecialView .computer-annotation-context {
+  margin-block:.18rem;
+  font-weight:600;
+  font-size:.8em;
+  line-height:1.55;
+}
+
+
+#computerSpecialView .computer-change-legend {
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:.35rem 1rem;margin:.85rem 0 0;
+  color:var(--muted);
+  font-size:.85rem;
+  line-height:1.65;
+}
+#computerSpecialView .computer-change-legend label {display:flex;align-items:center;gap:.3em}
+#computerSpecialView .computer-change-legend .change-added {color:#205940}
+#computerSpecialView .computer-change-legend .change-revised {color:#795416}
+#computerSpecialView .computer-change-legend .change-removed {color:#86252d}
+#computerSpecialView .computer-change-legend .change-evidence {color:#173b58}
+#computerSpecialView .computer-change-legend .change-textbook {color:#492775}
+#computerSpecialView .computer-r300-change {
+  margin:0;
+  padding:0;
+  border:0;
+}
+#computerSpecialView .computer-r300-change > p.cloze-paragraph {margin-block:0 1em}
+#computerSpecialView [data-r300-change="revised"] > .cloze-paragraph {color:#795416}
+#computerSpecialView:not(:has(.computer-change-legend input:checked)) :is(
+  .computer-r300-meta,.computer-annotation-context,.computer-r300-compare,
+  .computer-case-provenance,[data-r300-change="removed"]
+) {display:none}
+@media(max-width:850px){
+  #computerSpecialView .computer-change-legend {flex:0 0 auto;align-self:center;margin:.25rem .6rem}
+}
+
+#computerSpecialView .computer-change-legend .change-archive-note{color:#86252d}
+#computerSpecialView .computer-change-legend:not(:has(input:checked)) .change-archive-note{display:none}
+
+/* Shared by single-section and whole-chapter computer reading. */
+#computerSpecialView .computer-text .cloze-formula {
+  margin:.55em 0 .9em;
+  padding:.35em .7em;
+  border:0;
+  border-inline-start:2px solid var(--line);
+  border-radius:0;
+  background:transparent;
+  color:var(--ink);
+}
+#computerSpecialView .computer-text .cloze-formula > div {
+  font-size:1em;
+  line-height:1.7;
+}
+#computerSpecialView .computer-text .cloze-formula > small {margin-bottom:.25em}
+#computerSpecialView .computer-text .computer-inline-figure img {
+  display:block;
+  max-inline-size:100%;
+  max-block-size:28rem;
+  inline-size:auto;
+  block-size:auto;
+  margin-inline:auto;
+  object-fit:contain;
+}

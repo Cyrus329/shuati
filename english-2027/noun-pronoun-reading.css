@@ -1,0 +1,38 @@
+.noun-pronoun-reading .grammar-table {
+  overflow-x: auto;
+  margin: .8rem 0 1.35rem;
+}
+.noun-pronoun-reading table {
+  width: 100%;
+  border-collapse: collapse;
+  line-height: 1.65;
+}
+.noun-pronoun-reading th,
+.noun-pronoun-reading td {
+  border: 1px solid #b4c8b8;
+  padding: .55rem .75rem;
+  text-align: left;
+  vertical-align: top;
+}
+.noun-pronoun-reading thead th {
+  background: #d3e3d6;
+  color: #153d2e;
+}
+.noun-pronoun-reading tbody th {
+  width: 22%;
+  min-width: 6rem;
+  background: #e2ece1;
+  color: #153d2e;
+}
+.noun-pronoun-reading tbody tr:nth-child(even) td {
+  background: #e6efe4;
+}
+.noun-pronoun-reading td p {
+  margin: 0 0 .55rem;
+}
+.noun-pronoun-reading td p:last-child {
+  margin-bottom: 0;
+}
+.noun-pronoun-reading tr {
+  scroll-margin-top: 1rem;
+}

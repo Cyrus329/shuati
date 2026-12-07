@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../listening-vocab.css">
 <link rel="stylesheet" href="../exercise-phrase.css">
 <link rel="stylesheet" href="../wordlink.css">
-<link rel="stylesheet" href="exam.css?v=question-solutions-1">
+<link rel="stylesheet" href="exam.css?v=question-regrade-1">
 <link rel="stylesheet" href="../exam-layout.css?v=1">
 <script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]},svg:{fontCache:"local"},options:{enableMenu:false}};</script>
 <script defer src="../mathjax/tex-svg.js"></script>
-<script defer src="papers.js?v=anhui-english-1"></script>
+<script defer src="papers.js?v=reading-move-20261125"></script>
 <script defer src="../listening-vocab-data.js"></script>
 <script defer src="../grammar-labels.js"></script>
 <script defer src="../listening-vocab-core.js"></script>
@@ -19,6 +19,7 @@
 <script defer src="../wordlink-locations.js"></script>
 <script defer src="vocab-route.js"></script>
 <script defer src="../exercise-vocabulary-dedupe.js"></script>
+<script defer src="../journal-storage.js"></script>
 <script defer src="../wordlink.js"></script>
 <script defer src="../word-dictionary-data.js"></script>
 <script defer src="../word-dictionary.js"></script>
@@ -26,9 +27,9 @@
 <script defer src="../exercise-phrase-core.js"></script>
 <script defer src="../exercise-phrase-data.js"></script>
 <script defer src="../exercise-vocab-v254.js"></script>
-<script defer src="exam.js?v=exam-layout-1"></script>
+<script defer src="exam.js?v=english-review-sync-1"></script>
 </head>
-<body>
+<body><p id="journalSyncStatus" role="status" style="position:fixed;bottom:0;right:1em;z-index:5;background:white"></p>
 <aside class="exam-sidebar"><a class="brand" href="../index.html">个人学习册</a>
 <nav aria-label="学习册导航">
 <a href="../index.html">今天练什么</a>
@@ -42,10 +43,10 @@
 <section id="exam" hidden>
 <div class="actions"><button id="back">返回卷库</button><a id="original" target="_blank" rel="noopener">打开原试卷 PDF</a></div>
 <h2 id="title"></h2>
-<div id="controls" class="actions"><button id="start">开始考试</button><output id="clock">02:00:00</output><button id="finish" hidden>交卷</button><span id="status" role="status"></span></div>
+<div id="controls" class="actions"><button id="start">开始考试</button><output id="clock">02:00:00</output><button id="finish" hidden>交卷</button><button id="clearExam" type="button" hidden>清除本卷记录</button><span id="status" role="status"></span></div>
 <p id="info"></p>
 <div class="work">
-<div class="exam-paper"><div id="singleQuestion" hidden><aside class="question-index"><h3>题号</h3><nav id="questionNav" aria-label="题号"></nav></aside><article id="questionBody"></article><div class="actions"><button id="prevQuestion">上一题</button><button id="markQuestion" type="button" hidden>标记本题</button><button id="nextQuestion">下一题</button></div></div><iframe id="viewer" title="试卷 PDF"></iframe></div>
+<div class="exam-paper"><div id="singleQuestion" hidden><aside class="question-index"><h3>题号</h3><nav id="questionNav" aria-label="题号"></nav></aside><div class="question-content"><article id="questionBody"></article><section id="questionGrade" hidden aria-label="本题评分"></section></div><div class="actions"><button id="prevQuestion">上一题</button><button id="markQuestion" type="button" hidden>标记本题</button><button id="nextQuestion">下一题</button></div></div><iframe id="viewer" title="试卷 PDF"></iframe></div>
 <section id="response" hidden>
 <h3>答题区</h3>
 <label>题号 <input id="number" value="1" maxlength="24"></label>

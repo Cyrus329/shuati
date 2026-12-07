@@ -16,9 +16,13 @@ function newest(records){
  return records.reduce((latest,record)=>record&&(!latest||stamp(record)>stamp(latest))?record:latest,null);
 }
 function stamp(record){return record?.savedAt||0;}
-function read(paper){
+function readRecord(paper){
  const id=key(paper);
  return newest([records.get(id),readFrom('localStorage',id),readFrom('sessionStorage',id)]);
+}
+function read(paper){
+ const record=readRecord(paper);
+ return record?.cleared?null:record;
 }
 function openBackup(){
  return new Promise(resolve=>{
@@ -57,7 +61,7 @@ function showExamStatus(){
 }
 function write(next){
  const id=key(selected);
- const state={...next,savedAt:Math.max(Date.now(),stamp(read(selected))+1)};
+ const state={...next,savedAt:Math.max(Date.now(),stamp(readRecord(selected))+1)};
  records.set(id,state);
  active=state;
  const setMode=mode=>{
@@ -96,6 +100,7 @@ function updateClock(){
 function showState(){
  const done=Boolean(active?.ended);
  el('start').hidden=!!active;
+ el('clearExam').hidden=!active;
  el('finish').hidden=!active||done;
  el('clock').hidden=!selected.practice;
  el('response').hidden=!active;
@@ -606,6 +611,11 @@ el('start').onclick=()=>{
  if(old){active=old;showState();return;}
  if(write({deadline:Date.now()+minutes(selected)*60000,answers:{}}))showState();
 };
+el('clearExam').onclick=()=>{
+ if(!selected||!read(selected)||!confirm('清除本卷作答、得分和标记？清除后可以从第 1 题重做。'))return;
+ const paper=selected;
+ if(write({cleared:true}))open(paper);
+};
 el('finish').onclick=()=>{
  if(!active||active.ended||!confirm('现在交卷并查看答案？'))return;
  if(dirty&&!storeAnswer(false))return;
@@ -625,6 +635,7 @@ window.addEventListener('storage',event=>{
  if(!selected||event.key!==key(selected))return;
  const next=read(selected);
  if(next){active=next;showState();}
+ else if(readRecord(selected)?.cleared)open(selected);
 });
 setInterval(updateClock,250);
 Promise.race([openBackup(),new Promise(resolve=>setTimeout(resolve,1200))]).finally(()=>{renderCatalog();queueJournalSync();});

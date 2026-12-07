@@ -1,0 +1,74 @@
+#mathM115View .m115-heading h2 {margin:0}
+#mathM115View .m115-heading p {margin:.25rem 0 1rem;color:var(--muted)}
+#mathM115View .m115-layout {align-items:start}
+#mathM115View .m115-index nav {display:grid;gap:.5rem;margin:.85rem 0 0}
+#mathM115View .m115-index nav a, #mathM115View .m115-evidence-links a {text-decoration:underline}
+#mathM115View .m115-paper {min-width:0}
+#mathM115View .m115-toolbar {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
+#mathM115View .m115-toolbar h3 {margin:0}
+#mathM115View .m115-controls {display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+#mathM115View .m115-controls select {margin-inline-start:.3rem}
+#mathM115View .m115-page {margin:1rem 0 1.3rem}
+#mathM115View .m115-prose {font-size:var(--m115-zoom);line-height:1.8;overflow-wrap:anywhere}
+#mathM115View .m115-page + .m115-page {border-top:1px dashed var(--line);padding-top:1rem}
+#mathM115View .m115-page h4 {font-size:1.2em;margin:.7em 0}
+#mathM115View .m115-page h5 {font-size:1.04em;margin:1.1em 0 .35em;color:var(--accent)}
+#mathM115View .m115-page p {margin:.55em 0}
+#mathM115View .m115-figure {margin:.45em 0;max-width:100%;overflow:auto}
+#mathM115View .m115-figure img {display:block;width:var(--m115-image-width);max-width:100%;height:auto;background:white}
+#mathM115View .m115-red {color:#a91e2c}
+#mathM115View .m115-caution {color:#753b24}
+@media(max-width:720px){
+ #mathM115View .m115-index {position:static;display:grid;grid-template-columns:minmax(0,1fr);max-height:12rem;overflow:auto}
+ #mathM115View .m115-index .computer-section {width:100%;min-width:0;white-space:normal;text-align:start}
+ #mathM115View .m115-index nav {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #mathM115View .m115-paper {padding:.6rem}
+}
+
+
+#mathM115View .m115-mode {display:flex;align-items:center;gap:.8rem;margin:0 0 1rem;color:var(--muted)}
+#mathM115View .m115-toolbar {display:block}
+#mathM115View .m115-toolbar .m115-controls {margin-top:.75rem}
+#mathM115View .m115-page {scroll-margin-top:1rem}
+#mathM115View .m115-index .computer-section {text-align:start}
+
+#mathM115View .m115-index .computer-section {display:grid;grid-template-columns:2em minmax(0,1fr);gap:.5em;width:100%;align-items:start}
+#mathM115View .m115-index .computer-section span:last-child {min-width:0;white-space:normal;word-break:normal}
+#mathM115View .m115-references {margin:.75rem .35rem .25rem;color:var(--accent)}
+#mathM115View .m115-figure {margin:.38rem 0}
+#mathM115View .m115-figure img {max-width:100%;width:auto;max-height:clamp(2rem,6vw,4.2rem);object-fit:contain;object-position:left;mix-blend-mode:multiply}
+#mathM115View .m115-figure img[height][width] {height:auto}
+#mathM115View .m115-figure img[width] {max-width:min(100%,calc(var(--m115-image-width)*.76))}
+#mathM115View .m115-caution {color:inherit}
+
+#mathM115View .m115-modules {margin-bottom:1rem; padding-bottom:.7rem; border-bottom:1px solid var(--line)}
+#mathM115View .m115-index {max-height:70vh;overflow:auto}
+#mathM115View .m115-index strong {min-width:0;white-space:normal;overflow-wrap:anywhere}
+#mathM115View .m115-figure img[src*="chapter-figures/"] {max-height:none;max-width:min(100%,var(--m115-image-width))}
+@media(max-width:720px){#mathM115View .m115-index {max-height:12rem}}
+
+#mathM115View {--computer-reading-font:"Segoe UI Variable Text","Segoe UI","Microsoft YaHei UI",sans-serif}
+#mathM115View .computer-section strong {white-space:normal}
+#mathM115View .computer-reading-flow section {scroll-margin-top:20px}
+#mathM115View .math-lecture-formula {width:auto;height:auto;max-width:min(var(--m115-image-width),100%);vertical-align:middle;mix-blend-mode:multiply}
+#mathM115View .math-formula-gap .computer-blank-unit,
+#mathM115View .math-formula-gap .computer-blank {min-width:0;vertical-align:middle}
+#mathM115View .math-formula-gap .is-revealed .blank-value {max-width:100%;text-align:left}
+#mathM115View .math-formula-gap .is-revealed {flex:1}
+@media(max-width:850px){#mathM115View .computer-layout {grid-template-columns:minmax(0,1fr)}}
+#mathM115View .m115-red{color:#744138;font-weight:600}
+
+#mathM115View .computer-text {line-height:1.9}
+#mathM115View .math-point-title {margin:1.25em 0 .5em;font-size:1.04em;font-weight:650;color:var(--ink)}
+#mathM115View .cloze-subheading {margin:.8em 0 .35em;font-size:.95em;color:var(--muted)}
+#mathM115View .cloze-paragraph {margin-bottom:.78em}
+#mathM115View .math-formula-gap, #mathM115View .m115-figure {margin:.55em 0 .9em;padding-inline-start:.65em}
+#mathM115View .math-formula-gap .is-revealed .blank-value {border-bottom-color:transparent}
+#mathM115View .math-lecture-formula, #mathM115View .m115-figure img[src*="/figures/"] {max-width:min(100%,calc(var(--m115-image-width) * .78));height:auto;max-height:none;vertical-align:middle}
+
+#mathM115View .math-native-row,#mathM115View .math-formula-gap {display:flex;align-items:baseline;gap:.65em;flex-wrap:wrap;margin:.25em 0 .55em;padding:0}
+#mathM115View :is(.math-native-row,.math-formula-gap)>span:first-child {font-size:.87em;color:var(--muted)}
+#mathM115View .computer-text math {font-size:1.08em;color:var(--ink)}
+#mathM115View .math-formula-gap .computer-blank-unit{flex:0 1 auto}
+#mathM115View .computer-text img.math-compact-scan {width:auto;height:auto;max-height:2.5em;max-width:100%;object-fit:contain;filter:grayscale(1)}
+#mathM115View .computer-text .math-native-row > img {max-height:2.5em}

@@ -1,6 +1,7 @@
 'use strict';
 (()=>{
 function items(){return (window.ENGLISH_STUDY_CARDS||[]).map(card=>{
+ if(card.text && card.translation && card.sourceTitle)return card;
  const parent=card.source==='reading'?(window.READING_DATA||[]).find(p=>p.id===card.group):(window.LISTENING_DATA?.groups||[]).find(p=>p.id===card.group);
  const sentence=card.source==='reading'?parent?.sentences[card.sentence]:parent?.sentences.find(s=>s.id===card.sentence);
  if(!sentence)throw Error('积累句来源不存在：'+card.id);

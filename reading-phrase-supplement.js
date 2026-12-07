@@ -2704,3 +2704,252 @@ for(const [id,entries] of Object.entries(supplement)){
  }
 }
 })();
+
+(() => {
+ const additions = {
+  "BF-E3-T1": {
+    "1": [
+      [
+        "make a career (职业) in acting",
+        "make a career in sth",
+        "在某领域发展事业",
+        "in 后接所从事的领域。"
+      ]
+    ],
+    "2": [
+      [
+        "gaining a scholarship",
+        "gain a scholarship",
+        "获得奖学金",
+        "也常说 win a scholarship。"
+      ],
+      [
+        "making his first television appearance",
+        "make one’s first television appearance",
+        "首次在电视上亮相",
+        "appearance 在这里表示公开露面。"
+      ]
+    ],
+    "3": [
+      [
+        "an uphill battle",
+        "an uphill battle",
+        "一场艰难的斗争",
+        "比喻事情难以完成。"
+      ],
+      [
+        "landed a number of film roles",
+        "land a role",
+        "成功获得一个角色",
+        "land 在这里表示经过努力得到。"
+      ],
+      [
+        "got him noticed",
+        "get sb noticed",
+        "让某人受到注意",
+        "get 加宾语和过去分词。"
+      ]
+    ],
+    "5": [
+      [
+        "kept him busy",
+        "keep sb busy",
+        "使某人忙碌",
+        "keep 加宾语和形容词表示维持状态。"
+      ]
+    ],
+    "6": [
+      [
+        "was made for",
+        "be made for",
+        "非常适合",
+        "原文指他很适合出演这个角色。"
+      ]
+    ],
+    "7": [
+      [
+        "rate it highly",
+        "rate sth highly",
+        "对某事物评价很高",
+        "highly 修饰 rate。"
+      ]
+    ],
+    "10": [
+      [
+        "was thrilled to be doing",
+        "be thrilled to do sth",
+        "做某事感到非常激动",
+        "thrilled 表示十分高兴和激动。"
+      ],
+      [
+        "just around the corner",
+        "just around the corner",
+        "即将到来",
+        "原文说新的挑战可能很快出现。"
+      ]
+    ],
+    "12": [
+      [
+        "devotion to acting",
+        "devotion to sth",
+        "对某事的投入",
+        "to 是介词，后面可接动名词。"
+      ]
+    ],
+    "13": [
+      [
+        "little more than",
+        "little more than",
+        "不过是；几乎只靠",
+        "原文强调成功主要源于勤奋和决心。"
+      ]
+    ],
+    "14": [
+      [
+        "given up on",
+        "give up on sth",
+        "放弃；对某事不再抱希望",
+        "原文指一直没有放弃自己的愿望。"
+      ],
+      [
+        "make for a remarkable life",
+        "make for sth",
+        "促成；有助于形成",
+        "原文指成就非凡的一生。"
+      ]
+    ]
+  },
+  "BF-E3-T2": {
+    "2": [
+      [
+        "found it hard to answer",
+        "find it hard to do sth",
+        "觉得做某事很难",
+        "it 是形式宾语，真正的宾语是后面的不定式。"
+      ]
+    ],
+    "4": [
+      [
+        "set out to change",
+        "set out to do sth",
+        "着手做某事",
+        "强调带着明确目标开始。"
+      ]
+    ],
+    "5": [
+      [
+        "known as systems thinking",
+        "be known as",
+        "被称为",
+        "as 后接名称。"
+      ],
+      [
+        "meeting global challenges",
+        "meet global challenges",
+        "应对全球性挑战",
+        "meet 在此表示应对。"
+      ]
+    ],
+    "6": [
+      [
+        "is crucial to achieving",
+        "be crucial to doing sth",
+        "对做某事至关重要",
+        "to 在此是介词，后接动名词。"
+      ]
+    ],
+    "8": [
+      [
+        "work out",
+        "work out",
+        "弄清楚",
+        "这里后接 how 从句。"
+      ],
+      [
+        "relate to each other",
+        "relate to each other",
+        "彼此关联",
+        "relate to 在这里表示与……有联系。"
+      ],
+      [
+        "quantify the impact",
+        "quantify the impact",
+        "量化影响",
+        "impact on 后接受影响的对象。"
+      ]
+    ],
+    "10": [
+      [
+        "global food security",
+        "global food security",
+        "全球粮食安全",
+        "涉及能否稳定获得充足食物。"
+      ],
+      [
+        "the number of",
+        "the number of",
+        "……的数量",
+        "中心词是 number。"
+      ]
+    ],
+    "12": [
+      [
+        "consist of",
+        "consist of",
+        "由……组成",
+        "常用主动形式表示构成。"
+      ],
+      [
+        "the vast majority",
+        "the vast majority",
+        "绝大多数",
+        "可用 of 补充所指范围。"
+      ]
+    ],
+    "13": [
+      [
+        "built on the assumption that",
+        "be built on the assumption that",
+        "建立在……的假设上",
+        "that 从句说明假设内容。"
+      ]
+    ],
+    "15": [
+      [
+        "redress such power imbalance",
+        "redress a power imbalance",
+        "纠正权力失衡",
+        "redress 在此相当于 correct。"
+      ]
+    ],
+    "16": [
+      [
+        "look beyond",
+        "look beyond",
+        "把眼光放到……以外",
+        "原文指跳出自己直接负责的范围来看问题。"
+      ],
+      [
+        "adopt a systems approach",
+        "adopt a systems approach",
+        "采用系统性方法",
+        "adopt 表示采纳或采用。"
+      ]
+    ]
+  }
+};
+ Object.assign(additions,{"BF-E7-T1":{"0":[["entrepreneurial community","entrepreneurial community","创业圈",""],["higher-than-average ambition","higher-than-average ambition","高于平均水平的雄心",""],["are willing to","be willing to","愿意做……",""],["take more risks","take more risks","承担更多风险",""]],"1":[["build their own businesses","build their own businesses","创办自己的企业",""],["set goals","set goals","设定目标",""],["are more likely to","be more likely to","更有可能……",""]],"2":[["isn’t always the case","isn’t always the case","情况并非总是如此",""],["in some cases","in some cases","在某些情况下",""],["end up doing","end up doing","最终做了……",""],["more harm than good","more harm than good","弊大于利",""]],"3":[["side effect","side effect","副作用",""],["excessive ambition","excessive ambition","过度的雄心",""],["adapt to new circumstances","adapt to new circumstances","适应新情况",""],["change direction","change direction","改变方向",""],["straying from your original vision","straying from your original vision","偏离最初的愿景",""],["if not impossible","if not impossible","即便并非不可能",""]],"4":[["build their first brand","build their first brand","打造自己的第一个品牌",""],["is seen as","be seen as","被视为",""],["recover from","recover from","从……中恢复",""]],"5":[["departure from","departure from","偏离",""],["the intended goal","the intended goal","既定目标",""],["is viewed as","be viewed as","被看作",""],["a learning experience","a learning experience","一次学习经历",""]],"6":[["tend to","tend to","倾向于",""],["achieve conventional “success,”","achieve conventional success","取得传统意义上的成功",""],["health and happiness","health and happiness","健康与幸福",""]],"7":[["get far in life","get far in life","在人生中走得远",""],["an excess of ambition","an excess of ambition","雄心过度",""],["at risk of","at risk of","面临……的风险",""]]},"BF-E7-T2":{"0":[["make decisions based on","make decisions based on","根据……作决定",""],["being guided by","be guided by","受到……指引",""]],"1":[["decision-making process","decision-making process","决策过程",""],["relying on instincts","rely on instincts","依赖直觉",""],["makes sense","make sense","说得通",""],["highly subjective","highly subjective","非常主观",""]],"2":[["on the other hand","on the other hand","另一方面",""],["a more rational approach","a rational approach","一种理性的方法",""],["been associated with","be associated with","与……有关",""],["informed decisions","informed decisions","有充分信息依据的决策",""],["reduce the likelihood of","reduce the likelihood of","降低……的可能性",""],["increase the chances of","increase the chances of","提高……的机会",""]],"3":[["the relationship between","the relationship between","……之间的关系",""],["the solution to this dilemma","the solution to this dilemma","解决这一困境的方法",""],["in conjunction","in conjunction","结合使用",""],["arrive at","arrive at","得出，达成",""]],"4":[["are always backed by","be backed by","总有……作支撑",""],["braving the consequences","brave the consequences","勇敢承担后果",""],["blindly trust","blindly trust","盲目信任",""],["inner wisdom","inner wisdom","内在智慧",""],["systematic data","systematic data","系统性数据",""]],"5":[["rational analysis","rational analysis","理性分析",""],["definitive criteria","definitive criteria","明确标准",""],["resource constraints","resource constraints","资源限制",""],["feasible option","feasible option","可行选项",""],["well-rounded decisions","well-rounded decisions","全面周全的决策",""],["making mistakes","make mistakes","犯错",""]]},"BF-E7-T3":{"0":[["green roofs","green roofs","绿色屋顶",""],["refer to","refer to","指的是",""],["European cities","European cities","欧洲城市",""],["drawn attention","draw attention","引起关注",""],["practical benefits","practical benefits","实际益处",""]],"1":[["urban heat-island effect","urban heat-island effect","城市热岛效应",""],["large amounts of","large amounts of","大量的",""],["take in heat","take in heat","吸收热量",""],["release water vapor","release water vapor","释放水蒸气",""],["roof surface temperature","roof surface temperature","屋顶表面温度",""]],"2":[["serve as","serve as","充当",""],["rainwater management","rainwater management","雨水管理",""],["drainage systems","drainage systems","排水系统",""],["lowering the risk of","lower the risk of","降低……的风险",""],["urban flooding","urban flooding","城市内涝",""]],"3":[["real-world barriers","real-world barriers","现实障碍",""],["building structures","building structures","建筑结构",""],["bear extra weight","bear extra weight","承受额外重量",""],["construction costs","construction costs","施工成本",""],["long-term maintenance","long-term maintenance","长期维护",""],["satisfy the safety conditions","satisfy the safety conditions","满足安全条件",""]],"4":[["long-term investment","long-term investment","长期投资",""],["energy consumption","energy consumption","能源消耗",""],["carry out transformation","carry out transformation","实施改造",""],["give financial support","give financial support","提供资金支持",""],["qualified old buildings","qualified old buildings","符合条件的旧建筑",""]]}});
+ Object.assign(additions,{"BF-E8-T1":{"0":[["In part","in part","一定程度上",""]],"1":[["a desire for","a desire for","对……的渴望",""],["A response to","a response to","对……的回应",""]],"2":[["make sense","make sense","合理，说得通",""],["ask for permission","ask for permission","请求许可",""]]},"BF-E8-T2":{"0":[["close to","close to","接近",""],["home to","be home to","是……所在地",""]],"1":[["As a result","as a result","因此",""],["associated with","be associated with","与……相关",""]],"2":[["a tendency to","a tendency to","做……的倾向",""],["contrary to popular belief","contrary to popular belief","与普遍看法相反",""],["a series of","a series of","一连串",""]],"3":[["driven home","drive home","使人深刻理解",""]],"4":[["being replaced by","be replaced by","被……取代",""]]},"BF-E8-T3":{"0":[["was introduced into","be introduced into","被引入……",""]],"2":[["suffering from","suffer from","遭受；受到……困扰",""],["less likely to","be less likely to","不太可能……",""]],"4":[["state of mind","state of mind","心态",""]]},"GAOKAO-2023-YI-C-COOKERY":{"0":[["has a reputation for","have a reputation for","以……出名",""]],"1":[["thanks to","thanks to","多亏；由于",""],["rather than","rather than","而不是",""],["turning away from","turn away from","逐渐不再采用",""],["sticking to","stick to","坚持",""],["applying for","apply for","申请",""]],"2":[["a wider variety of","a wider variety of","更多种类的",""],["confident about","be confident about","对……有信心",""]]}});
+ for (const [id, rows] of Object.entries(additions)) {
+  const article = window.READING_DATA.find(item => item.id === id);
+  for (const [index, entries] of Object.entries(rows)) {
+   const key = id + ':' + index;
+   const text = article.sentences[index].text.toLowerCase();
+   const row = window.READING_SENTENCE_DATA[key] ??= {phrases: [], chunks: [], order: [], grammar: []};
+   for (const [surface, term, meaning, usage] of entries) {
+    if (!text.includes(surface.toLowerCase())) throw Error('短语不在阅读原句：' + surface);
+    if (!row.phrases.some(phrase => phrase.term === term)) row.phrases.push({surface, term, meaning, usage});
+   }
+  }
+ }
+})();

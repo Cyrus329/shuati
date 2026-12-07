@@ -2,12 +2,25 @@
 (() => {
   const C=window.StudyCore,$=id=>document.getElementById(id);
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  let api,session=null,busy=false,lastFeedback='',writeError=false;
+  let api,session=null,busy=false,lastFeedback='',writeError=false,positionedQuestion='';
   const copy=v=>JSON.parse(JSON.stringify(v));
   const html=(q,text)=>window.MathNotation?window.MathNotation.html(q.subject,text):esc(text);
   function typeset(){const box=$('practiceView');if(window.MathNotation?.typeset)window.MathNotation.typeset(box);else window.MathJax?.typesetPromise?.([box]).catch(()=>{});}
   function progress(s){return s.ids.filter(id=>s.results[id]).length;}
-  function restored(qs){return C.restore(api.getSession(),qs);}
+  function restoreChapter(value,questions,items){
+    const restored=C.restore(value,items);
+    if(!restored)return null;
+    const moved=value.bookSection?.subject==='英语'&&value.bookSection.code==='3.2'?window.BookDirectory.english32Moved:null;
+    const history=C.sectionAliasHistory(value,questions,items,moved);
+    if(history)restored.sectionAliasHistory=history;
+    return restored;
+  }
+  function restorePractice(value,qs){
+    if(!value?.bookSection)return C.restore(value,qs);
+    const {subject,code}=value.bookSection;
+    return restoreChapter(value,qs,window.BookDirectory.sectionItems(qs,subject,code));
+  }
+  function restored(qs){return restorePractice(api.getSession(),qs);}
   function failed(){writeError=true;api.toast('尚未保存成功，请重试或导出备份；本轮进度仍在本页。');}
   async function persist(value){const ok=await api.saveSession(copy(value));if(!ok)failed();else writeError=false;return ok;}
   function renderHome(){
@@ -41,7 +54,7 @@
     return result&&q.choiceReview?window.IndividualAudit.reconcileEvents(q,[result])[0]:result;
   }
   function renderPractice(){
-    const qs=api.questions();session=C.restore(session||api.getSession(),qs);
+    const qs=api.questions();session=restorePractice(session||api.getSession(),qs);
     if(!session){$('practiceView').innerHTML='<div class="report-card empty-state"><h2>准备好开始了吗？</h2><p>去每日复习台，安排一轮适合自己的练习。</p><button id="practiceHome" class="btn primary">前往复习台</button></div>';$('practiceHome').onclick=()=>api.navigate('home');return;}
     if(session.index>=session.ids.length){renderSummary(qs);return;}
     const q=qs.find(q=>q.id===session.ids[session.index]),draft=session.drafts[q.id]||{answer:'',note:''},key=C.answerKey(q),result=currentResult(q,session.results[q.id]),referenceKey=window.OptionUI.reference(q,key);
@@ -55,26 +68,59 @@
     const sectionMethod=sectionGuide?`<details class="section-practice-method"><summary>本题方法 · 需要时展开</summary><p>${esc(sectionGuide.rule)}</p><ol>${sectionGuide.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details>`:'';
     const options=Object.entries(q.options||{}),answer=q.verifiedAnswer||q.sourceAnswer||'暂无可靠参考答案';
     const math=q.subject==='高等数学';
-    const figure=q.questionImage||(/(?:如下图|下图为|如图所示|左图|右图)/.test(q.stem)?q.stemImage||q.image:'');
+    const needsPicture=/(?:如图|见图|所示图|图所示|图示|下图|上图|左图|右图|图中|由图|如表|下表|表中|见本题原图|见题图|原图题|题干见图|题干见原图|选项见图|图形见原图)/.test(q.stem);
+    const hasTextQuestion=math&&!!q.verifiedAnswer&&!needsPicture&&q.stem.trim().length>10;
+    const kukeTextScan=/^images\/kuke-computer-pages\/kuke-comp-/i.test(q.questionImage||q.stemImage||'');
+    const completeOptions=options.length>=4&&options.every(([,text])=>text.trim()&&!/^(?:见|参见|参考|请看).*(?:图|截图)|[、，,]\s*$/.test(text));
+    const redundantScan=kukeTextScan&&!needsPicture&&completeOptions&&q.stem.trim().length>10;
+    const figure=hasTextQuestion||redundantScan?'':q.questionImage||(q.imageBacked||needsPicture?q.stemImage||q.image:'');
     const showLearning=!!draft.revealed||((math||['英语','计算机'].includes(q.subject))&&!!result&&draft.lessonHidden!==true);
-    const mathSolution=showLearning&&math?`<div class="answer-content guided-math" id="studyMathSolution">${window.MathLesson.render(q)}${!result?rubric:''}</div>`:'';
+    const foundationSource=/^english-2027\/27-foundation\/[a-f0-9]{20}\.pdf#page=\d+$/.test(q.foundationSource||'')?q.foundationSource:'';
+    const slimGroup=math?window.MathSlim.group(q):null;
+    const slimRelated=math?window.MathSlim.related(q,qs):[];
+    const slimPanel=slimRelated.length?`<details class="section-practice-method math-slim-variants"><summary>${esc(slimGroup?(window.MathSlim.isRep(q,slimGroup)?'同解法选做变式':'同解法代表题及其他变式'):'既有选做关系')} · ${slimRelated.length} 道（不必重复作答）</summary><p class="fine-note">${esc(slimGroup?.method||'原有选做规则')} · 展开只查看，不新增记录；错题和未完成草稿仍按原队列规则保护。</p>${slimRelated.map(v=>`<details class="session-result"><summary>${esc(slimGroup&&window.MathSlim.isRep(v,slimGroup)?'代表题':'变式')} · ${esc(v.source||'')} · ${esc(v.sourceNo||'')} · ${esc(v.stem.slice(0,75))}</summary><p>${html(v,v.stem)}</p>${Object.entries(v.options||{}).map(([k,t])=>`<p>${esc(k)}. ${html(v,t)}</p>`).join('')}<details><summary>参考答案及解析</summary><p>${html(v,v.verifiedAnswer||v.sourceAnswer||window.MathSlim.reference(v)?.answer||'未提供')}${window.MathSlim.reference(v)?` <span class="fine-note">${esc(window.MathSlim.reference(v).basis)}</span>`:''}</p><p>${html(v,v.analysis||'未提供文字解析')}</p></details><details><summary>查看原题图片</summary>${(v.sourceImageRefs||[]).filter(src=>/^(images|reference-images)\/[\w./-]+$/.test(src)&&!src.includes('..')).map(src=>`<figure class="screen-figure"><img src="${esc(src)}" alt="原题图片" loading="lazy"></figure>`).join('')||'<p>未附图</p>'}</details><p class="fine-note">ID：${esc(v.id)} · ${v.events?.length||0} 条既有记录（完整历史可在原题档案查看）</p><button type="button" class="mini-link" data-math-variant-practice="${esc(v.id)}">单独作答</button></details>`).join('')}</details>`:'';
+    const slimReference=showLearning&&math&&!q.verifiedAnswer&&!q.sourceAnswer?window.MathSlim.reference(q):null;
+    const mathSolution=showLearning&&math?`<div class="answer-content guided-math" id="studyMathSolution">${window.MathLesson.render(q)}${slimReference?`<section class="section-practice-method"><h4>补充参考答案（不参与自动判分）</h4><p>${html(q,slimReference.answer)}</p><p class="fine-note">${esc(slimReference.basis)}</p></section>`:''}${!result?rubric:''}</div>`:'';
     const tools=sectionMethod+(window.QuestionAssist?.render(q,qs)||'')+(window.QuestionCompare?.entry(q)||'')+(window.ExerciseVocabUI?.entry(q)||'');
     $('practiceView').innerHTML=`<div class="practice-shell practice-v4"><div class="practice-top"><button type="button" class="mini-link" id="pauseSession">${session.bookSection?'← 暂停，返回本节目录':'← 暂停，回到今日学习'}</button><span>${session.bookSection?esc(session.bookSection.code)+' · 本节':'本轮'} ${session.index+1} / ${session.ids.length} 题</span></div><div class="session-progress" role="progressbar" aria-label="本轮已完成" aria-valuenow="${progress(session)}" aria-valuemin="0" aria-valuemax="${session.ids.length}"><span style="width:${progress(session)/session.ids.length*100}%"></span></div>
-      <article class="practice-card"><div class="practice-question-head"><div><p class="pathline">${esc(q.subject)} / ${esc(q.topic)} · ${esc(q.type)}</p></div><div class="question-corner"><span class="wrong-count" data-wrong-count="${q.wrongCount||0}">累计错了 ${q.wrongCount||0} 次</span><span class="pill">${esc(q.difficulty||'未分级')}</span></div></div><div class="stem">${html(q,q.stem)}</div>${window.JournalMindmaps?.questionEntry(q)||''}
-      ${q.stemImage!==figure&&q.stemImage?.startsWith('images/qb201/')&&!q.stemImage.includes('..')?`<figure class="screen-figure"><img src="${esc(q.stemImage)}" alt="题目原图"></figure>`:''}
+      <article class="practice-card"><div class="practice-question-head"><div><p class="pathline">${esc(q.subject)} / ${esc(q.topic)} · ${esc(q.type)}</p>${foundationSource?'<p class="fine-note">题源 · '+esc(q.source)+'</p>':''}</div><div class="question-corner"><span class="wrong-count" data-wrong-count="${q.wrongCount||0}">累计错了 ${q.wrongCount||0} 次</span><span class="pill">${esc(q.difficulty||'未分级')}</span></div></div><div class="stem">${html(q,q.stem)}</div>${window.JournalMindmaps?.questionEntry(q)||''}
+      ${(q.stemImage!==figure&&q.stemImage?.startsWith('images/qb201/')&&!q.stemImage.includes('..')||/^english-wu-sources\/[0-9-]+\.webp$/.test(q.stemImage||''))?`<figure class="screen-figure"><img src="${esc(q.stemImage)}" alt="题目原图"></figure>`:''}
       ${figure&&/^images\/[\w./-]+$/.test(figure)&&!figure.includes('..')?`<figure class="screen-figure"><img src="${esc(figure)}" alt="题目配图"></figure>`:''}
       ${options.length?window.OptionUI.render(q,{answer:draft.answer||'',marks,revealed:!!result||!!draft.checked||!!draft.revealed,key,scope:'practice',format:text=>html(q,text)})+`<p class="fine-note">${q.type==='多选题'?'可选择多个选项，选完后点“核对并记录”。':q.type==='判断题'?'选择正确或错误后自动记录；不会把未选择当成错误。':'选择答案后立即自动判分、保存，本题下方显示答案与解析。'}</p>${draft.checked?'<p class="option-check-message" role="status">选项已核对；本次核对不记录作答，也不跳题。</p>':''}`:'<label class="input-row practice-written"><span>本次答案或解题步骤 · 对照参考答案和核对要点记录</span><textarea id="studyWritten" rows="2" placeholder="写下本次答案或关键步骤"></textarea></label>'}
       ${comparison}
-      <div class="practice-utilities"><button type="button" class="mini-link" id="studyReveal" aria-expanded="${showLearning}">${showLearning?(q.subject==='英语'?'收起翻译与详细解析':'收起答案与解析'):(q.subject==='英语'?'查看题目翻译与逐项解析':math?'查看完整解答':'先看看答案与解析')}</button><button type="button" class="mini-link" id="studySource" aria-expanded="${!!draft.source}">${draft.source?'收起原图':'查看原始截图'}</button></div>
-      ${math?mathSolution:showLearning?`<div class="answer-content"><p class="mini-label">参考答案</p><p class="answer-line">${html(q,answer)}</p>${q.analysis?`<p>${html(q,q.analysis)}</p>`:''}${q.questionNote?`<p>${html(q,q.questionNote)}</p>`:''}${q.dailyNew&&!options.length?'<p class="fine-note">本题为书面题，请按参考答案及核对要点记录；合理的同义表达可以接受。</p>':q.audit||q.autoGradeDisabled||q.sourceGradingDispute?'<p class="answer-issue">本题存在核查说明或不适合自动判分，请对照原图自行记录。</p>':''}${window.EnglishLesson?.render(q)||''}${window.MathLesson?.render(q)||''}${!result?rubric:''}</div>`:''}
-      ${draft.source?`<div class="practice-sources">${(q.sourceImageRefs||[]).filter(v=>/^(images|reference-images)\/[\w.-]+$/.test(v)).map((src,i)=>`<figure class="screen-figure"><img src="${esc(src)}" alt="原始题目截图 ${i+1}" loading="lazy"></figure>`).join('')||'<p class="fine-note">本题没有可用的原始截图。</p>'}</div>`:''}
+      <div class="practice-utilities"><button type="button" class="mini-link" id="excludePracticeQuestion">删除此题</button><button type="button" class="mini-link" id="studyReveal" aria-expanded="${showLearning}">${foundationSource?(showLearning?'收起答案与讲解':'查看答案与讲解'):showLearning?(q.subject==='英语'?'收起翻译与详细解析':'收起答案与解析'):(q.subject==='英语'?'查看题目翻译与逐项解析':math?'查看完整解答':'先看看答案与解析')}</button>${foundationSource?'':`<button type="button" class="mini-link" id="studySource" aria-expanded="${!!draft.source}">${draft.source?'收起原图':'查看原始截图'}</button>`}</div>
+      ${slimPanel}${math?mathSolution:showLearning?`<div class="answer-content"><p class="mini-label">参考答案</p><p class="answer-line">${html(q,answer)}</p>${q.analysis?`<p>${html(q,q.analysis)}</p>`:''}${foundationSource?'<p><a href="'+esc(foundationSource)+'" target="_blank" rel="noopener">核对评讲原页</a></p>':''}${q.questionNote?`<p>${html(q,q.questionNote)}</p>`:''}${q.dailyNew&&!options.length?'<p class="fine-note">本题为书面题，请按参考答案及核对要点记录；合理的同义表达可以接受。</p>':q.audit||q.autoGradeDisabled||q.sourceGradingDispute?'<p class="answer-issue">本题存在核查说明或不适合自动判分，请对照原图自行记录。</p>':''}${window.EnglishLesson?.render(q)||''}${window.MathLesson?.render(q)||''}${!result?rubric:''}</div>`:''}
+      ${draft.source?`<div class="practice-sources">${(q.sourceImageRefs||[]).filter(v=>/^(images|reference-images)\/[\w./-]+$/.test(v)&&!v.includes('..')).map((src,i)=>`<figure class="screen-figure"><img src="${esc(src)}" alt="原始题目截图 ${i+1}" loading="lazy"></figure>`).join('')||'<p class="fine-note">本题没有可用的原始截图。</p>'}</div>`:''}
       <details class="practice-toolbox" ${draft.toolsOpen?'open':''}><summary>题目工具与笔记</summary>${tools}<label class="input-row practice-note"><span>本次笔记 · 自动保存草稿</span><textarea id="studyNote" rows="2" placeholder="卡在哪里？或者记下一条新理解。"></textarea></label></details>
       <div class="practice-submit">${!result&&!key?'<strong>对照答案，记录掌握情况</strong>':''}${key&&options.length&&q.type==='多选题'?'<div class="practice-submit-actions"><button class="btn neutral" type="button" id="studyInspect">仅核对选项</button><button class="btn primary" type="button" id="studyCheck">核对并记录 →</button></div>':''}</div>
       <div class="study-self-grade" ${result?'hidden':''}>${!key?'<button class="mark-btn good" type="button" data-study-mark="会了">本次会了</button><button class="mark-btn bad" type="button" data-study-mark="不会">仍然不会</button>':''}<button class="mark-btn warn" type="button" data-study-mark="蒙对">蒙对 / 不确定</button></div>
       <p class="fine-note session-save-error ${writeError?'':'hidden'}" id="studySaveError">刚才未能保存，请重试；也可用页面顶部“导出备份”保留进度。</p>
       <div class="practice-bottom"><span>${esc(q.sourceNo||'')} · ${esc(q.id)}</span><button type="button" class="mini-link" id="finishEarly">结束本轮并汇总</button></div></article>${nextBar}</div>`;
+    $('practiceView').querySelectorAll('.math-slim-variants details,.math-slim-variants').forEach(el=>el.addEventListener('toggle',()=>{if(el.open)typeset();}));
+    $('practiceView').querySelectorAll('[data-math-variant-practice]').forEach(button=>button.onclick=async()=>{
+      if(busy)return;
+      busy=true;
+      let saved;
+      try{
+        capture();
+        saved=await persist(session);
+      }finally{busy=false;}
+      if(saved)await start('高等数学',1,[button.dataset.mathVariantPractice],{sourceSection:{subject:'高等数学',code:window.BookDirectory.locate(q).code,source:'选做变式'}});
+    });
     window.JournalMindmaps?.bindQuestion($('practiceView'),q);
     window.ComputerSpeech?.attachQuestion(q,showLearning,$('practiceView').querySelector('.practice-card'));
+    const positionKey=session.id+'/'+q.id;
+    if(positionedQuestion!==positionKey){
+      positionedQuestion=positionKey;
+      requestAnimationFrame(()=>{
+        const view=$('practiceView');
+        if(positionedQuestion!==positionKey||!view.getClientRects().length)return;
+        const stem=view.querySelector('.practice-card .stem');
+        if(!stem)return;
+        const target=window.scrollY+stem.getBoundingClientRect().top-Math.min(160,window.innerHeight*.26);
+        window.scrollTo({top:Math.max(0,target),behavior:'instant'});
+      });
+    }
     $('studyNote').value=draft.note||'';
     if($('studyWritten'))$('studyWritten').value=draft.answer||'';
     function capture(){session.drafts[q.id]={...draft,answer:$('studyWritten')?$('studyWritten').value:draft.answer||'',note:$('studyNote').value,toolsOpen:$('practiceView').querySelector('.practice-toolbox').open};return session.drafts[q.id];}
@@ -85,7 +131,20 @@
     $('practiceView').querySelector('[data-clear-option-marks]')?.addEventListener('click',()=>{capture();persist(session);const task=api.saveOptionMarks(q.id,{});renderPractice();task.then(ok=>{if(!ok)failed();});});
     $('studyInspect')?.addEventListener('click',()=>{capture();if(!session.drafts[q.id].answer){api.toast('先选择答案，再核对选项。');return;}session.drafts[q.id].checked=true;persist(session);renderPractice();$('practiceView').querySelector('.marked-options')?.scrollIntoView({block:'center',behavior:'smooth'});});
     $('studyReveal').onclick=()=>{capture();session.drafts[q.id].revealed=!showLearning;session.drafts[q.id].lessonHidden=showLearning;persist(session);renderPractice();if(math&&!showLearning)$('studyMathSolution')?.scrollIntoView({block:'nearest'});};
-    $('studySource').onclick=()=>{capture();session.drafts[q.id].source=!draft.source;persist(session);renderPractice();};
+    $('studySource')?.addEventListener('click',()=>{capture();session.drafts[q.id].source=!draft.source;persist(session);renderPractice();});
+    $('excludePracticeQuestion').onclick=async()=>{
+      if(busy||!window.confirm('从刷题中移除这道题？原题和历史记录会保留，可以在题目档案中恢复。'))return;
+      busy=true;
+      try{
+        capture();
+        if(!await api.excludeQuestion(q.id,copy(session)))return;
+        sectionSnapshots.clear();
+        const next=restorePractice(session,api.questions());
+        if(next){session=next;renderPractice();}
+        else {session=null;api.navigate('notebook');}
+        api.toast('已移出刷题。可在题目档案中恢复。');
+      }finally{busy=false;}
+    };
     $('pauseSession').onclick=async()=>{if(busy)return;busy=true;
       try{capture();if(await persist(session))api.navigate(session.bookSection?'notebook':'dashboard');else $('studySaveError')?.classList.remove('hidden');}
       finally{busy=false;}};
@@ -103,7 +162,7 @@
     }
     if(result)window.LearningBookUI?.bindInsight($('practiceView'),q,result);
     if(result){$('practiceView').querySelectorAll('.opt-button,.option-mark-button,[data-study-mark],#studyCheck,#studyInspect').forEach(b=>b.disabled=true);}
-    $('studyNext')?.addEventListener('click',async()=>{if(busy)return;busy=true;try{const next=copy(session);next.index++;if(next.index===next.ids.length)next.endedAt=new Date().toISOString();if(await persist(next)){session=next;lastFeedback='';renderPractice();window.scrollTo({top:0,behavior:'smooth'});}}finally{busy=false;}});
+    $('studyNext')?.addEventListener('click',async()=>{if(busy)return;busy=true;try{const next=copy(session);next.index++;if(next.index===next.ids.length)next.endedAt=new Date().toISOString();if(await persist(next)){session=next;lastFeedback='';renderPractice();}}finally{busy=false;}});
     $('studyCheck')?.addEventListener('click',()=>submit('auto'));
     document.querySelectorAll('[data-study-mark]').forEach(el=>el.onclick=()=>submit(el.dataset.studyMark));
     typeset();
@@ -136,19 +195,59 @@
     });
     typeset();
   }
+  let sectionQuestions=null,sectionSnapshots=new Map(),fullMathSection=false;
+  function practiceSectionItems(questions,subject,code,saved=null,source=null){
+    const items=window.BookDirectory.sectionItems(questions,subject,code).filter(q=>!source||window.BookDirectory.sourceGroups(q).includes(source));
+    if(subject!=='高等数学'||fullMathSection||source)return items;
+    return window.MathSlim.filter(items,saved,window.MathFoundationVariants||{});
+  }
   function savedSection(subject,code){
+    const questions=api.questions(subject);
+    if(questions!==sectionQuestions){sectionQuestions=questions;sectionSnapshots=new Map();}
+    const cacheKey=subject+'|'+code;
+    if(sectionSnapshots.has(cacheKey))return sectionSnapshots.get(cacheKey);
     const saved=api.getSectionSession?.(subject,code)||api.getSession();
-    if(saved?.bookSection?.subject!==subject||saved.bookSection.code!==code)return null;
-    const questions=api.questions(),restored=C.restore(saved,questions);
-    return restored?C.sectionQueue(window.BookDirectory.sectionItems(questions,subject,code),restored):null;
+    const matches=saved?.bookSection?.subject===subject&&saved.bookSection.code===code;
+    const items=practiceSectionItems(questions,subject,code,saved);
+    let restored=matches?restoreChapter(saved,questions,items):null;
+    const otherSessions=api.getSectionSessions?.(subject)||[];
+    if(otherSessions.length)restored=C.recoverSectionAliases(restored,items,otherSessions,{subject,code},subject==='英语'&&code!=='3.2'?window.BookDirectory.english32Moved:null);
+    if(subject==='计算机'){
+      const results={...(restored?.results||{})};
+      for(const q of items){
+        if(results[q.id])continue;
+        const history=(q.events||[]).filter(e=>!e.viewOnly&&(!e.importedEvidence||e.historyRestored)&&['会了','不会','蒙对','不确定'].includes(e.result));
+        const event=history.filter(e=>e.result==='不会').at(-1)||history.at(-1);
+        if(event)results[q.id]={...event,fromHistory:true};
+      }
+      if(restored||Object.keys(results).length){
+        restored={...(restored||{id:'section-history-'+subject+'-'+code,subject,bookSection:{subject,code},ids:items.map(q=>q.id),index:0,drafts:{}}),ids:[...new Set([...(restored?.ids||[]),...items.map(q=>q.id)])],results};
+      }
+    }
+    const value=restored?C.sectionQueue(items,restored):null;
+    sectionSnapshots.set(cacheKey,value);
+    return value;
   }
   window.StudyUI={
+    fullMathSection(){return fullMathSection;},
+    setFullMathSection(value){fullMathSection=Boolean(value);sectionSnapshots.clear();},
     sectionProgress(subject,code){
       const saved=savedSection(subject,code);
       if(!saved)return null;
       return {index:saved.index,remaining:saved.index<saved.ids.length,done:progress(saved),total:saved.ids.length};
     },
-    async startSection(subject,code){
+    async startFullMathSection(code){
+      const subject='高等数学';
+      const items=window.BookDirectory.sectionItems(api.questions(subject),subject,code);
+      const ids=items.map(q=>q.id);
+      return start(subject,ids.length,ids,{sourceSection:{subject,code,source:'全部原题'},mathFullSection:true});
+    },
+    async startSection(subject,code,source){
+      if(source){
+        const items=practiceSectionItems(api.questions(),subject,code,null,source);
+        const ids=subject==='高等数学'?items.map(q=>q.id):C.sectionQueue(items);
+        return start(subject,ids.length,ids,{sourceSection:{subject,code,source}});
+      }
       if(busy)return;
       const saved=savedSection(subject,code);
       if(saved){
@@ -159,12 +258,12 @@
         }finally{busy=false;}
         return;
       }
-      const ids=C.sectionQueue(window.BookDirectory.sectionItems(api.questions(),subject,code));
+      const ids=C.sectionQueue(practiceSectionItems(api.questions(),subject,code));
       if(!ids.length){api.toast('本节暂无待刷题');return;}
       return start(subject,ids.length,ids,{bookSection:{subject,code}});
     },
     init(value){api=value;},
-    render(view){if(view==='home')renderHome();if(view==='practice')renderPractice();},
+    render(view){if(view!=='practice')positionedQuestion='';if(view==='home')renderHome();if(view==='practice')renderPractice();},
     reset(){session=null;}
   };
 })();

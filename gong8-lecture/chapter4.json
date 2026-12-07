@@ -1,0 +1,690 @@
+{
+  "version": "C017",
+  "chapter": 4,
+  "provenance": "从C016累计HTML恢复的阅读数据，非早期原始JSON；图像和完整排版以index.html为准",
+  "sections": [
+    {
+      "id": "4.1.1a",
+      "title": "4.1.1a　计算思维与问题抽象",
+      "source": "主教材印刷第149—150页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 1,
+      "studyKeys": [
+        "4.1.1a"
+      ],
+      "readingText": "计算方法是科学研究的重要手段，计算机的高速、精确、逻辑处理和自动化能力拓宽了可计算问题的范围。教材将科学思维分为理论思维、实践思维和计算思维。周以真教授提出计算思维的本质为抽象与自动化。抽象保留解决问题所需的本质特征，隐藏非必要的复杂细节。教材强调两个要素：形式化与数学建模。形式化借助严格数学语言描述条件、目标及过程，常以集合论、递归函数或图论等为数学基础；数学建模把实际问题用符号、数量关系及必要的简化假设表示出来，再求解和解释实际问题。教材以七桥问题说明形式化：把陆地作为顶点、桥作为边，将具体行走问题转化为图论问题。数学建模以数学符号和数学关系描述现实问题，海伦公式是书中建模例子。教材印刷150页 · 图4.1—4.2 七桥问题与抽象模型",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试11填空1：自动化。单选8 D（计算机也能完成任务并输出结果；其他比较是教材中的概括，不是绝对能力界限）。测试11答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [
+        "教材示范 / 重编代码例4.1：把哥尼斯堡七桥的陆地抽象为4个顶点，桥抽象为7条边；四个顶点的度数均为奇数。要求每条边恰经过一次并返回出发点需要各顶点度数为偶数，因此无解。例4.2：三角形面积以半周长c=(x+y+z)/2及海伦公式S=√[c(c−x)(c−y)(c−z)]建立模型。"
+      ],
+      "notes": [],
+      "code": [],
+      "figures": [
+        "教材印刷150页 · 图4.1—4.2 七桥问题与抽象模型"
+      ],
+      "blanks": [
+        {
+          "id": "b71",
+          "answer": "抽象与自动化"
+        }
+      ]
+    },
+    {
+      "id": "4.1.1b",
+      "title": "4.1.1b　自动化：从数学模型到程序",
+      "source": "主教材印刷第150—151页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "4.1.1b"
+      ],
+      "readingText": "抽象是自动化的前提。自动化由算法设计和程序编写实现；算法规定具体可执行的步骤。计算机的程序不是问题本身，而是抽象模型对应的实现。例4.3猴子吃桃子：每天吃掉现有数量的一半多一个，第7天剩1个。逆向推算前一天的数值为后一天数量加1后乘2。教材图4.3的猴子吃桃子流程从x=1开始，i按6、5、4、3、2、1逆向循环，每轮执行x=(x+1)*2。图4.4给出各天的输出。",
+      "supplements": [],
+      "labText": [],
+      "testText": [],
+      "examples": [
+        "教材示范 / 重编代码从第7天向前递推：1、4、10、22、46、94、190。第1天共有190个桃子。x = 1\nfor day in range(7, 0, -1):\n    print(day, x)\n    if day > 1:\n        x = 2*(x+1)"
+      ],
+      "notes": [],
+      "code": [
+        "x = 1\nfor day in range(7, 0, -1):\n    print(day, x)\n    if day > 1:\n        x = 2*(x+1)"
+      ],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "b72",
+          "answer": "算法设计和程序编写"
+        }
+      ]
+    },
+    {
+      "id": "4.1.2",
+      "title": "4.1.2　问题求解的五个基本步骤",
+      "source": "主教材印刷第152—153页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "4.1.2"
+      ],
+      "readingText": "依次进行分析问题、确定数学模型、算法设计、程序编写和调试、运行和测试。分析问题须弄清目标、已知条件和数据、所需结果形式；建模把问题转为计算机可处理的数学关系，是关键和难点；算法设计规定从输入到输出的步骤，是核心。大问题分成子问题，各模块再细化。编写与调试包括选择语言和开发环境、编辑源程序、查找语法及逻辑问题。运行测试通过精心选取的测试用例检查预期结果，目的是发现错误，而不是证明程序没有错误。程序编写和调试须选定程序设计语言及开发环境，完成源程序输入并解决语法、逻辑错误。教材用一元二次方程不同系数组合说明运行测试要涵盖各种可能的输入情况。",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试11单选4 B，12 D（在选项中，批量求2至10000的素数最适合编程）。测试11答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [
+        "教材示范 / 重编代码以一元二次方程为例：输入a、b、c，先确认a≠0；再检查判别式Δ=b²−4ac，分别处理Δ<0、=0、>0；最后输出。测试应包含a=0及判别式的各分支。"
+      ],
+      "notes": [
+        "教材口径与辨析教材在编译方式下介绍调试与测试。解释执行也可以进行测试；编译成功不能保证逻辑正确。"
+      ],
+      "code": [],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "b73",
+          "answer": "分析问题、确定数学模型、算法设计、程序编写和调试、运行和测试"
+        }
+      ]
+    },
+    {
+      "id": "4.2.1a",
+      "title": "4.2.1a　算法定义、圆周率计算史与级数法",
+      "source": "主教材印刷第153—155页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "4.2.1a"
+      ],
+      "readingText": "算法（algorithm）是解决问题的有序方法和步骤，不依赖某种具体程序设计语言。一个问题可以有多种算法。教材列举欧几里得辗转相除法、刘徽割圆术、祖冲之圆周率计算，以及ENIAC和近藤茂的历史计算记录（均为教材历史叙述，并非最新纪录）。圆周率有多种级数或乘积形式。教材公式1为沃利斯乘积：π/2=2²/(1×3)×4²/(3×5)×6²/(5×7)×…；公式2为π/4=1−1/3+1/5−1/7+…；公式3为π/6=(1/√3)×[1−1/(3×3)+1/(3²×5)−1/(3³×7)+…]。以下按原书公式2学习逐项累加。",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试11单选1 A。测试11答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [
+        "教材示范 / 重编代码例4.4：令pi=0，i=1，t=1；每轮先累加t，再更新i及t=(−1)^(i−1)/(2i−1)；直到|t|小于10⁻⁸，输出4*pi。s = 0.0\nfor i in range(1, 10001):\n    s += (-1)**(i-1)/(2*i-1)\nprint(4*s)"
+      ],
+      "notes": [
+        "教材口径与辨析本级数收敛很慢，原精度阈值约需五千万项；以下小规模示范不是教材的精度复现。"
+      ],
+      "code": [
+        "s = 0.0\nfor i in range(1, 10001):\n    s += (-1)**(i-1)/(2*i-1)\nprint(4*s)"
+      ],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "b74",
+          "answer": "有序方法和步骤"
+        }
+      ]
+    },
+    {
+      "id": "4.2.1b",
+      "title": "4.2.1b　算法的两个要素和控制结构",
+      "source": "主教材印刷第155页",
+      "blankCount": 2,
+      "labCount": 0,
+      "imageCount": 1,
+      "studyKeys": [
+        "4.2.1b"
+      ],
+      "readingText": "算法由操作与控制结构组成。基本操作包括算术运算、关系运算、逻辑运算及数据传送（输入、输出、赋值）。控制结构确定操作执行的次序。三种基本控制结构是顺序、选择、循环。顺序依次执行；选择根据条件执行不同分支；当型循环先判断再执行，直到型循环先执行后判断，直到条件成立而退出。教材的结构化控制强调单入口、单出口，各部分有可能执行到，避免无意的死循环。书中三种控制结构图将循环分为当型和直到型。若将各结构依次连接，或将基本结构嵌入语句块，就能描述复杂算法。教材印刷155页 · 图4.6 三种控制结构",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试11单选3 C，填空2 操作。测试11答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [
+        "教材示范 / 重编代码例4.4采用当型循环：先判断|t|是否达到阈值，再执行累加与下一项更新。"
+      ],
+      "notes": [],
+      "code": [],
+      "figures": [
+        "教材印刷155页 · 图4.6 三种控制结构"
+      ],
+      "blanks": [
+        {
+          "id": "b75",
+          "answer": "操作与控制结构"
+        },
+        {
+          "id": "b76",
+          "answer": "顺序、选择、循环"
+        }
+      ]
+    },
+    {
+      "id": "4.2.1c",
+      "title": "4.2.1c　算法的五个特性",
+      "source": "主教材印刷第155—156页",
+      "blankCount": 2,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "4.2.1c"
+      ],
+      "readingText": "有穷性：有效算法在有限步骤后终止。确定性：每一步骤的含义明确、无二义性。可行性：步骤可通过基本运算在合理范围内实现。输入：零个或多个输入。输出：至少一个反映处理结果的输出。教材以圆周率级数说明，无外部输入（初值固定）也可以构成算法，但必须有求得的结果。",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试11单选7 D（连续性不属于五项特性），10 A。测试11答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [],
+      "notes": [],
+      "code": [],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "b77",
+          "answer": "零个或多个"
+        },
+        {
+          "id": "b78",
+          "answer": "至少一个"
+        }
+      ]
+    },
+    {
+      "id": "4.2.1d",
+      "title": "4.2.1d　时间复杂度与空间复杂度",
+      "source": "主教材印刷第156—157页",
+      "blankCount": 1,
+      "labCount": 1,
+      "imageCount": 1,
+      "studyKeys": [
+        "4.2.1d-lab",
+        "4.2.1d"
+      ],
+      "readingText": "评价算法先确认正确性，再比较效率。时间复杂度关注运算次数随问题规模n的增长趋势，空间复杂度关注占用内存的增长趋势。常用大O记号表示数量级上界；教材给出O(log n)、O(n)、O(n log n)、O(n²)等曲线。两层各运行n次的循环，内层操作执行n²次，按书中计数T(n)=1+n+2n²，量级为O(n²)。空间包括程序、数据和运行所需存储；长度n的一维列表通常O(n)，n×n二维列表通常O(n²)。教材对执行次数的分析先写出关于问题规模n的式子，再保留主要增长项：T(n)=1+n+2n²，时间复杂度为O(n²)。图4.8展示不同时间复杂度曲线。教材印刷157页 · 图4.8 不同时间复杂度曲线",
+      "supplements": [],
+      "labText": [
+        "配套上机指导配套实验4（26—27页）：用time.time()记录开始与结束时间，比较百元买百鸡的三层与两层枚举、自然常数e的重复求阶乘与递推阶乘。保持相同输入和输出；人为sleep不属于算法自身耗时，计时比较时应排除。 已完成上机"
+      ],
+      "testText": [
+        "配套自测与讲解（点击展开）测试11单选2 B（比较渐近增长速度），16 C；17：循环次数10×20×20=4000固定，n是计数器而非输入规模，复杂度O(1)，D的O(3)也是常数阶但不是标准表述，不应选O(n³)。填空3 空间复杂度。测试11答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [],
+      "notes": [
+        "教材口径与辨析补充辨析：大O是渐近上界，不表示运行时间精确等于f(n)，也不能单凭复杂度保证小规模输入下绝对更快。"
+      ],
+      "code": [],
+      "figures": [
+        "教材印刷157页 · 图4.8 不同时间复杂度曲线"
+      ],
+      "blanks": [
+        {
+          "id": "b79",
+          "answer": "大O记号"
+        }
+      ]
+    },
+    {
+      "id": "4.2.2a",
+      "title": "4.2.2a　算法表示：自然语言与流程图",
+      "source": "主教材印刷第157—158页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "4.2.2a"
+      ],
+      "readingText": "算法常用自然语言、传统流程图、伪代码、计算机语言描述。自然语言通俗但容易歧义、冗长，复杂分支和循环不直观。传统流程图用标准图形和带方向的线条呈现过程，直观但绘制和修改较费时。教材表4.1介绍ANSI流程图符号。",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试11单选11 C；填空5 歧义。测试11答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [
+        "教材示范 / 重编代码输入A和B：判断A≥B，成立则BIG=A，否则BIG=B；最后输出BIG。"
+      ],
+      "notes": [],
+      "code": [],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "b80",
+          "answer": "自然语言、传统流程图、伪代码、计算机语言"
+        }
+      ]
+    },
+    {
+      "id": "4.2.2b",
+      "title": "4.2.2b　伪代码与计算机语言",
+      "source": "主教材印刷第158—159页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "4.2.2b"
+      ],
+      "readingText": "伪代码介于自然语言和程序语言之间，描述逻辑而无需拘泥某一语言。教材约定：Begin/End标记起止；每条指令一行；//注释；Input/Print表示输入输出；←表示赋值；If、While、For配合缩进，块内多句用花括号；数组可写A[下界...上界]，访问A[序号]；简单任务也可写自然语言。程序语言描述必须遵循实际语法并由相应实现执行；伪代码与流程图本身通常不直接执行。例4.6：圆周率级数的Python实现（书中阈值）pi = 0\ni = 1\nt = 1\nwhile abs(t) >= 1e-8:\n    pi = pi + t\n    i = i + 1\n    t = (-1)**(i-1)/(2*i-1)\nprint(\"圆周率近似值：%10.8f\" % (pi*4))依据教材印刷159页重编",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试11单选13 B：每次先算n/i，再把n加1，五项为0、1/2、2/3、3/4、4/5。测试11答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [
+        "例4.6：圆周率级数的Python实现（书中阈值）pi = 0\ni = 1\nt = 1\nwhile abs(t) >= 1e-8:\n    pi = pi + t\n    i = i + 1\n    t = (-1)**(i-1)/(2*i-1)\nprint(\"圆周率近似值：%10.8f\" % (pi*4))依据教材印刷159页重编",
+        "教材示范 / 重编代码例4.5的伪代码：Begin；pi←0，i←1，t←1；While |t|≥10⁻⁸：累加、更新i和t；Print pi*4；End。"
+      ],
+      "notes": [],
+      "code": [
+        "pi = 0\ni = 1\nt = 1\nwhile abs(t) >= 1e-8:\n    pi = pi + t\n    i = i + 1\n    t = (-1)**(i-1)/(2*i-1)\nprint(\"圆周率近似值：%10.8f\" % (pi*4))"
+      ],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "b81",
+          "answer": "←"
+        }
+      ]
+    },
+    {
+      "id": "4.2.3",
+      "title": "4.2.3　拓展：蒙特卡罗法估算圆周率",
+      "source": "主教材印刷第159—161页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "4.2.3"
+      ],
+      "readingText": "蒙特卡罗法以随机抽样估计数量。教材将正方形与内切圆面积比写为π/4，随机均匀投N个点，其中M个落在圆内，故π约为4M/N。程序实际在[0,1]×[0,1]中取样，使用单位圆第一象限的四分之一圆面积，其面积比同为π/4。增加样本数通常提高统计精度，但单次误差不保证单调减小。教材图4.10比较N=500与N=10000时随机点的分布情况。例4.7依次生成坐标，判断x*x+y*y<=1时增加计数m，最后计算4*m/n。",
+      "supplements": [],
+      "labText": [],
+      "testText": [],
+      "examples": [
+        "教材示范 / 重编代码例4.7：生成10000个随机点，检验x²+y²≤1，按命中比例估算π。import random\nn = 10000\nm = 0\nfor _ in range(n):\n    x, y = random.random(), random.random()\n    if x*x+y*y <= 1:\n        m += 1\nprint(4*m/n)"
+      ],
+      "notes": [
+        "教材口径与辨析教材文字使用内切圆模型，代码使用四分之一圆模型；二者面积比相同，但几何区域不同。"
+      ],
+      "code": [
+        "import random\nn = 10000\nm = 0\nfor _ in range(n):\n    x, y = random.random(), random.random()\n    if x*x+y*y <= 1:\n        m += 1\nprint(4*m/n)"
+      ],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "b82",
+          "answer": "4M/N"
+        }
+      ]
+    },
+    {
+      "id": "4.3.1",
+      "title": "4.3.1　遍历求最大值与最小值",
+      "source": "主教材印刷第161—162页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "4.3.1"
+      ],
+      "readingText": "遍历数据，每次比较当前元素与已知最值，并在需要时更新。初始化可采用第一个元素，或已知严格下界（求最大值）或上界（求最小值）。成绩非负时，教材用max_mark=-1；对一般数列不能固定用-1。完成一次遍历后获得最值。Python内置max/min可直接使用，学习算法仍需理解遍历与更新。教材例4.8的四步为产生数据、初始化max_mark、遍历列表、显示结果。用append(random.randint(0,100))将随机成绩逐个加入列表，比较时仅在发现更大值后更新max_mark。",
+      "supplements": [],
+      "labText": [],
+      "testText": [],
+      "examples": [
+        "教材示范 / 重编代码例4.8：10个0—100的随机成绩，用循环更新最高分。以下用固定数据便于检验。marks = [62, 87, 76, 99, 85, 70, 56, 88, 65, 91]\nbig = small = marks[0]\nfor x in marks[1:]:\n    if x > big:\n        big = x\n    if x < small:\n        small = x\nprint(small, big)"
+      ],
+      "notes": [],
+      "code": [
+        "marks = [62, 87, 76, 99, 85, 70, 56, 88, 65, 91]\nbig = small = marks[0]\nfor x in marks[1:]:\n    if x > big:\n        big = x\n    if x < small:\n        small = x\nprint(small, big)"
+      ],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "c017-4.3.1",
+          "answer": "第一个元素"
+        }
+      ]
+    },
+    {
+      "id": "4.3.2",
+      "title": "4.3.2　部分级数和、累加、连乘及优化",
+      "source": "主教材印刷第162—163页",
+      "blankCount": 2,
+      "labCount": 1,
+      "imageCount": 0,
+      "studyKeys": [
+        "4.3.2-lab",
+        "4.3.2"
+      ],
+      "readingText": "根据级数找到通项，用循环计算部分和。累加通常从0开始（也可从已知首项开始），连乘通常从1开始；初始化放在恰当循环之外，避免每轮重置累加器。例4.9：e=1+1/1!+1/2!+…，原方法每次用内层循环重新求阶乘，外层累加倒数；优化利用i!=i×(i−1)!，只需一层循环。当1/i!小于10⁻⁹时停止，书中将该临界项计入。例4.9：原始双循环写法e = 1\ni = 1\nfact = 1\nwhile 1/fact >= 1e-9:\n    fact = 1\n    for j in range(1,i+1):\n        fact = fact*j\n    e = e + 1/fact\n    i = i + 1\nprint(e)依据教材印刷162—163页重编",
+      "supplements": [],
+      "labText": [
+        "配套上机指导配套实验4（27页）：比较重复计算阶乘与复用上一项阶乘的耗时。若固定累计到第n项，前者运算次数约为n(n+1)/2，后者为n；分别为O(n²)、O(n)。 已完成上机"
+      ],
+      "testText": [],
+      "examples": [
+        "例4.9：原始双循环写法e = 1\ni = 1\nfact = 1\nwhile 1/fact >= 1e-9:\n    fact = 1\n    for j in range(1,i+1):\n        fact = fact*j\n    e = e + 1/fact\n    i = i + 1\nprint(e)依据教材印刷162—163页重编",
+        "教材示范 / 重编代码按书中停止条件，i=13时1/13!<10⁻⁹，输出e约2.718281828；总和还包含第0项1。e, fact, i = 1.0, 1, 1\nwhile True:\n    fact *= i\n    e += 1/fact\n    if 1/fact < 1e-9:\n        break\n    i += 1\nprint(i, f\"{e:.9f}\")"
+      ],
+      "notes": [],
+      "code": [
+        "e = 1\ni = 1\nfact = 1\nwhile 1/fact >= 1e-9:\n    fact = 1\n    for j in range(1,i+1):\n        fact = fact*j\n    e = e + 1/fact\n    i = i + 1\nprint(e)",
+        "e, fact, i = 1.0, 1, 1\nwhile True:\n    fact *= i\n    e += 1/fact\n    if 1/fact < 1e-9:\n        break\n    i += 1\nprint(i, f\"{e:.9f}\")"
+      ],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "b83",
+          "answer": "0"
+        },
+        {
+          "id": "b84",
+          "answer": "1"
+        }
+      ]
+    },
+    {
+      "id": "4.3.3",
+      "title": "4.3.3　迭代法与牛顿迭代",
+      "source": "主教材印刷第163—164页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 1,
+      "studyKeys": [
+        "4.3.3"
+      ],
+      "readingText": "迭代法（教材也称递推法）从初值出发，根据新旧值的关系反复计算，用新值代替旧值，直到达到终止条件。猴子吃桃子是逆向迭代；数值求根可使用牛顿法。牛顿迭代公式为xₙ₊₁=xₙ−f(xₙ)/f′(xₙ)。选定初值，根据公式求新值，并检查两次近似值的差；达到精度要求则结束。例4.10的原书导函数为f′(x)=9x²−8x−5。先以x0=2求x1，再检查|x1−x0|是否超过10⁻⁵；超过则更新x0并继续迭代。图4.11及图4.12分别展示几何意义及算法流程。教材印刷164页 · 图4.11—4.12 牛顿迭代几何图与流程图",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试11单选15 B；填空8：迭代（题干用软件发布不同版本作类比）。测试11答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [
+        "教材示范 / 重编代码例4.10：f(x)=3x³−4x²−5x+13，从x₀=2出发，按精度10⁻⁵计算，教材给出近似根−1.54890959。def f(x):\n    return 3*x**3-4*x**2-5*x+13\ndef df(x):\n    return 9*x*x-8*x-5\nx = 2.0\nfor _ in range(1000):\n    if abs(df(x)) < 1e-12:\n        raise ValueError(\"导数太小\")\n    y = x-f(x)/df(x)\n    if abs(y-x) <= 1e-5:\n        x = y\n        break\n    x = y\nelse:\n    raise RuntimeError(\"未收敛\")\nprint(x, f(x))"
+      ],
+      "notes": [
+        "教材口径与辨析重编代码添加最大次数、导数非零检查及残差输出；牛顿法不保证所有初值都收敛，不能只把步长小当成绝对正确的证据。"
+      ],
+      "code": [
+        "def f(x):\n    return 3*x**3-4*x**2-5*x+13\ndef df(x):\n    return 9*x*x-8*x-5\nx = 2.0\nfor _ in range(1000):\n    if abs(df(x)) < 1e-12:\n        raise ValueError(\"导数太小\")\n    y = x-f(x)/df(x)\n    if abs(y-x) <= 1e-5:\n        x = y\n        break\n    x = y\nelse:\n    raise RuntimeError(\"未收敛\")\nprint(x, f(x))"
+      ],
+      "figures": [
+        "教材印刷164页 · 图4.11—4.12 牛顿迭代几何图与流程图"
+      ],
+      "blanks": [
+        {
+          "id": "c017-4.3.3",
+          "answer": "迭代法"
+        }
+      ]
+    },
+    {
+      "id": "4.3.4a",
+      "title": "4.3.4a　枚举法：搜索范围与验证条件",
+      "source": "主教材印刷第165页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "4.3.4a"
+      ],
+      "readingText": "枚举法又称穷举法、试凑法。先确定完整的候选范围，再逐一检验是否满足约束；若遍历完全部候选仍无结果，才可断言该范围无解。范围太大时计算开销较高，利用约束缩小范围、减少循环层数是优化方向。",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试11单选5 C（物不知数可穷举），填空6 穷举（枚举）。测试11答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [
+        "教材示范 / 重编代码例4.11：在0—20枚举方程x³−2x²−29x−42=0的整数根，结果7。因式分解(x+2)(x+3)(x−7)，另两根不在指定范围。for x in range(21):\n    if x**3-2*x*x-29*x-42 == 0:\n        print(x)"
+      ],
+      "notes": [],
+      "code": [
+        "for x in range(21):\n    if x**3-2*x*x-29*x-42 == 0:\n        print(x)"
+      ],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "b85",
+          "answer": "穷举法、试凑法"
+        }
+      ]
+    },
+    {
+      "id": "4.3.4b",
+      "title": "4.3.4b　逻辑枚举与百元买百鸡",
+      "source": "主教材印刷第165—167页",
+      "blankCount": 0,
+      "labCount": 1,
+      "imageCount": 0,
+      "studyKeys": [
+        "4.3.4b-lab",
+        "4.3.4b"
+      ],
+      "readingText": "教材例4.12是逻辑条件枚举：A说自己不是凶手，B指C，C指D，D否认C的说法；四人中恰有一人是凶手、三人说真话。方法一枚举A、B、C、D四个身份，将关系表达式的True计为1，筛出真值和为3的候选；方法二为每人设置0/1，四重循环遍历16种组合，再要求身份和为1，结果同为C。百元买百鸡约束：母鸡x、公鸡y、小鸡z分别3、2、0.5元；x+y+z=100，3x+2y+0.5z=100，且为非负整数。用总只数关系消去z，避免第三层循环。教材表4.2将四句陈述转换成x!=\"A\"、x==\"C\"、x==\"D\"、x!=\"D\"，以布尔结果之和等于3作为约束。第二种方法用A、B、C、D四个变量的0/1组合表示身份，同时要求A+B+C+D=1。",
+      "supplements": [],
+      "labText": [
+        "配套上机指导配套实验4（26—27页）：分别实现三层循环和两层循环，比较各自时间。两层枚举可用z=100−x−y，使用6x+4y+z=200避免浮点比较。 已完成上机"
+      ],
+      "testText": [],
+      "examples": [
+        "教材示范 / 重编代码教材例4.12身份枚举执行4次，0/1组合枚举执行16次。百鸡方案可通过下面代码求出并核验。for x in range(101):\n    for y in range(101-x):\n        z = 100-x-y\n        if 6*x+4*y+z == 200:\n            print(x,y,z)"
+      ],
+      "notes": [],
+      "code": [
+        "for x in range(101):\n    for y in range(101-x):\n        z = 100-x-y\n        if 6*x+4*y+z == 200:\n            print(x,y,z)"
+      ],
+      "figures": [],
+      "blanks": []
+    },
+    {
+      "id": "4.3.5a",
+      "title": "4.3.5a　递归定义、递推与回归",
+      "source": "主教材印刷第167—169页",
+      "blankCount": 1,
+      "labCount": 1,
+      "imageCount": 1,
+      "studyKeys": [
+        "4.3.5a-lab",
+        "4.3.5a"
+      ],
+      "readingText": "递归是函数直接或间接调用自身。需要两个条件：每次调用把问题变成规模更小的同类问题；存在递归出口（终止条件）。执行过程分递推与回归：递推由大问题分解至最小问题，回归由已知结果逐层返回。函数参数必须向出口发展。例4.13阶乘，书中n=1返回1，n>1返回n×fac(n−1)。fac(4)依次分解4×fac(3)、3×fac(2)、2×fac(1)，再返回1、2、6、24。没有出口或输入负数会导致递归深度错误。教材图4.13用箭头向右表示递推分解，向左表示回归求值；例4.13中fac(1)是直接返回的最小规模问题。图4.14并排展示迭代与递归两种阶乘程序。教材印刷168页 · 图4.13 递归调用执行过程",
+      "supplements": [],
+      "labText": [
+        "配套上机指导配套实验4（27页）：用递归实现最大公约数，模式gcd(m,n)=m（n=0）；否则gcd(n,m%n)。用gcd(18,12)=6验证。 已完成上机"
+      ],
+      "testText": [
+        "配套自测与讲解（点击展开）测试11单选6 D，14 C；填空7 递归。测试11答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [
+        "教材示范 / 重编代码阶乘递归重编，兼顾数学定义0!=1。def fac(n):\n    if not isinstance(n,int) or n < 0:\n        raise ValueError(\"n须为非负整数\")\n    if n <= 1:\n        return 1\n    return n*fac(n-1)\nprint(fac(4))\ndef gcd(m,n):\n    return abs(m) if n == 0 else gcd(n,m%n)\nprint(gcd(18,12))"
+      ],
+      "notes": [],
+      "code": [
+        "def fac(n):\n    if not isinstance(n,int) or n < 0:\n        raise ValueError(\"n须为非负整数\")\n    if n <= 1:\n        return 1\n    return n*fac(n-1)\nprint(fac(4))\ndef gcd(m,n):\n    return abs(m) if n == 0 else gcd(n,m%n)\nprint(gcd(18,12))"
+      ],
+      "figures": [
+        "教材印刷168页 · 图4.13 递归调用执行过程"
+      ],
+      "blanks": [
+        {
+          "id": "b86",
+          "answer": "递归出口（终止条件）"
+        }
+      ]
+    },
+    {
+      "id": "4.3.5b",
+      "title": "4.3.5b　递归思维与程序设计步骤",
+      "source": "主教材印刷第169—171页",
+      "blankCount": 1,
+      "labCount": 1,
+      "imageCount": 0,
+      "studyKeys": [
+        "4.3.5b-lab",
+        "4.3.5b"
+      ],
+      "readingText": "迭代从已知小结果出发向上计算；递归先由大问题分解到小问题，再向上求值。教材指出递归表达简明、符合分解思维，但函数调用有时间和内存开销；迭代常更节省栈空间。不能据此断言递归必然更慢或某问题只能用递归实现。递归设计三步：问题分解、抽象递归模式、自动化实现。判断是否适用递归：最小规模是否有直接答案，较大规模是否可用同样规则分解。模板由基本参数（可选）与控制参数组成，控制参数向出口递进。原书图4.15将递归函数划分为递归出口与继续递归的两部分。斐波那契递归式在n=1或2时返回1，否则返回fib(n−1)+fib(n−2)；猴子吃桃子递归式在n=7时返回1，否则返回2×(monkey(n+1)+1)。",
+      "supplements": [],
+      "labText": [
+        "配套上机指导配套实验4（27—29页）：按配套图4.3给定递推式：B(0,x)=1，B(1,x)=x−1，n≥2时B(n,x)=(x+n)B(n−1,x)+nB(n−2,x)。当x=2时，n=0至4依次为1、1、6、33、222。配套书称其为伯努利多项式，但该式不同于通常的伯努利多项式定义；仅按题给递推式计算。汉诺塔，将n−1盘移至辅助柱，再移动最大盘，再将n−1盘移至目标柱。n=1直接移动，移动次数2ⁿ−1，n=3时7次。不得实际尝试64盘完整移动。 已完成上机"
+      ],
+      "testText": [],
+      "examples": [
+        "教材示范 / 重编代码例4.14斐波那契数列：第1、2项为1，之后fib(n)=fib(n−1)+fib(n−2)。例4.15逆向递归求桃子，第7天为1，第n天为2×(monkey(n+1)+1)。def fib(n):\n    if n in (1,2):\n        return 1\n    return fib(n-1)+fib(n-2)\ndef monkey(n):\n    if not 1 <= n <= 7:\n        raise ValueError(\"天数应为1至7\")\n    return 1 if n == 7 else 2*(monkey(n+1)+1)\nprint(fib(7),monkey(1))\n\ndef B(n,x):\n    if n == 0: return 1\n    if n == 1: return x-1\n    return (x+n)*B(n-1,x)+n*B(n-2,x)\nprint([B(n,2) for n in range(5)])\n\ndef hanoi(n,a,b,c):\n    if n == 1:\n        return [(a,c)]\n    return hanoi(n-1,a,c,b)+[(a,c)]+hanoi(n-1,b,a,c)\nprint(hanoi(3,\"A\",\"B\",\"C\"))"
+      ],
+      "notes": [
+        "教材口径与辨析教材171页运行示例的输入显示“第几天：7”，输出却为第1天190；按代码应输入1才得到190。fib示范只用于n≥1。"
+      ],
+      "code": [
+        "def fib(n):\n    if n in (1,2):\n        return 1\n    return fib(n-1)+fib(n-2)\ndef monkey(n):\n    if not 1 <= n <= 7:\n        raise ValueError(\"天数应为1至7\")\n    return 1 if n == 7 else 2*(monkey(n+1)+1)\nprint(fib(7),monkey(1))\n\ndef B(n,x):\n    if n == 0: return 1\n    if n == 1: return x-1\n    return (x+n)*B(n-1,x)+n*B(n-2,x)\nprint([B(n,2) for n in range(5)])\n\ndef hanoi(n,a,b,c):\n    if n == 1:\n        return [(a,c)]\n    return hanoi(n-1,a,c,b)+[(a,c)]+hanoi(n-1,b,a,c)\nprint(hanoi(3,\"A\",\"B\",\"C\"))"
+      ],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "c017-4.3.5b",
+          "answer": "递归"
+        }
+      ]
+    },
+    {
+      "id": "4.3.6",
+      "title": "4.3.6　拓展：递归生成三角形分形",
+      "source": "主教材印刷第171—173页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 1,
+      "studyKeys": [
+        "4.3.6"
+      ],
+      "readingText": "分形具有自相似性，教材以海岸线、山脉、云彩、树木、细胞等说明。先构造生成图元，再以控制参数确定递归深度。例4.16：n=1直接绘三角形；n>1求三边中点，在三个角落分别绘n−1重三角形。递归三次，控制参数每次减1。图4.18以一个三角形为生成图元，递归时计算三条边的中点，并以三个角部小三角形继续绘制。图4.19给出n=1、2、7的绘制效果。教材印刷173页 · 图4.19 不同递归深度的三角形图",
+      "supplements": [],
+      "labText": [],
+      "testText": [],
+      "examples": [
+        "教材示范 / 重编代码n=1、2、7分别得到教材图4.19所示不同密度的三角形分形。以下以n=3演示，绘图库需本机安装。import matplotlib.pyplot as plt\ndef sier(a,b,c,n):\n    if n == 1:\n        pts = [a,b,c,a]\n        plt.plot([p[0] for p in pts],[p[1] for p in pts])\n        return\n    mid = lambda p,q: ((p[0]+q[0])/2,(p[1]+q[1])/2)\n    ab,bc,ca = mid(a,b),mid(b,c),mid(c,a)\n    sier(a,ab,ca,n-1)\n    sier(ab,b,bc,n-1)\n    sier(ca,bc,c,n-1)\nsier((0,300),(300,300),(150,0),3)\nplt.axis(\"equal\")\nplt.show()"
+      ],
+      "notes": [],
+      "code": [
+        "import matplotlib.pyplot as plt\ndef sier(a,b,c,n):\n    if n == 1:\n        pts = [a,b,c,a]\n        plt.plot([p[0] for p in pts],[p[1] for p in pts])\n        return\n    mid = lambda p,q: ((p[0]+q[0])/2,(p[1]+q[1])/2)\n    ab,bc,ca = mid(a,b),mid(b,c),mid(c,a)\n    sier(a,ab,ca,n-1)\n    sier(ab,b,bc,n-1)\n    sier(ca,bc,c,n-1)\nsier((0,300),(300,300),(150,0),3)\nplt.axis(\"equal\")\nplt.show()"
+      ],
+      "figures": [
+        "教材印刷173页 · 图4.19 不同递归深度的三角形图"
+      ],
+      "blanks": [
+        {
+          "id": "c017-4.3.6",
+          "answer": "自相似性"
+        }
+      ]
+    },
+    {
+      "id": "4.4.1",
+      "title": "4.4.1　结构化程序设计",
+      "source": "主教材印刷第173—174页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "4.4.1"
+      ],
+      "readingText": "程序质量包括可靠性、易读性、高效性、可维护性。早期大量使用GOTO容易造成控制流程混乱；教材介绍迪杰斯特拉提出的结构化设计思想。结构化设计强调两个方面：自顶向下、逐步细化、模块化；底层模块采用顺序、选择、循环三种基本结构，单入口、单出口，尽量避免GOTO。模块化有助于阅读、重用、维护和开发效率。教材将自顶向下细化过程画成树状模块关系，主程序之下包含模块1、2、3，各模块还可继续分解；单个模块内部采用单入口单出口的顺序组织方式。",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试11单选18 D（面向对象仍需结构化编程技术）；填空4 算法（沃思提出程序=数据结构+算法）。测试11答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [],
+      "notes": [],
+      "code": [],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "b87",
+          "answer": "自顶向下、逐步细化、模块化"
+        }
+      ]
+    },
+    {
+      "id": "4.4.2",
+      "title": "4.4.2　面向对象程序设计（OOP）",
+      "source": "主教材印刷第174—175页",
+      "blankCount": 2,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "4.4.2"
+      ],
+      "readingText": "教材认为单纯面向过程的设计中数据与操作分离，大型系统维护、软件重用可能受限。面向对象将问题分解为对象。对象是可区分的实体，具有属性（数据）和方法（操作）；类封装同类对象的属性和方法，实例化产生对象，对象间通过消息或方法调用交互。面向过程更强调如何做，面向对象更强调由什么对象完成任务。面向对象可借助封装、继承等改善代码重用与维护，结合可视化可改善界面；并不抛弃结构化编程。教材列举C++、Java、Python、Visual Basic、C#等。教材以对象＋消息概括面向对象模式，与面向过程的“数据结构＋算法”相对照。已建立的类可像软件部件一样拼装，教材列出的四项益处为便于分析复杂问题、便于维护及功能增减、继承重用、改善工作界面。",
+      "supplements": [],
+      "labText": [],
+      "testText": [],
+      "examples": [],
+      "notes": [
+        "教材口径与辨析教材将OOP历史与Smalltalk联系；不把教材关于“取代面向过程”的趋势性描述当作确定事实。"
+      ],
+      "code": [],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "b88",
+          "answer": "类"
+        },
+        {
+          "id": "b209",
+          "answer": "对象＋消息"
+        }
+      ]
+    },
+    {
+      "id": "4.4.3",
+      "title": "4.4.3　拓展：成绩管理系统与数据库对象",
+      "source": "主教材印刷第176—179页",
+      "blankCount": 0,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "4.4.3"
+      ],
+      "readingText": "教材例4.17通过成绩管理系统说明结构化和面向对象方法结合。功能包括显示信息、添加记录、修改姓名、删除记录、按专业查询及统计。对应函数dispAll、addRecord、modiRecord、delRecord、search、stats。Python sqlite3的connect创建连接对象；cursor创建游标对象，execute执行SQL，fetchall取得记录，commit提交更新，close关闭连接。INSERT、UPDATE、DELETE用于增改删，SELECT查询，GROUP BY与COUNT统计分组。参数占位符?与独立参数序列可避免字符串拼接；只有一个元素的元组必须有末尾逗号。菜单循环按输入分派函数，0退出。第5章将进一步学习数据库。教材图4.24区分连接对象与游标对象：connect建立连接，连接对象用execute执行更新命令、commit提交事务；cursor建立游标，游标用execute执行查询并获得信息。表4.5把六个菜单功能逐一对应到各个函数。教材功能函数名称显示dispAll()添加addRecord()修改modiRecord()删除delRecord()统计stats()查询search()依据教材印刷176页整理",
+      "supplements": [],
+      "labText": [],
+      "testText": [],
+      "examples": [
+        "教材示范 / 重编代码按书中功能重编一个可运行的内存数据库示范：建表、插入、分组统计。不会操作本机真实学生资料。import sqlite3\nconn = sqlite3.connect(\":memory:\")\nconn.execute(\"CREATE TABLE 学生信息表(学号 TEXT PRIMARY KEY,姓名 TEXT,专业 TEXT)\")\nconn.execute(\"INSERT INTO 学生信息表 VALUES(?,?,?)\",(\"01\",\"示例甲\",\"计算机\"))\nconn.commit()\ncur = conn.cursor()\ncur.execute(\"SELECT 专业,COUNT(*) FROM 学生信息表 GROUP BY 专业\")\nprint(cur.fetchall())\nconn.close()"
+      ],
+      "notes": [
+        "教材口径与辨析教材的D盘students.db依赖原实验文件，示范使用内存数据库。原书菜单处dispALL与定义dispAll大小写不一致；Python区分大小写。此处不声称完整重现原成绩管理系统。"
+      ],
+      "code": [
+        "import sqlite3\nconn = sqlite3.connect(\":memory:\")\nconn.execute(\"CREATE TABLE 学生信息表(学号 TEXT PRIMARY KEY,姓名 TEXT,专业 TEXT)\")\nconn.execute(\"INSERT INTO 学生信息表 VALUES(?,?,?)\",(\"01\",\"示例甲\",\"计算机\"))\nconn.commit()\ncur = conn.cursor()\ncur.execute(\"SELECT 专业,COUNT(*) FROM 学生信息表 GROUP BY 专业\")\nprint(cur.fetchall())\nconn.close()"
+      ],
+      "figures": [],
+      "blanks": []
+    },
+    {
+      "id": "4.5.review",
+      "title": "4.5.review　章末练习与查漏补缺",
+      "source": "主教材印刷第179—180页",
+      "blankCount": 0,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "4.5.review"
+      ],
+      "readingText": "教材章末共11题，包含算法定义、表示方法与特点，输入两数比较、10个数的平方、以−1作结束标志的平均分、三个整数立方的枚举、同时求最大最小、斐波那契数列前n项和，以及结构化控制和类对象概念。涉及流程图的题目应明确输入、循环计数、判断条件、更新与输出；平均分计算先统计有效成绩个数，再除以个数，若没有成绩要单独处理。",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试11单选9 C：有序数据的快速查找可用二分法（教材测试中的补充题）。每次比较中间值并排除一半区间，前提是按编码有序。测试11答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [],
+      "notes": [],
+      "code": [],
+      "figures": [],
+      "blanks": []
+    }
+  ]
+}

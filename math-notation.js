@@ -65,6 +65,10 @@
   if(!box)return Promise.resolve();
   pending=pending.catch(()=>{}).then(async()=>{
    if(!box.isConnected)return;
+   if(!window.MathJax?.typesetPromise){
+    if(!/[\\][([]/.test(box.textContent||''))return;
+    await window.FeatureLoader.ensure('mathRender');
+   }
    const m=window.MathJax;
    if(m?.startup?.promise)await m.startup.promise;
    if(box.isConnected && m?.typesetPromise)await m.typesetPromise([box]);

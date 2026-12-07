@@ -1,0 +1,1708 @@
+{
+  "main_pdf": {
+    "filename": "龚沛曾第八版大学计算机教材(1)(1).pdf",
+    "pdf_pages": 315,
+    "printed_content": "1—301",
+    "chapter_ranges": [
+      [
+        1,
+        1,
+        53
+      ],
+      [
+        2,
+        54,
+        100
+      ],
+      [
+        3,
+        101,
+        147
+      ],
+      [
+        4,
+        148,
+        180
+      ],
+      [
+        5,
+        181,
+        212
+      ],
+      [
+        6,
+        213,
+        252
+      ],
+      [
+        7,
+        253,
+        271
+      ],
+      [
+        8,
+        272,
+        301
+      ]
+    ],
+    "toc_entries_matched": [
+      {
+        "section": "1.1",
+        "topic_ids": [
+          "1.1.1",
+          "1.1.2",
+          "1.1.3",
+          "1.1.4"
+        ]
+      },
+      {
+        "section": "1.1.1",
+        "topic_ids": [
+          "1.1.1"
+        ]
+      },
+      {
+        "section": "1.1.2",
+        "topic_ids": [
+          "1.1.2"
+        ]
+      },
+      {
+        "section": "1.1.3",
+        "topic_ids": [
+          "1.1.3"
+        ]
+      },
+      {
+        "section": "1.1.4",
+        "topic_ids": [
+          "1.1.4"
+        ]
+      },
+      {
+        "section": "1.2",
+        "topic_ids": [
+          "1.2.1",
+          "1.2.2",
+          "1.2.3",
+          "1.2.4"
+        ]
+      },
+      {
+        "section": "1.2.1",
+        "topic_ids": [
+          "1.2.1"
+        ]
+      },
+      {
+        "section": "1.2.2",
+        "topic_ids": [
+          "1.2.2"
+        ]
+      },
+      {
+        "section": "1.2.3",
+        "topic_ids": [
+          "1.2.3"
+        ]
+      },
+      {
+        "section": "1.2.4",
+        "topic_ids": [
+          "1.2.4"
+        ]
+      },
+      {
+        "section": "1.3",
+        "topic_ids": [
+          "1.3.1",
+          "1.3.2",
+          "1.3.3"
+        ]
+      },
+      {
+        "section": "1.3.1",
+        "topic_ids": [
+          "1.3.1"
+        ]
+      },
+      {
+        "section": "1.3.2",
+        "topic_ids": [
+          "1.3.2"
+        ]
+      },
+      {
+        "section": "1.3.3",
+        "topic_ids": [
+          "1.3.3"
+        ]
+      },
+      {
+        "section": "1.4",
+        "topic_ids": [
+          "1.4.1",
+          "1.4.2",
+          "1.4.2b",
+          "1.4.2c",
+          "1.4.2d",
+          "1.4.3"
+        ]
+      },
+      {
+        "section": "1.4.1",
+        "topic_ids": [
+          "1.4.1"
+        ]
+      },
+      {
+        "section": "1.4.2",
+        "topic_ids": [
+          "1.4.2",
+          "1.4.2b",
+          "1.4.2c",
+          "1.4.2d"
+        ]
+      },
+      {
+        "section": "1.4.3",
+        "topic_ids": [
+          "1.4.3"
+        ]
+      },
+      {
+        "section": "2.1",
+        "topic_ids": [
+          "2.1"
+        ]
+      },
+      {
+        "section": "2.2",
+        "topic_ids": [
+          "2.2.1",
+          "2.2.2a",
+          "2.2.2b",
+          "2.2.3"
+        ]
+      },
+      {
+        "section": "2.2.1",
+        "topic_ids": [
+          "2.2.1"
+        ]
+      },
+      {
+        "section": "2.2.2",
+        "topic_ids": [
+          "2.2.2a",
+          "2.2.2b"
+        ]
+      },
+      {
+        "section": "2.2.3",
+        "topic_ids": [
+          "2.2.3"
+        ]
+      },
+      {
+        "section": "2.3",
+        "topic_ids": [
+          "2.3.1a",
+          "2.3.1b",
+          "2.3.2a",
+          "2.3.2b"
+        ]
+      },
+      {
+        "section": "2.3.1",
+        "topic_ids": [
+          "2.3.1a",
+          "2.3.1b"
+        ]
+      },
+      {
+        "section": "2.3.2",
+        "topic_ids": [
+          "2.3.2a",
+          "2.3.2b"
+        ]
+      },
+      {
+        "section": "2.4",
+        "topic_ids": [
+          "2.4.1",
+          "2.4.2a",
+          "2.4.2b",
+          "2.4.2c",
+          "2.4.3"
+        ]
+      },
+      {
+        "section": "2.4.1",
+        "topic_ids": [
+          "2.4.1"
+        ]
+      },
+      {
+        "section": "2.4.2",
+        "topic_ids": [
+          "2.4.2a",
+          "2.4.2b",
+          "2.4.2c"
+        ]
+      },
+      {
+        "section": "2.4.3",
+        "topic_ids": [
+          "2.4.3"
+        ]
+      },
+      {
+        "section": "2.5",
+        "topic_ids": [
+          "2.5.1a",
+          "2.5.1b",
+          "2.5.2a",
+          "2.5.2b",
+          "2.5.3"
+        ]
+      },
+      {
+        "section": "2.5.1",
+        "topic_ids": [
+          "2.5.1a",
+          "2.5.1b"
+        ]
+      },
+      {
+        "section": "2.5.2",
+        "topic_ids": [
+          "2.5.2a",
+          "2.5.2b"
+        ]
+      },
+      {
+        "section": "2.5.3",
+        "topic_ids": [
+          "2.5.3"
+        ]
+      },
+      {
+        "section": "2.6",
+        "topic_ids": [
+          "2.6.1",
+          "2.6.2",
+          "2.6.3"
+        ]
+      },
+      {
+        "section": "2.6.1",
+        "topic_ids": [
+          "2.6.1"
+        ]
+      },
+      {
+        "section": "2.6.2",
+        "topic_ids": [
+          "2.6.2"
+        ]
+      },
+      {
+        "section": "2.6.3",
+        "topic_ids": [
+          "2.6.3"
+        ]
+      },
+      {
+        "section": "2.7",
+        "topic_ids": [
+          "2.7.1",
+          "2.7.2",
+          "2.7.3"
+        ]
+      },
+      {
+        "section": "2.7.1",
+        "topic_ids": [
+          "2.7.1"
+        ]
+      },
+      {
+        "section": "4.1",
+        "topic_ids": [
+          "4.1.1a",
+          "4.1.1b",
+          "4.1.2"
+        ]
+      },
+      {
+        "section": "2.7.2",
+        "topic_ids": [
+          "2.7.2"
+        ]
+      },
+      {
+        "section": "2.7.3",
+        "topic_ids": [
+          "2.7.3"
+        ]
+      },
+      {
+        "section": "4.1.1",
+        "topic_ids": [
+          "4.1.1a",
+          "4.1.1b"
+        ]
+      },
+      {
+        "section": "4.1.2",
+        "topic_ids": [
+          "4.1.2"
+        ]
+      },
+      {
+        "section": "4.2",
+        "topic_ids": [
+          "4.2.1a",
+          "4.2.1b",
+          "4.2.1c",
+          "4.2.1d",
+          "4.2.2a",
+          "4.2.2b",
+          "4.2.3"
+        ]
+      },
+      {
+        "section": "4.2.1",
+        "topic_ids": [
+          "4.2.1a",
+          "4.2.1b",
+          "4.2.1c",
+          "4.2.1d"
+        ]
+      },
+      {
+        "section": "4.2.2",
+        "topic_ids": [
+          "4.2.2a",
+          "4.2.2b"
+        ]
+      },
+      {
+        "section": "3.1",
+        "topic_ids": [
+          "3.1.1a",
+          "3.1.1b",
+          "3.1.2",
+          "3.1.3",
+          "3.1.4"
+        ]
+      },
+      {
+        "section": "4.2.3",
+        "topic_ids": [
+          "4.2.3"
+        ]
+      },
+      {
+        "section": "3.1.1",
+        "topic_ids": [
+          "3.1.1a",
+          "3.1.1b"
+        ]
+      },
+      {
+        "section": "4.3",
+        "topic_ids": [
+          "4.3.1",
+          "4.3.2",
+          "4.3.3",
+          "4.3.4a",
+          "4.3.4b",
+          "4.3.5a",
+          "4.3.5b",
+          "4.3.6"
+        ]
+      },
+      {
+        "section": "3.1.2",
+        "topic_ids": [
+          "3.1.2"
+        ]
+      },
+      {
+        "section": "3.1.3",
+        "topic_ids": [
+          "3.1.3"
+        ]
+      },
+      {
+        "section": "4.3.1",
+        "topic_ids": [
+          "4.3.1"
+        ]
+      },
+      {
+        "section": "4.3.2",
+        "topic_ids": [
+          "4.3.2"
+        ]
+      },
+      {
+        "section": "3.1.4",
+        "topic_ids": [
+          "3.1.4"
+        ]
+      },
+      {
+        "section": "4.3.3",
+        "topic_ids": [
+          "4.3.3"
+        ]
+      },
+      {
+        "section": "3.2",
+        "topic_ids": [
+          "3.2.1",
+          "3.2.2a",
+          "3.2.2b",
+          "3.2.2c",
+          "3.2.2d",
+          "3.2.3",
+          "3.2.4"
+        ]
+      },
+      {
+        "section": "4.3.4",
+        "topic_ids": [
+          "4.3.4a",
+          "4.3.4b"
+        ]
+      },
+      {
+        "section": "3.2.1",
+        "topic_ids": [
+          "3.2.1"
+        ]
+      },
+      {
+        "section": "4.3.5",
+        "topic_ids": [
+          "4.3.5a",
+          "4.3.5b"
+        ]
+      },
+      {
+        "section": "4.3.6",
+        "topic_ids": [
+          "4.3.6"
+        ]
+      },
+      {
+        "section": "3.2.2",
+        "topic_ids": [
+          "3.2.2a",
+          "3.2.2b",
+          "3.2.2c",
+          "3.2.2d"
+        ]
+      },
+      {
+        "section": "3.2.3",
+        "topic_ids": [
+          "3.2.3"
+        ]
+      },
+      {
+        "section": "4.4",
+        "topic_ids": [
+          "4.4.1",
+          "4.4.2",
+          "4.4.3"
+        ]
+      },
+      {
+        "section": "3.2.4",
+        "topic_ids": [
+          "3.2.4"
+        ]
+      },
+      {
+        "section": "3.3",
+        "topic_ids": [
+          "3.3.1",
+          "3.3.2",
+          "3.3.3a",
+          "3.3.3b",
+          "3.3.3c",
+          "3.3.4"
+        ]
+      },
+      {
+        "section": "4.4.1",
+        "topic_ids": [
+          "4.4.1"
+        ]
+      },
+      {
+        "section": "3.3.1",
+        "topic_ids": [
+          "3.3.1"
+        ]
+      },
+      {
+        "section": "4.4.2",
+        "topic_ids": [
+          "4.4.2"
+        ]
+      },
+      {
+        "section": "4.4.3",
+        "topic_ids": [
+          "4.4.3"
+        ]
+      },
+      {
+        "section": "3.3.2",
+        "topic_ids": [
+          "3.3.2"
+        ]
+      },
+      {
+        "section": "3.3.3",
+        "topic_ids": [
+          "3.3.3a",
+          "3.3.3b",
+          "3.3.3c"
+        ]
+      },
+      {
+        "section": "3.3.4",
+        "topic_ids": [
+          "3.3.4"
+        ]
+      },
+      {
+        "section": "3.4",
+        "topic_ids": [
+          "3.4.1a",
+          "3.4.1b",
+          "3.4.2"
+        ]
+      },
+      {
+        "section": "3.4.1",
+        "topic_ids": [
+          "3.4.1a",
+          "3.4.1b"
+        ]
+      },
+      {
+        "section": "5.1",
+        "topic_ids": [
+          "5.1a",
+          "5.1b"
+        ]
+      },
+      {
+        "section": "3.4.2",
+        "topic_ids": [
+          "3.4.2"
+        ]
+      },
+      {
+        "section": "5.2",
+        "topic_ids": [
+          "5.2a",
+          "5.2.1a",
+          "5.2.1b",
+          "5.2.2a",
+          "5.2.2b",
+          "5.2.3"
+        ]
+      },
+      {
+        "section": "3.5",
+        "topic_ids": [
+          "3.5.1a",
+          "3.5.1b",
+          "3.5.1c",
+          "3.5.2",
+          "3.5.3"
+        ]
+      },
+      {
+        "section": "5.2.1",
+        "topic_ids": [
+          "5.2.1a",
+          "5.2.1b"
+        ]
+      },
+      {
+        "section": "3.5.1",
+        "topic_ids": [
+          "3.5.1a",
+          "3.5.1b",
+          "3.5.1c"
+        ]
+      },
+      {
+        "section": "5.2.2",
+        "topic_ids": [
+          "5.2.2a",
+          "5.2.2b"
+        ]
+      },
+      {
+        "section": "3.5.2",
+        "topic_ids": [
+          "3.5.2"
+        ]
+      },
+      {
+        "section": "5.2.3",
+        "topic_ids": [
+          "5.2.3"
+        ]
+      },
+      {
+        "section": "3.5.3",
+        "topic_ids": [
+          "3.5.3"
+        ]
+      },
+      {
+        "section": "5.3",
+        "topic_ids": [
+          "5.3.1a",
+          "5.3.1b",
+          "5.3.1c",
+          "5.3.2a",
+          "5.3.2b",
+          "5.3.3a",
+          "5.3.3b",
+          "5.3.4a",
+          "5.3.4b"
+        ]
+      },
+      {
+        "section": "5.3.1",
+        "topic_ids": [
+          "5.3.1a",
+          "5.3.1b",
+          "5.3.1c"
+        ]
+      },
+      {
+        "section": "5.3.2",
+        "topic_ids": [
+          "5.3.2a",
+          "5.3.2b"
+        ]
+      },
+      {
+        "section": "5.3.3",
+        "topic_ids": [
+          "5.3.3a",
+          "5.3.3b"
+        ]
+      },
+      {
+        "section": "5.3.4",
+        "topic_ids": [
+          "5.3.4a",
+          "5.3.4b"
+        ]
+      },
+      {
+        "section": "5.4",
+        "topic_ids": [
+          "5.4a",
+          "5.4.1a",
+          "5.4.1b",
+          "5.4.1c",
+          "5.4.2a",
+          "5.4.2b",
+          "5.4.2c"
+        ]
+      },
+      {
+        "section": "5.4.1",
+        "topic_ids": [
+          "5.4.1a",
+          "5.4.1b",
+          "5.4.1c"
+        ]
+      },
+      {
+        "section": "7.1",
+        "topic_ids": [
+          "7.1",
+          "7.1.1a",
+          "7.1.1b",
+          "7.1.1c",
+          "7.1.1d",
+          "7.1.1e",
+          "7.1.1f",
+          "7.1.1g",
+          "7.1.1h",
+          "7.1.1i",
+          "7.1.2a",
+          "7.1.2b",
+          "7.1.3",
+          "7.1.4"
+        ]
+      },
+      {
+        "section": "5.4.2",
+        "topic_ids": [
+          "5.4.2a",
+          "5.4.2b",
+          "5.4.2c"
+        ]
+      },
+      {
+        "section": "7.1.1",
+        "topic_ids": [
+          "7.1.1a",
+          "7.1.1b",
+          "7.1.1c",
+          "7.1.1d",
+          "7.1.1e",
+          "7.1.1f",
+          "7.1.1g",
+          "7.1.1h",
+          "7.1.1i"
+        ]
+      },
+      {
+        "section": "5.5",
+        "topic_ids": [
+          "5.5.1",
+          "5.5.2",
+          "5.5.3a",
+          "5.5.3b",
+          "5.5.4"
+        ]
+      },
+      {
+        "section": "7.1.2",
+        "topic_ids": [
+          "7.1.2a",
+          "7.1.2b"
+        ]
+      },
+      {
+        "section": "5.5.1",
+        "topic_ids": [
+          "5.5.1"
+        ]
+      },
+      {
+        "section": "7.1.3",
+        "topic_ids": [
+          "7.1.3"
+        ]
+      },
+      {
+        "section": "5.5.2",
+        "topic_ids": [
+          "5.5.2"
+        ]
+      },
+      {
+        "section": "7.1.4",
+        "topic_ids": [
+          "7.1.4"
+        ]
+      },
+      {
+        "section": "5.5.3",
+        "topic_ids": [
+          "5.5.3a",
+          "5.5.3b"
+        ]
+      },
+      {
+        "section": "7.2",
+        "topic_ids": [
+          "7.2.1a",
+          "7.2.1b",
+          "7.2.1c",
+          "7.2.1d",
+          "7.2.1e",
+          "7.2.1f",
+          "7.2.2a",
+          "7.2.2b",
+          "7.2.2c",
+          "7.2.3a",
+          "7.2.3b"
+        ]
+      },
+      {
+        "section": "5.5.4",
+        "topic_ids": [
+          "5.5.4"
+        ]
+      },
+      {
+        "section": "7.2.1",
+        "topic_ids": [
+          "7.2.1a",
+          "7.2.1b",
+          "7.2.1c",
+          "7.2.1d",
+          "7.2.1e",
+          "7.2.1f"
+        ]
+      },
+      {
+        "section": "5.6",
+        "topic_ids": [
+          "5.6"
+        ]
+      },
+      {
+        "section": "7.2.2",
+        "topic_ids": [
+          "7.2.2a",
+          "7.2.2b",
+          "7.2.2c"
+        ]
+      },
+      {
+        "section": "7.2.3",
+        "topic_ids": [
+          "7.2.3a",
+          "7.2.3b"
+        ]
+      },
+      {
+        "section": "7.3",
+        "topic_ids": [
+          "7.3a",
+          "7.3b"
+        ]
+      },
+      {
+        "section": "6.1",
+        "topic_ids": [
+          "6.1.1a",
+          "6.1.1b",
+          "6.1.2",
+          "6.1.3a",
+          "6.1.3b",
+          "6.1.3c"
+        ]
+      },
+      {
+        "section": "6.1.1",
+        "topic_ids": [
+          "6.1.1a",
+          "6.1.1b"
+        ]
+      },
+      {
+        "section": "6.1.2",
+        "topic_ids": [
+          "6.1.2"
+        ]
+      },
+      {
+        "section": "8.1",
+        "topic_ids": [
+          "8.1.1a",
+          "8.1.1b",
+          "8.1.2a",
+          "8.1.2b",
+          "8.1.2c",
+          "8.1.3a",
+          "8.1.3b",
+          "8.1.3c",
+          "8.1.3d",
+          "8.1.3e"
+        ]
+      },
+      {
+        "section": "6.1.3",
+        "topic_ids": [
+          "6.1.3a",
+          "6.1.3b",
+          "6.1.3c"
+        ]
+      },
+      {
+        "section": "8.1.1",
+        "topic_ids": [
+          "8.1.1a",
+          "8.1.1b"
+        ]
+      },
+      {
+        "section": "6.2",
+        "topic_ids": [
+          "6.2.1a",
+          "6.2.1b",
+          "6.2.1c",
+          "6.2.1d",
+          "6.2.2a",
+          "6.2.2b",
+          "6.2.3a",
+          "6.2.3b",
+          "6.2.3c"
+        ]
+      },
+      {
+        "section": "6.2.1",
+        "topic_ids": [
+          "6.2.1a",
+          "6.2.1b",
+          "6.2.1c",
+          "6.2.1d"
+        ]
+      },
+      {
+        "section": "8.1.2",
+        "topic_ids": [
+          "8.1.2a",
+          "8.1.2b",
+          "8.1.2c"
+        ]
+      },
+      {
+        "section": "6.2.2",
+        "topic_ids": [
+          "6.2.2a",
+          "6.2.2b"
+        ]
+      },
+      {
+        "section": "8.1.3",
+        "topic_ids": [
+          "8.1.3a",
+          "8.1.3b",
+          "8.1.3c",
+          "8.1.3d",
+          "8.1.3e"
+        ]
+      },
+      {
+        "section": "6.2.3",
+        "topic_ids": [
+          "6.2.3a",
+          "6.2.3b",
+          "6.2.3c"
+        ]
+      },
+      {
+        "section": "8.2",
+        "topic_ids": [
+          "8.2.1a",
+          "8.2.1b",
+          "8.2.1c",
+          "8.2.1d",
+          "8.2.1e",
+          "8.2.1f",
+          "8.2.1g",
+          "8.2.1h",
+          "8.2.1i",
+          "8.2.2a",
+          "8.2.2b",
+          "8.2.2c",
+          "8.2.2d",
+          "8.2.2e",
+          "8.2.2f",
+          "8.2.2g"
+        ]
+      },
+      {
+        "section": "8.2.1",
+        "topic_ids": [
+          "8.2.1a",
+          "8.2.1b",
+          "8.2.1c",
+          "8.2.1d",
+          "8.2.1e",
+          "8.2.1f",
+          "8.2.1g",
+          "8.2.1h",
+          "8.2.1i"
+        ]
+      },
+      {
+        "section": "6.3",
+        "topic_ids": [
+          "6.3.1a",
+          "6.3.1b",
+          "6.3.1c",
+          "6.3.1d",
+          "6.3.1e",
+          "6.3.1f",
+          "6.3.1g",
+          "6.3.1h",
+          "6.3.2a",
+          "6.3.2b",
+          "6.3.2c"
+        ]
+      },
+      {
+        "section": "6.3.1",
+        "topic_ids": [
+          "6.3.1a",
+          "6.3.1b",
+          "6.3.1c",
+          "6.3.1d",
+          "6.3.1e",
+          "6.3.1f",
+          "6.3.1g",
+          "6.3.1h"
+        ]
+      },
+      {
+        "section": "8.2.2",
+        "topic_ids": [
+          "8.2.2a",
+          "8.2.2b",
+          "8.2.2c",
+          "8.2.2d",
+          "8.2.2e",
+          "8.2.2f",
+          "8.2.2g"
+        ]
+      },
+      {
+        "section": "6.3.2",
+        "topic_ids": [
+          "6.3.2a",
+          "6.3.2b",
+          "6.3.2c"
+        ]
+      },
+      {
+        "section": "8.3",
+        "topic_ids": [
+          "8.3.1a",
+          "8.3.2a",
+          "8.3.2b",
+          "8.3.2c",
+          "8.3.2d",
+          "8.3.3a",
+          "8.3.3b"
+        ]
+      },
+      {
+        "section": "6.4",
+        "topic_ids": [
+          "6.4.1",
+          "6.4.2",
+          "6.4.3a",
+          "6.4.3b",
+          "6.4.4"
+        ]
+      },
+      {
+        "section": "8.3.1",
+        "topic_ids": [
+          "8.3.1a"
+        ]
+      },
+      {
+        "section": "8.3.2",
+        "topic_ids": [
+          "8.3.2a",
+          "8.3.2b",
+          "8.3.2c",
+          "8.3.2d"
+        ]
+      },
+      {
+        "section": "6.4.1",
+        "topic_ids": [
+          "6.4.1"
+        ]
+      },
+      {
+        "section": "8.3.3",
+        "topic_ids": [
+          "8.3.3a",
+          "8.3.3b"
+        ]
+      },
+      {
+        "section": "6.4.2",
+        "topic_ids": [
+          "6.4.2"
+        ]
+      },
+      {
+        "section": "6.4.3",
+        "topic_ids": [
+          "6.4.3a",
+          "6.4.3b"
+        ]
+      },
+      {
+        "section": "8.4",
+        "topic_ids": [
+          "8.4a",
+          "8.4b",
+          "8.4c",
+          "8.4d"
+        ]
+      },
+      {
+        "section": "6.4.4",
+        "topic_ids": [
+          "6.4.4"
+        ]
+      },
+      {
+        "section": "6.5",
+        "topic_ids": [
+          "6.5a",
+          "6.5b",
+          "6.5c"
+        ]
+      }
+    ]
+  },
+  "companion_pdf": {
+    "filename": "计算机第8版-实验-测试-自主学习(1).pdf",
+    "pdf_pages": 185,
+    "printed_content": "1—182",
+    "experiment_groups": [
+      [
+        1,
+        2,
+        7
+      ],
+      [
+        2,
+        8,
+        14
+      ],
+      [
+        3,
+        15,
+        25
+      ],
+      [
+        4,
+        26,
+        29
+      ],
+      [
+        5,
+        30,
+        35
+      ],
+      [
+        6,
+        36,
+        37
+      ],
+      [
+        7,
+        38,
+        43
+      ]
+    ],
+    "test_groups": [
+      [
+        8,
+        46,
+        52
+      ],
+      [
+        9,
+        53,
+        57
+      ],
+      [
+        10,
+        58,
+        64
+      ],
+      [
+        11,
+        65,
+        68
+      ],
+      [
+        12,
+        69,
+        73
+      ],
+      [
+        13,
+        74,
+        79
+      ],
+      [
+        14,
+        80,
+        83
+      ],
+      [
+        15,
+        84,
+        88
+      ]
+    ],
+    "office": [
+      [
+        16,
+        90,
+        122
+      ],
+      [
+        17,
+        123,
+        166
+      ],
+      [
+        18,
+        167,
+        182
+      ]
+    ],
+    "note": "配套目录范围；实验和测试已按先前讲义关联，非全部原题逐字重现或官方答案验收"
+  },
+  "counts": {
+    "chapters": 11,
+    "topics": 297,
+    "clozes": 296,
+    "new_clozes": 79,
+    "legacy_ids_added": 49,
+    "study_keys": 402,
+    "lab_positions": 113,
+    "images": 193,
+    "tables": 46
+  },
+  "changes": [
+    {
+      "topic": "1.4.2d",
+      "answer": "控制面板"
+    },
+    {
+      "topic": "1.4.3",
+      "answer": "个人云"
+    },
+    {
+      "topic": "2.2.1",
+      "answer": "基数"
+    },
+    {
+      "topic": "2.3.1b",
+      "answer": "阶码和尾数"
+    },
+    {
+      "topic": "2.3.2b",
+      "answer": "串联开关"
+    },
+    {
+      "topic": "2.4.2a",
+      "answer": "机内码"
+    },
+    {
+      "topic": "2.4.2b",
+      "answer": "32B"
+    },
+    {
+      "topic": "2.4.2c",
+      "answer": "Unicode"
+    },
+    {
+      "topic": "2.5.2a",
+      "answer": "像素阵列"
+    },
+    {
+      "topic": "2.5.2b",
+      "answer": "256色"
+    },
+    {
+      "topic": "2.7.2",
+      "answer": "无损压缩"
+    },
+    {
+      "topic": "3.1.3",
+      "answer": "IDE"
+    },
+    {
+      "topic": "3.1.4",
+      "answer": "第三方库"
+    },
+    {
+      "topic": "3.2.2d",
+      "answer": "len(s)"
+    },
+    {
+      "topic": "3.3.2",
+      "answer": "第一个成立的分支"
+    },
+    {
+      "topic": "3.3.3a",
+      "answer": "不包含end"
+    },
+    {
+      "topic": "3.3.3b",
+      "answer": "先判断条件"
+    },
+    {
+      "topic": "3.4.1b",
+      "answer": "实参传递给形参"
+    },
+    {
+      "topic": "3.5.1b",
+      "answer": "subplot(nrows,ncols,index)"
+    },
+    {
+      "topic": "4.3.1",
+      "answer": "第一个元素"
+    },
+    {
+      "topic": "4.3.3",
+      "answer": "迭代法"
+    },
+    {
+      "topic": "4.3.5b",
+      "answer": "递归"
+    },
+    {
+      "topic": "4.3.6",
+      "answer": "自相似性"
+    },
+    {
+      "topic": "5.1b",
+      "answer": "数据仓库"
+    },
+    {
+      "topic": "5.3.1b",
+      "answer": "默认值"
+    },
+    {
+      "topic": "5.3.3b",
+      "answer": "Count(*)"
+    },
+    {
+      "topic": "5.3.4a",
+      "answer": "INSERT、UPDATE、DELETE"
+    },
+    {
+      "topic": "5.3.4b",
+      "answer": "不删除表结构"
+    },
+    {
+      "topic": "5.4.1a",
+      "answer": "DISTINCT"
+    },
+    {
+      "topic": "5.4.2a",
+      "answer": "GROUP BY"
+    },
+    {
+      "topic": "5.4.2b",
+      "answer": "HAVING"
+    },
+    {
+      "topic": "5.4.2c",
+      "answer": "公共字段"
+    },
+    {
+      "topic": "6.1.1a",
+      "answer": "现代通信技术"
+    },
+    {
+      "topic": "6.2.1a",
+      "answer": "对等网"
+    },
+    {
+      "topic": "6.2.1c",
+      "answer": "全反射"
+    },
+    {
+      "topic": "6.3.1c",
+      "answer": "国家顶级域"
+    },
+    {
+      "topic": "6.3.1d",
+      "answer": "ISP"
+    },
+    {
+      "topic": "6.3.1h",
+      "answer": "VPN"
+    },
+    {
+      "topic": "6.3.2a",
+      "answer": "HTML"
+    },
+    {
+      "topic": "6.5b",
+      "answer": "findall"
+    },
+    {
+      "topic": "7.1.1c",
+      "answer": "重新排列字符顺序"
+    },
+    {
+      "topic": "7.1.4",
+      "answer": "先摘要、再签名"
+    },
+    {
+      "topic": "7.2.1b",
+      "answer": "父区块头哈希值"
+    },
+    {
+      "topic": "7.2.1e",
+      "answer": "210000"
+    },
+    {
+      "topic": "7.3b",
+      "answer": "rsa.verify(t,signature,pubkey)"
+    },
+    {
+      "topic": "8.1.2b",
+      "answer": "机器视觉与机器听觉"
+    },
+    {
+      "topic": "8.1.3b",
+      "answer": "自然语言处理"
+    },
+    {
+      "topic": "8.2.1b",
+      "answer": "训练集"
+    },
+    {
+      "topic": "8.2.1c",
+      "answer": "标签"
+    },
+    {
+      "topic": "8.2.1f",
+      "answer": "不带目标标签"
+    },
+    {
+      "topic": "8.2.1h",
+      "answer": "奖励"
+    },
+    {
+      "topic": "8.2.2a",
+      "answer": "最小二乘法"
+    },
+    {
+      "topic": "8.2.2f",
+      "answer": "各簇样本均值"
+    },
+    {
+      "topic": "8.3.2a",
+      "answer": "异或"
+    },
+    {
+      "topic": "8.3.2b",
+      "answer": "隐含层"
+    },
+    {
+      "topic": "8.4a",
+      "answer": "28×28"
+    },
+    {
+      "topic": "16.2.2c",
+      "answer": "分栏"
+    },
+    {
+      "topic": "16.3.1c",
+      "answer": "表格属性"
+    },
+    {
+      "topic": "16.3.2e",
+      "answer": "公式"
+    },
+    {
+      "topic": "16.4b",
+      "answer": "下一页分节符"
+    },
+    {
+      "topic": "16.4c",
+      "answer": "自定义目录"
+    },
+    {
+      "topic": "17.1b",
+      "answer": "数值型、文本型和日期型"
+    },
+    {
+      "topic": "17.2c",
+      "answer": "RANK"
+    },
+    {
+      "topic": "17.2d",
+      "answer": "IF(logical_test,value_if_true,value_if_false)"
+    },
+    {
+      "topic": "17.2e",
+      "answer": "AND"
+    },
+    {
+      "topic": "17.2f",
+      "answer": "PMT"
+    },
+    {
+      "topic": "17.3a",
+      "answer": "主关键字"
+    },
+    {
+      "topic": "17.3b",
+      "answer": "暂时隐藏"
+    },
+    {
+      "topic": "17.3e",
+      "answer": "数据透视表"
+    },
+    {
+      "topic": "17.4a",
+      "answer": "绘图区"
+    },
+    {
+      "topic": "17.5b",
+      "answer": "周期抽样"
+    },
+    {
+      "topic": "17.5d",
+      "answer": "MEDIAN"
+    },
+    {
+      "topic": "17.5e",
+      "answer": "STDEV.S"
+    },
+    {
+      "topic": "17.5g",
+      "answer": "CORREL"
+    },
+    {
+      "topic": "18.2a",
+      "answer": "占位符"
+    },
+    {
+      "topic": "18.2d",
+      "answer": "超链接"
+    },
+    {
+      "topic": "18.2f",
+      "answer": "幻灯片编号"
+    },
+    {
+      "topic": "18.3b",
+      "answer": "进入、强调、退出、动作路径"
+    },
+    {
+      "topic": "18.3d",
+      "answer": "动画窗格"
+    }
+  ],
+  "chapter_counts": [
+    {
+      "chapter": 1,
+      "topics": 17,
+      "blanks": 46,
+      "images": 7,
+      "labs": 9
+    },
+    {
+      "chapter": 2,
+      "topics": 25,
+      "blanks": 30,
+      "images": 6,
+      "labs": 9
+    },
+    {
+      "chapter": 3,
+      "topics": 26,
+      "blanks": 22,
+      "images": 7,
+      "labs": 10
+    },
+    {
+      "chapter": 4,
+      "topics": 22,
+      "blanks": 23,
+      "images": 6,
+      "labs": 5
+    },
+    {
+      "chapter": 5,
+      "topics": 31,
+      "blanks": 33,
+      "images": 11,
+      "labs": 10
+    },
+    {
+      "chapter": 6,
+      "topics": 35,
+      "blanks": 29,
+      "images": 15,
+      "labs": 3
+    },
+    {
+      "chapter": 7,
+      "topics": 28,
+      "blanks": 27,
+      "images": 15,
+      "labs": 0
+    },
+    {
+      "chapter": 8,
+      "topics": 38,
+      "blanks": 23,
+      "images": 26,
+      "labs": 5
+    },
+    {
+      "chapter": 16,
+      "topics": 23,
+      "blanks": 22,
+      "images": 32,
+      "labs": 23
+    },
+    {
+      "chapter": 17,
+      "topics": 31,
+      "blanks": 25,
+      "images": 46,
+      "labs": 20
+    },
+    {
+      "chapter": 18,
+      "topics": 21,
+      "blanks": 16,
+      "images": 22,
+      "labs": 19
+    }
+  ],
+  "limitations": [
+    "目录覆盖不证明教材逐字逐图或全部细节覆盖",
+    "原始早期JSON未恢复；本轮从累计HTML重建全部11章结构化阅读数据",
+    "配套官方二维码答案未获取；Office操作及完整MNIST训练未实机验证",
+    "不再做教材勘误及外部核实；此前辨析保留",
+    "原学习册集成与原记录迁移需实际宿主验收"
+  ],
+  "program_checks": {
+    "duplicate_html_ids": 0,
+    "duplicate_study_keys": 0,
+    "duplicate_blank_ids": 0,
+    "broken_nav_links": 0,
+    "external_asset_urls": 0,
+    "retained_reading_sections": 297,
+    "retained_study_keys": 402,
+    "retained_images": 193,
+    "previous_text_verified": true,
+    "browser_method": "set_content (navigation unavailable)",
+    "js_errors": 0,
+    "broken_images": 0,
+    "desktop_overflow_px": 0,
+    "mobile_overflow_px": 0,
+    "all_cloze_show_hide": "pass",
+    "individual_cloze_toggle": "pass",
+    "study_checkbox_progress": "pass",
+    "chapter_selector": "pass",
+    "storage_reload_test": "未验证（导航环境限制）",
+    "actual_host_integration": "not tested"
+  }
+}

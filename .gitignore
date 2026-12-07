@@ -1,0 +1,7 @@
+update-backups/
+*.bak
+*.log
+.env
+.env.*
+专升本_刷题记录备份_*.json
+personal-status-corrections.json

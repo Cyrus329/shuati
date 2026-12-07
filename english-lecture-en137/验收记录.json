@@ -1,0 +1,29 @@
+{
+  "result": "PASS",
+  "points": 113,
+  "topics": 14,
+  "records": 972,
+  "blanks": 230,
+  "contexts": 32,
+  "view": "search",
+  "weakCount": 1,
+  "views": 33,
+  "verifiedOriginalAnchors": 1085,
+  "tests": [
+    "all chapter and topic views",
+    "cloze reveal/hide",
+    "full reading",
+    "mark weak",
+    "persist and reload",
+    "weak review",
+    "search"
+  ],
+  "limitation": "DOM simulation only; actual Chromium navigation blocked by environment policy",
+  "originalJSONByteIdentical": true,
+  "originalPDFByteIdentical": true,
+  "preservedOriginalIds": 1085,
+  "chapterTextBlocks": 1962,
+  "autonomousExercises": 28,
+  "sourceEvidence": 44,
+  "originalQuestionsNewlyImported": 0
+}

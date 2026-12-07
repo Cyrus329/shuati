@@ -18,7 +18,7 @@
   if(!previous||Number(previous._resetEpoch||0)!==Number(snapshot._resetEpoch||0))return snapshot;
   const known=new Set(snapshot.custom.map(q=>q.id));
   for(const q of previous.custom||[]){
-   if(!q?.id?.startsWith('MATH-EXAM-'))continue;
+   if(!/^(MATH|ENGLISH)-EXAM-/.test(q?.id||''))continue;
    if(!known.has(q.id)){snapshot.custom.push(q);known.add(q.id);}
    const current=snapshot.attempts[q.id]||[];
    const events=new Map(current.map(e=>[e.eventId,e]));

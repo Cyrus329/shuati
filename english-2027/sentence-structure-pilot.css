@@ -1,0 +1,180 @@
+.lecture-minimal #computerSpecialView:has(.sentence-pilot-layout) {
+  padding: 12px 0 24px;
+}
+.lecture-minimal .sentence-pilot-layout {
+  grid-template-columns: 166px minmax(0, 1fr);
+  gap: clamp(14px, 2.3vw, 34px);
+  margin-top: 12px;
+}
+.lecture-minimal .sentence-pilot-layout .computer-index {
+  display: block;
+  max-height: calc(100dvh - 36px);
+  padding: 12px 8px;
+}
+.sentence-pilot-routes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.sentence-pilot-routes .btn, .sentence-pilot-catalog .btn {
+  font-size: .78rem;
+  padding: 5px 4px;
+  white-space: normal;
+}
+.sentence-pilot-catalog {
+  margin-top: 12px;
+  padding: 8px 2px 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .8rem;
+}
+.sentence-pilot-catalog .btn {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+}
+.lecture-minimal .sentence-pilot-layout .computer-section {
+  white-space: normal;
+  min-width: 0;
+  width: 100%;
+}
+.lecture-minimal .sentence-pilot-layout .computer-paper {
+  padding: clamp(18px, 3.4vw, 42px);
+}
+.lecture-minimal .sentence-pilot-layout .computer-paper > :is(.computer-section-title,.computer-cloze-toolbar,.computer-reading-flow) {
+  max-width: none;
+  margin-inline: 0;
+}
+.lecture-minimal .sentence-pilot-layout .computer-cloze-toolbar {
+  gap: 8px 14px;
+  margin-block: 10px 22px;
+  padding-bottom: 14px;
+}
+.sentence-pilot-layout .computer-cloze-toolbar .btn {
+  font-size: .81rem;
+  padding: 5px 9px;
+  min-height: 33px;
+}
+.sentence-pilot-layout .computer-reading-flow {
+  line-height: 1.9;
+}
+.sentence-pilot-unit h4 {
+  margin: 0 0 .75rem;
+  font-size: 1.2em;
+}
+.sentence-pilot-point h5 {
+  margin: 0 0 .38rem;
+  font-size: 1em;
+}
+.lecture-minimal .sentence-pilot-point {
+  margin-top: 1.35em;
+}
+.lecture-minimal .computer-reading-flow .sentence-pilot-point + .sentence-pilot-point {
+  border: 0;
+  padding-top: 0;
+}
+.sentence-pilot-layout .computer-reading-flow .sentence-pilot-example {
+  color: var(--muted);
+}
+.sentence-pilot-example small {
+  font-size: .77em;
+  font-weight: 650;
+}
+.sentence-pilot-table {
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+.sentence-pilot-table table {
+  margin: 0;
+  table-layout: auto;
+}
+.sentence-pilot-table table td, .sentence-pilot-table table th {
+  padding: .6em;
+}
+.sentence-pilot-table table th:first-child {
+  width: 38%;
+}
+.sentence-pilot-table td span[lang] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.lecture-minimal .sentence-pilot-layout .computer-blank {
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  border: 0;
+  border-radius: 2px;
+  padding: 0 .25em;
+  font-size: inherit;
+}
+.lecture-minimal .sentence-pilot-layout .computer-blank .blank-value {
+  border-bottom: 1px solid var(--accent);
+}
+.lecture-minimal .sentence-pilot-layout .computer-blank.is-revealed {
+  color: #a42532;
+  background: transparent;
+}
+#computerSpecialView .sentence-pilot-layout .computer-blank.is-revealed .blank-value {
+  color: #a42532;
+  border-bottom-color: transparent;
+}
+.sentence-pilot-layout .blank-number {
+  display: none;
+}
+@media (max-width: 700px) {
+  .lecture-minimal #computerSpecialView .sentence-pilot-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lecture-minimal .sentence-pilot-layout .computer-index {
+    position: static;
+    max-height: none;
+  }
+  .sentence-pilot-routes {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .lecture-minimal .sentence-pilot-layout .computer-index p {
+    display: block;
+  }
+}
+
+
+#computerSpecialView .sentence-pilot-layout .computer-paper > :is(.computer-section-title,.computer-cloze-toolbar,.computer-reading-flow) {
+  max-inline-size:none;
+  margin-inline:0;
+}
+#computerSpecialView .sentence-pilot-layout .sentence-pilot-point + .sentence-pilot-point {
+  border-top:0;
+  padding-top:0;
+}
+#computerSpecialView .sentence-pilot-layout .computer-text .computer-blank {
+  min-height:1.42em;
+  padding:.02em .38em;
+  background:color-mix(in srgb,var(--accent) 7%,transparent);
+  border:0;
+  border-bottom:1px solid var(--accent);
+  border-radius:3px 3px 0 0;
+}
+#computerSpecialView .sentence-pilot-layout .computer-blank .blank-value {
+  border:0;
+}
+
+/* Keep the blank on the prose baseline even when its answer is hidden. */
+#computerSpecialView .sentence-pilot-layout .computer-blank-unit {vertical-align:baseline;align-items:baseline}
+#computerSpecialView .sentence-pilot-layout .computer-text .computer-blank {align-items:baseline;line-height:1.25;min-height:0}
+#computerSpecialView .sentence-pilot-layout .computer-blank .blank-value {line-height:inherit}
+#computerSpecialView .sentence-pilot-layout .computer-blank:not(.is-revealed) .blank-value::before {content:"\00a0"}
+
+/* Continuous reading for section-01-01 only. No change to other chapters or shared layout. */
+[data-section-id="section-01-01"] .sentence-merged-point .wu-point-body{max-width:82ch}
+.sentence-merged-point .sentence-merged-unit{margin:1.1rem 0 1.35rem;padding:.1rem 0 0}
+.sentence-merged-point .sentence-merged-unit h5,.sentence-merged-tips h5{font-size:1.04em;line-height:1.5;margin:1.05rem 0 .55rem;font-weight:700;color:var(--accent)}
+.sentence-merged-fragment{margin:.45rem 0 .85rem;overflow-wrap:anywhere}
+#computerSpecialView .computer-paper .sentence-merged-fragment p{margin:.42em 0 .6em;line-height:1.78;max-width:82ch}
+.sentence-merged-caution{color:var(--muted);font-size:.88em;border-inline-start:2px solid var(--line);padding-inline-start:.75em;margin:.5em 0 1em}
+.sentence-merged-tips{border-top:1px solid var(--line);padding-top:.45rem;margin:1.3rem 0 .5rem}
+.sentence-merged-rule{font-weight:650}
+.sentence-merged-case{margin:.7rem 0 1rem;padding:.75rem .9rem;border:1px solid var(--line);border-radius:.4rem;background:var(--paper)}
+#computerSpecialView .sentence-merged-case p{margin:.15em 0 .7em;white-space:pre-wrap}
+.sentence-merged-case .wu-answer-value{color:#a42532;font-weight:650}
+[data-section-id="section-01-01"] .wu-reading-point{scroll-margin-top:12px}

@@ -1,0 +1,7 @@
+/* Keep offscreen cards out of layout and paint work until they approach the viewport. */
+@supports (content-visibility:auto){.learn-notebook-card,.book-source-grid>article{content-visibility:auto;contain-intrinsic-size:auto 220px;}}
+[data-preview-list] .directory-history-correct{border-left:4px solid #27825b;background:#edf8f0;}
+[data-preview-list] .directory-history-wrong{border-left:4px solid #bf4c42;background:#fff0ed;}
+[data-preview-list] .directory-history-uncertain{border-left:4px solid #ae872d;}
+.book-import-summary{padding:16px 18px;margin:0 0 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft);font-size:14px;line-height:1.8;color:var(--ink)}
+.app-content>section:not(.hidden){animation:none!important}

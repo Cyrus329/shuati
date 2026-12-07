@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF 导图 · 个人学习册</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;display:flex;flex-direction:column;height:100vh;height:100dvh;background:#e5eee3;color:#18382c;font:16px system-ui,sans-serif}
+header{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;padding:.75rem 1rem}
+a{color:#165b46}a[download]{padding:.45rem .7rem;background:#22634d;color:#fff;border-radius:.45rem}
+select,button{font:inherit;background:#f3f8f1;color:inherit;border:1px solid #aac5b4;border-radius:.4rem;padding:.4rem}
+button:disabled{opacity:.5}
+p{margin:0;padding:0 1rem .55rem;font-size:.88rem}
+main{min-height:0;flex:1}
+iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+</style>
+</head>
+<body>
+<header>
+<a href="../index.html">返回学习册</a>
+<label for="topic">知识点</label><select id="topic"><optgroup label="第一章 计算机概述"><option value="01">01 · 图灵与图灵机</option><option value="02">02 · 冯·诺依曼</option><option value="03">03 · 著名计算机</option><option value="04">04 · 发展阶段</option><option value="05">05 · 计算机的特点</option><option value="06">06 · 计算机的分类</option><option value="07">07 · 计算机的应用</option><option value="08">08 · 计算机的未来</option><option value="09">09 · 计算思维</option><option value="10">10 · 计算机文化</option></optgroup><optgroup label="第二章 信息表示与编码"><option value="11">11 · 进制的概念</option><option value="12">12 · 进制的转换</option><option value="13">13 · 进制的运算</option><option value="14">14 · 信息基础</option><option value="15">15 · 数字编码</option><option value="16">16 · 字符编码</option><option value="17">17 · 汉字编码</option></optgroup></select>
+<button id="prev" type="button">上一点</button><button id="next" type="button">下一点</button>
+<a id="open" target="_blank" rel="noopener">单独打开本页 PDF</a>
+<a href="editor.zip" download="PDF导图编辑器.zip">下载编辑器</a>
+</header>
+<p id="map-note">红字标出计算机专项与导图共同考点。</p>
+<main id="viewer"></main>
+<script>
+const topic=document.getElementById("topic");
+const viewer=document.getElementById("viewer");
+const openLink=document.getElementById("open");
+const previous=document.getElementById("prev");
+const next=document.getElementById("next");
+function show(){
+  const value=location.hash.slice(1);
+  topic.selectedIndex=Math.max(0,Array.from(topic.options).findIndex(option=>option.value===value));
+  const chapterTwo=Number(topic.value)>=11;
+  document.getElementById("map-note").hidden=chapterTwo;
+  const address="topics/"+topic.value+".pdf";
+  openLink.href=address;
+  previous.disabled=topic.selectedIndex===0;
+  next.disabled=topic.selectedIndex===topic.options.length-1;
+  const preview=document.createElement("iframe");
+  preview.title=topic.selectedOptions[0].text+" PDF 导图";
+  preview.src=address+"#pagemode=none&view=FitH";
+  viewer.replaceChildren(preview);
+}
+topic.addEventListener("change",()=>{location.hash=topic.value;});
+previous.addEventListener("click",()=>{if(!previous.disabled)location.hash=topic.options[topic.selectedIndex-1].value;});
+next.addEventListener("click",()=>{if(!next.disabled)location.hash=topic.options[topic.selectedIndex+1].value;});
+window.addEventListener("hashchange",show);
+show();
+</script>
+</body></html>

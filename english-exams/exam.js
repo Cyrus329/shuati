@@ -2,29 +2,109 @@
 const papers=window.ENGLISH_EXAMS;
 const el=id=>document.getElementById(id);
 const vocabularyKey='english-exams-vocabulary-v1';
+const vocabStorage=window.JournalStorage.create({key:vocabularyKey+'-backup'});
+let vocab={};
+const vocabReady=vocabStorage.load().then(saved=>{
+ try{vocab=JSON.parse(localStorage.getItem(vocabularyKey)||'{}');}catch{}
+ vocab=saved.ui?.vocabulary||vocab;
+});
 window.ListeningVocabUI.init({
- get(){
-  try{return JSON.parse(localStorage.getItem(vocabularyKey)||'{}');}
-  catch{return {};}
- },
- save(value){
-  try{localStorage.setItem(vocabularyKey,JSON.stringify(value));return true;}
-  catch{return false;}
+ get:()=>vocab,
+ async save(value){
+  await vocabReady;
+  const ok=await vocabStorage.save({ui:{vocabulary:value}});
+  if(ok)vocab=value;
+  return ok;
  }
 });
 const minutes=paper=>paper?.examMinutes||120;
 let selected=null, active=null, waitingNumber='1', dirty=false, shelf='';
 const key=paper=>'english-exams-v1:'+(paper.storageKey||paper.pdf);
-function read(paper){
- try{return JSON.parse(localStorage.getItem(key(paper))||'null');}
+const records=new Map();
+const saveModes=new Map();
+let database=null;
+
+function readFrom(storage,id){
+ try{return JSON.parse(window[storage].getItem(id)||'null');}
  catch{return null;}
 }
+function newest(records){
+ return records.reduce((latest,record)=>record&&(!latest||stamp(record)>stamp(latest))?record:latest,null);
+}
+function stamp(record){return record?.savedAt||0;}
+function readRecord(paper){
+ const id=key(paper);
+ return newest([records.get(id),readFrom('localStorage',id),readFrom('sessionStorage',id)]);
+}
+function read(paper){
+ const record=readRecord(paper);
+ return record?.cleared?null:record;
+}
+function openBackup(){
+ return new Promise(resolve=>{
+  let request;
+  try{request=indexedDB.open('journal-english-exam-backup',1);}
+  catch{resolve();return;}
+  request.onupgradeneeded=()=>request.result.createObjectStore('records',{keyPath:'id'});
+  request.onerror=request.onblocked=()=>resolve();
+  request.onsuccess=()=>{
+   database=request.result;
+   database.onversionchange=()=>{database.close();database=null;};
+   let load;
+   try{load=database.transaction('records').objectStore('records').getAll();}
+   catch{database=null;resolve();return;}
+   load.onerror=()=>resolve();
+   load.onsuccess=()=>{
+    for(const {id,state} of load.result){
+     const previous=newest([records.get(id),readFrom('localStorage',id),readFrom('sessionStorage',id)]);
+     if(!previous||stamp(state)>stamp(previous)){
+      records.set(id,state);
+      saveModes.set(id,'backup');
+     }
+    }
+    resolve();
+   };
+  };
+ });
+}
+function showExamStatus(){
+ if(!selected)return;
+ const id=key(selected);
+ const mode=saveModes.get(id)||(active&&stamp(readFrom('sessionStorage',id))>stamp(readFrom('localStorage',id))?'tab':'local');
+ const status=active?.ended?(active.ended===active.deadline?'时间到，已自动交卷':'已交卷'):(active?'考试进行中':'');
+ const saveNotice={backup:'进度已存入本机备用存储',tab:'进度暂存在此标签页，关闭前请核对作答',memory:'进度仅保留在当前页面，刷新或关闭会丢失',pending:'正在写入本机备用存储'}[mode];
+ el('status').textContent=[status,saveNotice].filter(Boolean).join(' · ');
+}
 function write(next){
- try{localStorage.setItem(key(selected),JSON.stringify(next));active=next;return true;}
- catch{el('status').textContent='浏览器存储不可用，请在答题区复制你的答案。';return false;}
+ const id=key(selected);
+ const state={...next,savedAt:Math.max(Date.now(),stamp(readRecord(selected))+1)};
+ records.set(id,state);
+ active=state;
+ if(state.ended)queueJournalSync();
+ const setMode=mode=>{
+  if(records.get(id)!==state)return;
+  saveModes.set(id,mode);
+  if(selected&&key(selected)===id)showExamStatus();
+ };
+ const payload=JSON.stringify(state);
+ try{localStorage.setItem(id,payload);setMode('local');return true;}catch{}
+ let fallback='memory';
+ try{sessionStorage.setItem(id,payload);fallback='tab';}catch{}
+ if(database){
+  try{
+   const tx=database.transaction('records','readwrite');
+   tx.objectStore('records').put({id,state});
+   tx.oncomplete=()=>setMode('backup');
+   tx.onabort=()=>setMode(fallback);
+   setMode(fallback==='tab'?'tab':'pending');
+   return true;
+  }catch{}
+ }
+ setMode(fallback);
+ return true;
 }
 function updateClock(){
- if(!active||selected?.examNote)return;
+ if(!active||active.deadline===Number.MAX_SAFE_INTEGER)return;
  const remaining=Math.max(0,active.deadline-(active.ended||Date.now()));
  el('clock').textContent=[Math.floor(Math.ceil(remaining/1000)/3600),Math.floor(Math.ceil(remaining/1000)/60)%60,Math.ceil(remaining/1000)%60].map(n=>String(n).padStart(2,'0')).join(':');
  if(!remaining&&!active.ended){
@@ -37,8 +117,10 @@ function updateClock(){
 function showState(){
  const done=Boolean(active?.ended);
  el('start').hidden=!!active;
+ el('clearExam').hidden=!active;
  el('finish').hidden=!active||done;
- el('clock').hidden=true;
+ el('clock').hidden=selected.series==='英语基础练习'||!selected.practice||active?.deadline===Number.MAX_SAFE_INTEGER;
+ if(!active)el('clock').textContent=String(Math.floor(minutes(selected)/60)).padStart(2,'0')+':'+String(minutes(selected)%60).padStart(2,'0')+':00';
  el('response').hidden=!active;
  el('answer').readOnly=done;
  el('saveAnswer').hidden=done;
@@ -49,7 +131,7 @@ function showState(){
   window.MathJax?.typesetClear?.([el('questionSolutions')]);
   el('questionSolutions').replaceChildren();
  }
- el('status').textContent=done?(active.ended===active.deadline?'时间到，已自动交卷':'已交卷'):(active?'考试进行中':'');
+ showExamStatus();
  el('solutions').hidden=!selected.answer;
  el('pending').hidden=!!(selected.answer||selected.solutions?.length);
  if(done)renderSolutions();
@@ -84,6 +166,89 @@ function automaticallyCorrect(question,answer){
  };
  return question.acceptedAnswers.some(value=>normalize(value)===normalize(answer));
 }
+function questionScore(question){
+ const {number,points}=question;
+ const manual=active.selfScores?.[number];
+ if(manual!==undefined)return manual;
+ const answer=active.answers?.[number];
+ if(question.optionScores)return Object.hasOwn(question.optionScores,answer)?question.optionScores[answer]:0;
+ if(autoScored(question))return automaticallyCorrect(question,answer)?points:0;
+ return answer?.trim()?undefined:0;
+}
+function renderQuestionGrade(){
+ const host=el('questionGrade');
+ const question=selected?.questions?.find(q=>String(q.number)===el('number').value);
+ host.hidden=!active?.ended||!question?.points||!selected.scored;
+ host.replaceChildren();
+ if(host.hidden)return;
+ const label=document.createElement('label');
+ label.textContent='改分（满分 '+question.points+'）';
+ const input=document.createElement('input');
+ input.type='number';input.min='0';input.max=question.points;input.step='any';
+ input.value=active.selfScores?.[question.number]??'';
+ label.append(input);
+ const status=document.createElement('p');
+ const update=()=>{const score=questionScore(question);status.textContent=score===undefined?'待自评':score+' / '+question.points+' 分';};
+ const save=()=>{
+  const current=read(selected);
+  if(!current?.ended||!input.reportValidity())return;
+  const selfScores={...current.selfScores};
+  if(input.value==='')delete selfScores[question.number];
+  else selfScores[question.number]=input.valueAsNumber;
+  if(write({...current,selfScores})){update();renderScore();}
+ };
+ const reset=document.createElement('button');
+ reset.type='button';reset.textContent='恢复默认评分';
+ reset.onclick=()=>{input.value='';save();};
+ input.onchange=save;
+ host.append(status,label,reset);update();
+}
+let syncTimer, journalFrame, syncTimeout, syncQueued=false;
+const syncType='math-exam-journal-v1';
+function queueJournalSync(){
+ clearTimeout(syncTimer);
+ syncTimer=setTimeout(syncJournal,250);
+}
+function syncJournal(){
+ if(journalFrame){syncQueued=true;return;}
+ const updates=[];
+ for(const paper of papers){
+  const record=read(paper);
+  if(!record?.ended)continue;
+  for(const question of paper.questions||[]){
+   const number=String(question.number),answer=record.answers?.[number]||'';
+   const points=question.points||1;
+   const score=record.selfScores?.[number]??(!answer.trim()?0:question.optionScores?(question.optionScores[answer]??0):autoScored(question)?(automaticallyCorrect(question,answer)?points:0):undefined);
+   if(score===undefined)continue;
+   const wrong=score<points;
+   updates.push({id:'ENGLISH-EXAM-'+encodeURIComponent(paper.storageKey||paper.pdf)+'-'+number,
+    at:new Date(record.ended).toISOString(),stamp:record.savedAt||record.ended,wrong,answer,score,points,
+    number,title:paper.title,source:paper.title,stem:question.stem||question.prompt||'请对照原卷',options:question.options||{},
+    type:question.type||'其他',reference:question.acceptedAnswers?.join(' / ')||'',choice:question.correctOption||'',
+    analysis:question.explanation||question.analysis||''});
+  }
+ }
+ if(!updates.length)return;
+ const token=crypto.randomUUID();
+ journalFrame=document.createElement('iframe');journalFrame.hidden=true;
+ journalFrame.src='../index.html?mathExamSync='+encodeURIComponent(token);
+ const frame=journalFrame;
+ const receive=e=>{
+  if(e.source!==frame.contentWindow||e.data?.type!==syncType||e.data.token!==token)return;
+  if(e.data.action==='ready')frame.contentWindow.postMessage({type:syncType,token,action:'merge',updates},location.protocol==='file:'?'*':location.origin);
+  if(e.data.action==='saved')finishSync(e.data.ok);
+ };
+ function finishSync(ok){
+  clearTimeout(syncTimeout);window.removeEventListener('message',receive);frame.remove();journalFrame=null;
+  const label=el('journalSyncStatus');
+  label.textContent=ok?'错题已同步到个人学习册':'此次未同步，重新打开英语套卷可重试';
+  if(syncQueued){syncQueued=false;queueJournalSync();}
+ }
+ el('journalSyncStatus').textContent='正在同步错题到个人学习册…';
+ window.addEventListener('message',receive);
+ syncTimeout=setTimeout(()=>finishSync(false),35000);
+ document.body.append(frame);
+}
 function renderScore(){
  const summary=el('scoreSummary');
  summary.hidden=!selected.scored;
@@ -99,10 +264,7 @@ function renderScore(){
   const {number,points}=question;
   if(!points)continue;
   total+=points;
-  const answer=active.answers?.[number];
-  const score=question.optionScores ? (Object.hasOwn(question.optionScores,answer)?question.optionScores[answer]:0)
-   : autoScored(question) ? (automaticallyCorrect(question,answer)?points:0)
-   : answer?.trim() ? active.selfScores?.[number] : 0;
+  const score=questionScore(question);
   if(score===undefined){pending++;continue;}
   graded++;
   maximum+=points;
@@ -156,28 +318,14 @@ function renderSolutions(){
    const original=document.createElement('p');
    original.textContent='你的作答 · '+response;
    block.append(original);
-   if(question.points&&!autoScored(question)){
-    const label=document.createElement('label');
-    label.textContent='自评得分（满分 '+question.points+'） ';
-    const score=document.createElement('input');
-    score.type='number';score.min=0;score.max=question.points;score.step='any';
-    score.value=active.selfScores?.[item.number]??'';
-    score.onchange=()=>{
-     const current=read(selected);
-     if(!current?.ended||!score.reportValidity())return;
-     const selfScores={...current.selfScores};
-     if(score.value==='')delete selfScores[item.number];
-     else selfScores[item.number]=score.valueAsNumber;
-     if(write({...current,selfScores}))renderScore();
-    };
-    label.append(score);block.append(label);
-   }
+
   }
   host.append(block);
  }
  if(selected.structured)typeset(host);
 }
 function syncQuestionAnswer(){
+ renderQuestionGrade();
  const structured=!!selected?.structured;
  const options=el('questionBody').querySelectorAll('input[type=radio]');
  el('answer').closest('label').hidden=structured&&!!options.length;
@@ -527,7 +675,12 @@ el('start').onclick=()=>{
  if(!selected.practice)return;
  const old=read(selected);
  if(old){active=old;showState();return;}
- if(write({deadline:Number.MAX_SAFE_INTEGER,answers:{}}))showState();
+ if(write({deadline:selected.series==='英语基础练习'?Number.MAX_SAFE_INTEGER:Date.now()+minutes(selected)*60000,answers:{}}))showState();
+};
+el('clearExam').onclick=()=>{
+ if(!selected||!read(selected)||!confirm('清除本卷作答、得分和标记？清除后可以从第 1 题重做。'))return;
+ const paper=selected;
+ if(write({cleared:true}))openPaper(paper);
 };
 el('finish').onclick=()=>{
  if(!active||active.ended||!confirm('现在交卷并查看答案？'))return;
@@ -548,7 +701,7 @@ window.addEventListener('storage',event=>{
  if(!selected||event.key!==key(selected))return;
  const next=read(selected);
  if(next){active=next;showState();}
+ else if(readRecord(selected)?.cleared)openPaper(selected);
 });
 setInterval(updateClock,250);
-renderCatalog();
-
+Promise.race([openBackup(),new Promise(resolve=>setTimeout(resolve,1200))]).finally(()=>{renderCatalog();queueJournalSync();});

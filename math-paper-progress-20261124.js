@@ -1,0 +1,1 @@
+window.MathPaperProgress = Object.freeze({});

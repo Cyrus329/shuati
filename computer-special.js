@@ -1,13 +1,84 @@
 'use strict';
 (()=>{
-const D=window.COMPUTER_SPECIAL_DATA,C=window.ComputerClozeCore,$=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let api,chapter=0,selected='',shown=new Set(),lastRendered='',onlyWeak=false,wholeChapter=true;
+const storedData=window.COMPUTER_SPECIAL_DATA;
+function originalBlocks(blocks){
+ return blocks?.flatMap((block,index)=>{
+  const change=block.r300Change;
+  if(!change)return [block];
+  if((change.type==='removed'&&blocks[index-1]?.r300Change?.type==='revised')||change.type==='added'||change.type==='evidence')return [];
+  if(!change.prior&&!change.priorRuns?.length)return [];
+  const {r300Change,...original}=block;
+  return [{...original,runs:change.priorRuns?.length?change.priorRuns:[{text:change.prior}]}];
+ });
+}
+function currentChapterSections(chapter) {
+ return chapter.sections.map(section=>{
+  const isFirstChapter=Number(chapter.number)===1;
+  if(!isFirstChapter)return {...section,parts:section.parts.map(part=>({...part,blocks:originalBlocks(part.blocks)}))};
+  const numbers=new Map();
+  const parts=section.parts.map(part=>({...part,blocks:part.blocks
+   ?.filter(block=>block.r300Change?.type!=='removed')
+   .map(({r300Change,...block})=>({...block,runs:block.runs?.map(run=>{
+    if(!run.blank)return run;
+    if(!numbers.has(run.blank))numbers.set(run.blank,numbers.size+1);
+    return {...run,number:numbers.get(run.blank)};
+   })}))}));
+  for(const part of parts)part.blanks=part.blanks?.filter(blank=>numbers.has(blank.id))
+   .map(blank=>({...blank,number:numbers.get(blank.id)})).sort((a,b)=>a.number-b.number);
+  return {...section,parts};
+ });
+}
+const D={...storedData,chapters:storedData.chapters.map(chapter=>({...chapter,sections:currentChapterSections(chapter)}))},C=window.ComputerClozeCore,$=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let api,chapter=0,selected='',shown=new Set(),lastRendered='',onlyWeak=false,wholeChapter=false,compareOriginal=false;
 const sections=()=>D.chapters.flatMap(c=>c.sections),sectionById=id=>sections().find(s=>s.id===id)||{parts:[]};
 function state(){return api.get()||{records:{}};}
 function entry(id){return C.record(sectionById(id),state().records?.[id]||{});}
 async function update(id,patch){const s=structuredClone(state());s.records=s.records||{};s.records[id]={...entry(id),...patch,at:new Date().toISOString()};s.selected=id;const ok=await api.save(s);if($('computerSave'))$('computerSave').textContent=ok?'学习记录已保存':'保存失败，请重试或导出整站备份';return ok;}
 function merge(a={},b={}){const out={...a,records:{...(a.records||{})}};if(!out.selected&&b.selected)out.selected=b.selected;for(const[id,item]of Object.entries(b.records||{}))out.records[id]=C.mergeRecord(sectionById(id),out.records[id]||{},item);return out;}
-const chapterWeak=ch=>ch.sections.reduce((total,s)=>total+C.weakCount(s,entry(s.id)),0);
+function visibleWeak(section, record){
+ const marked=C.weakIds(section,record);
+ if(!marked.size)return marked;
+ const chapterData=D.chapters.find(chapter=>chapter.sections.includes(section));
+ const html=section.parts.map(part=>renderPart(chapterData,part,marked,section.id,false)).join('');
+ const visible=new Set([...html.matchAll(/data-computer-weak="([^"]+)"/g)].map(match=>match[1]));
+ return new Set([...marked].filter(id=>visible.has(id)));
+}
+function reviewStatus(section){
+ const record=entry(section.id);
+ const weak=visibleWeak(section,record).size;
+ return {record,weak,complete:!!record.reviewed?.value&&weak===0};
+}
+const chapterOneBooks={
+ gong7:['龚沛曾、杨志强',7,'../R301_2027计算机完整红字版.pdf'],
+ gong8:['龚沛曾、杨志强',8,'../R301_2027计算机完整红字版.pdf'],
+ wang7:['王移芝等',7,'../R301_2027计算机完整红字版.pdf']
+};
+const chapterOneCaseSources={
+ '01-1':['gong8','同文片段','3、4',791,'第 4 页'],
+ '02-1':['gong8','同文片段','5',792,'第 5 页'],
+ '03-1':['gong8','同文片段','2',1213,'第 2 页'],
+ '04-1':['gong7','摘编片段','5–6',285,'第 5 页'],
+ '05-1':['wang7','摘编片段','8、9',2300,'第 8 页'],
+ '06-1':['gong8','同文片段','6–8',793,'第 6 页'],
+ '07-1':['gong7','摘编片段','8–11',291,'第 8 页'],
+ '08-1':['gong8','同文片段','6、8',793,'第 6 页'],
+ '09-1':['gong7','摘编片段','18',296,'第 18 页'],
+ '09-2':['gong7','摘编片段','19',297,'第 19 页'],
+ '09-3':['gong7','摘编片段','19',297,'第 19 页'],
+ '09-4':['gong7','摘编片段','20–22',777,'第 21 页'],
+ '09-5':['gong7','摘编片段','20、22–24',298,'第 22 页'],
+ '09-6':['wang7','摘编片段','172–175',2340,'第 172–173 页'],
+ '10-1':['wang7','摘编片段','4',2299,'第 4 页']
+};
+const r300Changes={evidence:'补证',added:'＋ 新增',revised:'↺ 修改',removed:'− 删减'};
+const completeBadge='<span class="computer-complete-badge">✓ 已完成</span>';
+function chapterButton(ch,i){
+ const statuses=ch.sections.map(reviewStatus);
+ const trace=ch.r300ChapterMerge?'<span class="computer-r300-chapter">已更新</span>':'';
+ const weak=statuses.reduce((total,status)=>total+status.weak,0);
+ const complete=statuses.length>0&&statuses.every(status=>status.complete);
+ return `<div class="computer-chapter-group"><button type="button" class="btn ${i===chapter?'primary':'neutral'} ${complete?'computer-completed':''}" data-computer-chapter="${i}">${esc(ch.displayLabel||`第${ch.number}章`)} · ${esc(ch.title)}${complete?completeBadge:''}${trace}</button>${weak?`<button type="button" class="mini-link computer-chapter-weak" data-computer-chapter-weak="${i}">本章不会 · ${weak} 空</button>`:''}</div>`;
+}
 function comparisonTable(caption,headers,rows,rowHeaders=false){
  return `<div class="computer-table-scroll" tabindex="0" role="region" aria-label="${esc(caption)}"><table class="computer-base-table"><caption>${esc(caption)}</caption><thead><tr>${headers.map(label=>`<th scope="col">${esc(label)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map((cell,i)=>i===0&&rowHeaders?`<th scope="row">${cell}</th>`:`<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
@@ -38,13 +109,19 @@ function displayBlocks(part,guide){
   const previous=blocks.at(-1),tail=previous?.runs.at(-1)?.text?.trimEnd();
   const shortContinuation=/^[\p{Script=Han}]{1,3}[；，。！？]\s*$/u.test(first);
   const continuedHeading=previous?.kind==='subheading'&&tail&&!/[。！？；：:]$/.test(tail)&&!/^\s*(?:[（(]\d|\d+[、.．]|[①-⑩]|[-•·])/.test(first);
-  if(previous&&block.kind==='paragraph'&&(continuedHeading||shortContinuation)&&previous?.kind!=='formula'&&previous?.kind!=='case'){
+  if(previous&&!previous.r300Change&&!block.r300Change&&block.kind==='paragraph'&&(continuedHeading||shortContinuation)&&previous?.kind!=='formula'&&previous?.kind!=='case'){
    blocks[blocks.length-1]={...previous,runs:[...previous.runs,...block.runs]};
   }else blocks.push(block);
  }
  return blocks;
 }
 const inlineFigures = {
+ "computer-ch8-57:4": {"title":"模拟声音数字化过程","path":"computer-special/figures/ch8-p04-audio.png","anchor":"其过程如下图"},
+ "computer-ch10-71:2": {"title":"Word 2010 窗口界面","path":"computer-special/figures/ch10-p02-word.png","anchor":"窗口界面各项说明如下"},
+ "computer-ch10-74:7": {"title":"Word 插入表格","path":"computer-special/figures/ch10-p07-table.png","anchor":"表格.*如下图所示"},
+ "computer-ch10-75:10": {"title":"Word 邮件合并","path":"computer-special/figures/ch10-p10-mail.png","anchor":"选择收件人"},
+ "computer-ch12-80:2": {"title":"Excel 工作界面","path":"computer-special/figures/ch12-p02-excel.png","anchor":"案例1"},
+
  "computer-ch4-37:16": {
   "anchor": "如下图所示",
   "title": "案例 2 · 剪贴板操作流程",
@@ -152,8 +229,44 @@ function figureClozeHTML(exercise,figure,source,runHTML){
  </figure>`;
 }
 
-function partHTML(part,weak,guide,figure,source){
- const runHTML=run=>{if(!run.blank)return C.html(run.text);const open=shown.has(run.blank),marked=weak.has(run.blank),label='第'+run.number+'空'+(open?'，点击收起答案':'，点击查看答案');return `<span class="computer-blank-unit"><button type="button" class="computer-blank ${open?'is-revealed':''}" data-computer-blank="${run.blank}" aria-label="${label}" aria-expanded="${open}" style="--blank-width:${Math.min(12,Math.max(2.8,run.text.length*.75+1.6))}em"><span class="blank-number">${String(run.number).padStart(2,'0')}</span><span class="blank-value">${open?C.html(run.text):'____'}</span></button><button type="button" class="computer-weak-toggle ${marked?'is-weak':''}" data-computer-weak="${run.blank}" aria-label="${marked?'取消':'标记'}第${run.number}空不太会" aria-pressed="${marked}" title="${marked?'取消不太会标记':'标记不太会'}"><span aria-hidden="true">${marked?'⚑':'⚐'}</span></button></span>`;};
+function accessTable(part,blocks){
+ const cells=blocks.flatMap(block=>block.runs);
+ const blank=n=>[cells.find(run=>run.blank==='computer-new-13-87-blank-'+n)];
+ const text=value=>[{text:value}];
+ const field=(n,english,length,usage)=>[[...blank(n),...text('（'+english+'）')],text(length),text(usage)];
+ if(part.page===8&&cells.some(run=>run.blank==='computer-new-13-87-blank-12')){
+  const headers=['数据类型','字段长度','说明'];
+  const start=blocks.findIndex(block=>block.runs.map(r=>r.text).join('').trim()===headers[0]);
+  if(start<0)return null;
+  const rows=[
+   field(12,'Text','1～255 个字符','存储文本'),
+   field(13,'Memo','不定长，最多 6.4 万个字符','存储较长的文本'),
+   field(14,'Number','字节：1 字节；整型：2 字节；单精度：4 字节；双精度：8 字节','存储数值'),
+   field(15,'Date/Time','系统固定 8 字节','存储日期和时间'),
+   field(16,'Currency','系统固定 8 字节','存储货币值'),
+   field(17,'AutoNumber','系统固定 4 字节','存储自动编号'),
+   field(18,'Yes/No','系统固定 1 位（bit）','存储逻辑型数据'),
+   field(19,'OLE Object','不定长，最多 1 GB','存储图像、声音等')
+  ];
+  return {start,end:start+7,headers,rows,caption:'Access 字段类型'};
+ }
+ if(part.page===10&&cells.some(run=>run.blank==='computer-new-13-87-blank-50')){
+  const headers=['类型','运算符'];
+  const start=blocks.findIndex(block=>block.runs.map(r=>r.text).join('').trim()===headers[0]);
+  if(start<0)return null;
+  const rows=[
+   [text('算术运算符'),[...text('+（加）、-（减）、*（乘）、/（除）、'),...blank(50),...text('（整除）、'),...blank(51),...text('（求余）、^（乘方）')]],
+   [text('字符运算符'),[...blank(52),...text('（字符串连接）')]],
+   [text('关系运算符'),text('<、>、=、<>、<=、>=、between、like')],
+   [text('逻辑运算符'),[...blank(53),...text('（逻辑非）、and（逻辑与）、'),...blank(54),...text('（逻辑或）')]]
+  ];
+  return {start,end:start+3,headers,rows,caption:'Access 常用运算符'};
+ }
+ return null;
+}
+
+function partHTML(part,weak,guide,figure,source,onlyWeak){
+ const runHTML=run=>{if(!run.blank)return C.html(run.text);const open=shown.has(run.blank),marked=weak.has(run.blank),label='第'+run.number+'空'+(open?'，答案已显示':'，点击查看答案');return `<span class="computer-blank-unit"><button type="button" class="computer-blank ${open?'is-revealed':''}" data-computer-blank="${run.blank}" aria-label="${label}" aria-expanded="${open}" style="--blank-width:${Math.min(12,Math.max(2.8,run.text.length*.75+1.6))}em"><span class="blank-number">${String(run.number).padStart(2,'0')}</span><span class="blank-value"><span class="blank-answer" aria-hidden="${!open}">${C.html(run.text)}</span></span></button><button type="button" class="computer-weak-toggle ${marked?'is-weak':''}" data-computer-weak="${run.blank}" aria-label="${marked?'取消':'标记'}第${run.number}空不太会" aria-pressed="${marked}" title="${marked?'取消不太会标记':'标记不太会'}"><span aria-hidden="true">${marked?'⚑':'⚐'}</span></button></span>`;};
  const blocks=displayBlocks(part,guide);
  const exercise=blocks.find(block=>block.kind==='figure-cloze');
  const visible=(...group)=>!onlyWeak||group.some(block=>block.runs.some(run=>run.blank&&weak.has(run.blank)));
@@ -167,10 +280,17 @@ function partHTML(part,weak,guide,figure,source){
  const markedContext = figure?.showWithMarkedContext && anchor >= 0 && visible(blocks[anchor]);
  const figureMarkup = exercise
   ? visible(exercise) && (figureClozeHTML(exercise,figure,source,runHTML)
-    +(!onlyWeak?'<details class="computer-inline-answer"><summary>对照原图答案</summary>'+inlineFigureHTML(figure,source)+'</details>':''))
+    +(figure?'<details class="computer-inline-answer"><summary>对照原图答案</summary>'+inlineFigureHTML(figure,source,true)+'</details>':''))
   : inlineFigureHTML(figure, source, markedContext);
+ const access=accessTable(part,blocks);
  const paragraphs = blocks.map((b,index)=>{
+  if(access&&index>=access.start&&index<=access.end){
+   if(index!==access.start)return '';
+   const rows=access.rows.filter(row=>!onlyWeak||row.flat().some(run=>run.blank&&weak.has(run.blank)));
+   return rows.length?comparisonTable(access.caption,access.headers,rows.map(row=>row.map(cell=>cell.map(runHTML).join(''))))+'<p class="cloze-paragraph">说明：</p>':'';
+  }
   if(b===exercise)return '';
+  if(b.kind==='restored-table'){if(!visible(b))return '';const rows=b.cells.map(row=>row.map(cell=>cell.map(runHTML).join('')));return comparisonTable(b.caption,b.headers,rows);}
   if(conversion>=0&&index>=conversion-2&&index<=conversion){
    if(index!==conversion||!visible(b))return '';
    const digits=new Map();
@@ -214,10 +334,37 @@ function partHTML(part,weak,guide,figure,source){
   if(!visible(b))return '';
   const proseFormula=b.kind==='formula'&&b.runs[0]?.text?.startsWith('数 。 例 如');
   const html=proseFormula?b.runs.map(run=>run.blank?runHTML(run):C.html(run.text.replace(/(?<=[\p{Script=Han}，。]) (?=[\p{Script=Han}，。])/gu,''))).join(''):b.runs.map(runHTML).join('');
+  if(b.r300Change){
+   const {type,pages,prior,priorRuns,sources,context}=b.r300Change;
+   if(!html&&!prior)return '';
+   const links=sources
+     ? sources.map(({label,url})=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${C.html(label)}</a>`).join('')
+     : pages.map(page=>`<a href="computer-2027/R300.pdf#page=${page}" target="_blank" rel="noopener">新版讲义第 ${page} 页</a>`).join('');
+   const next=blocks[index+1]?.r300Change;
+   const deletion=type==='revised'&&next?.type==='removed'&&next.prior?next:null;
+   if(type==='removed'&&blocks[index-1]?.r300Change?.type==='revised')return '';
+   const toggle=(label,key,extra='')=>`<button type="button" class="computer-r300-badge ${extra}" data-computer-compare="${key}" aria-expanded="false">${label}</button>`;
+   const panel=(change,key,label)=>`<div class="computer-r300-compare" hidden data-computer-panel="${key}"><small>${label} · 原讲义第 ${part.page} 页</small><p class="computer-r300-prior">${change.priorRuns?change.priorRuns.map(runHTML).join(''):C.html(change.prior)}</p></div>`;
+   const badge=prior?toggle(r300Changes[type],'prior'):`<strong class="computer-r300-badge">${r300Changes[type]}</strong>`;
+   const original=prior?panel(b.r300Change,'prior',type==='removed'?'原位置删去的内容':'修改前原文'):'';
+   const deletedToggle=deletion?toggle(r300Changes.removed,'deleted','computer-r300-deleted-toggle'):'';
+   const deletedPanel=deletion?panel(deletion,'deleted','本处删去的原文'):'';
+   return `<div class="computer-r300-change" data-r300-change="${type}"><div class="computer-r300-meta"><span class="computer-r300-sources">${links}</span></div>${context?`<div class="computer-annotation-context">对应正文 · ${C.html(context)}</div>`: ''}${html?`<p class="cloze-paragraph">${html}</p>`:''}</div>`;
+  }
+  if(b.kind==='source-page'&&b.caption)return `<figure class="computer-inline-figure" style="width:min(100%,${Number(b.width)||520}px);box-sizing:border-box;margin:1rem auto;text-align:center;padding:.65rem"><img src="${esc(b.image)}" loading="lazy" alt="${esc(b.caption)}" style="display:block;margin:auto;max-width:100%;height:auto"><figcaption style="margin-top:.45rem;font-size:.875rem;line-height:1.4">${esc(b.caption)}</figcaption></figure>`;
+  if(b.kind==='source-page')return `<figure class="computer-inline-figure"><img src="${esc(b.image||b.runs[0].text)}" loading="lazy" alt="${esc(b.image?b.runs[0].text:"讲义原页")}" style="max-width:100%;height:auto"></figure>`;
   if(b.kind==='guide-heading')return `<h4 class="computer-guide-heading">${html}</h4>`;
   if(b.kind==='guide-point')return `<h5 class="computer-guide-point">${html}</h5>`;
   if(b.kind==='guide-bullet')return `<p class="computer-guide-bullet">${html}</p>`;
-  if(b.kind==='case')return `<h4 class="cloze-case">${html}</h4>`;
+  if(b.kind==='case'){
+   const caseNumber=b.runs.map(run=>run.text).join('').match(/^案例\s*(\d+)$/)?.[1];
+   const sectionNumber=source?.sectionId?.match(/^computer-ch1-(\d+)$/)?.[1];
+   const entry=chapterOneCaseSources[sectionNumber+'-'+caseNumber];
+   if(!entry)return `<h4 class="cloze-case">${html}</h4>`;
+   const [book,kind,pages,target,linkedPage]=entry;
+   const [author,edition,pdf]=chapterOneBooks[book];
+   return `<div class="computer-case-heading"><h4 class="cloze-case">${html}</h4><div class="computer-case-provenance"><span class="computer-case-source-badge">考纲教材</span><strong>${author}《大学计算机》（第 ${edition} 版）</strong><span class="computer-case-source-location">${kind} · 印刷第 ${pages} 页</span><a href="${esc(pdf)}#page=${target}" target="_blank" rel="noopener">查看原页（${linkedPage}）↗</a></div></div>`;
+  }
   if(b.kind==='subheading'){
    const comma=b.runs.findIndex(run=>!run.blank&&run.text.includes('，'));
    if(comma>=0){
@@ -234,13 +381,20 @@ function partHTML(part,weak,guide,figure,source){
  if (figureMarkup) paragraphs.splice(anchor + 1, 0, figureMarkup);
  return paragraphs.join('');
 }
-function renderPart(chapterData,p,weak,sectionId){
+function renderPart(chapterData,p,weak,sectionId,filter=onlyWeak){
  const section = chapterData.sections.find(item => item.id === sectionId);
  const source = {
+  sectionId,
   label: `第${chapterData.number}章 ${chapterData.title} · ${section.number} ${section.title} · 原 PDF 第 ${p.page} 页`,
   url: chapterData.pdf + '#page=' + p.page
  };
- return `<section class="computer-page-part" data-computer-page="${p.page}"><div class="computer-source-line"><span>原 PDF 第 ${p.page} 页</span><a href="${chapterData.pdf}#page=${p.page}" target="_blank" rel="noopener">对照原页 ↗</a></div><div class="computer-text">${partHTML(p,weak,sectionId.endsWith('-intro'),inlineFigures[sectionId+':'+p.page],source)}</div><details class="computer-original"><summary>查看原页图片 · 公式、表格与图示</summary><img src="${p.image}" loading="lazy" alt="第${chapterData.number}章原 PDF 第${p.page}页"></details></section>`;}
+ const html=partHTML(p,weak,sectionId.endsWith('-intro'),inlineFigures[sectionId+':'+p.page],source,filter);
+ return html?`<div class="computer-page-part computer-reading-flow" data-computer-page="${p.page}"><div class="computer-text">${html}</div></div>`:'';}
+function renderSources(chapterData,parts){
+ const pages=[...new Map(parts.map(part=>[part.page,part])).values()];
+ if(!pages.length)return '';
+ return `<details class="computer-original computer-source-archive"><summary>查看讲义原图</summary>${pages.map(part=>`<details><summary>原 PDF 第 ${part.page} 页</summary><a href="${chapterData.pdf}#page=${part.page}" target="_blank" rel="noopener"><img src="${part.image}" loading="lazy" alt="原 PDF 第 ${part.page} 页"></a></details>`).join('')}</details>`;
+}
 function reviewButton(section){
  const marked=entry(section.id).reviewed?.value===true;
  return `<button type="button" class="study-stamp computer-reviewed" data-computer-reviewed="${section.id}" aria-pressed="${marked}"><i aria-hidden="true">▣</i><span><strong>${marked?'已复习完':'标记已复习完'}</strong><small>${marked?'本节已盖章 · 点此取消':'复习完本节后点一下'}</small></span></button>`;
@@ -276,12 +430,37 @@ function speechPages(section,options={},correction=''){
   return {page:part.page,text:C.text({...section,parts:[part]},shown,options)+tail,segments};
  });
 }
+function bindAnswers(host,showId,hideId){
+ const buttons=[...host.querySelectorAll('[data-computer-blank]')];
+ function setAnswer(button,open){
+  const id=button.dataset.computerBlank;
+  if(open)shown.add(id);else shown.delete(id);
+  button.closest('.computer-figure-cloze')?.querySelectorAll('[data-computer-figure-mirror]').forEach(mask=>{
+   if(mask.dataset.computerFigureMirror===id)mask.hidden=open;
+  });
+  button.classList.toggle('is-revealed',open);
+  button.setAttribute('aria-expanded',String(open));
+  button.setAttribute('aria-label','第'+button.querySelector('.blank-number').textContent+'空，'+(open?'答案已显示':'点击查看答案'));
+  button.querySelector('.blank-answer').setAttribute('aria-hidden',String(!open));
+ }
+ buttons.forEach(button=>button.onclick=()=>{
+  const id=button.dataset.computerBlank;
+  const open=!shown.has(id);
+  buttons.filter(candidate=>candidate.dataset.computerBlank===id).forEach(candidate=>setAnswer(candidate,open));
+  if(open)window.ComputerSpeech.selectBlank(id);
+  else window.ComputerSpeech.refreshText();
+ });
+ const setAll=open=>{buttons.forEach(button=>setAnswer(button,open));window.ComputerSpeech.refreshText();};
+ if($(showId))$(showId).onclick=()=>setAll(true);
+ if($(hideId))$(hideId).onclick=()=>setAll(false);
+ return buttons;
+}
 function renderChapter(ch) {
  const host=$('computerSpecialView');
  const paper=host.querySelector('.computer-paper');
- paper.innerHTML=`<div class="computer-section-title"><span>第${ch.number}章 · 整章阅读</span><h3>${esc(ch.title)}</h3><p>${ch.sections.length} 节连续显示 · 点编号看答案，点旗标标记“不太会”。</p></div><div class="computer-cloze-toolbar" role="group" aria-label="整章答案"><div><button type="button" class="btn neutral" id="computerChapterShowAll">显示全章答案</button><button type="button" class="mini-link" id="computerChapterHideAll">遮住全章答案</button></div></div><div id="computerChapterSpeech"></div>
- ${ch.sections.map(section=>{const e=entry(section.id),weak=C.weakIds(section,e);return `<section class="computer-chapter-unit ${e.reviewed?.value?'is-reviewed':''}" id="computer-unit-${section.id}" data-computer-unit="${section.id}"><header><h4>${esc(section.number)} · ${esc(section.title)}</h4><div class="computer-unit-actions">${reviewButton(section)}<button type="button" class="mini-link" data-computer-detail="${section.id}">本节朗读与笔记 →</button></div></header>
- ${section.parts.map(part=>renderPart(ch,part,weak,section.id)).join('')}</section>`;}).join('')}`;
+ paper.innerHTML=`<div class="computer-section-title"><span>${esc(ch.displayLabel||`第${ch.number}章`)} · 整章阅读</span><h3>${esc(ch.title)}${ch.sections.every(section=>reviewStatus(section).complete)?completeBadge:''}</h3><p>${ch.sections.length} 节连续显示 · 点编号看答案，点旗标标记“不太会”。</p></div><div class="computer-cloze-toolbar" role="group" aria-label="整章答案"><div><button type="button" class="btn neutral" id="computerChapterShowAll">显示全章答案</button><button type="button" class="mini-link" id="computerChapterHideAll">遮住全章答案</button></div></div><div id="computerChapterSpeech"></div>
+ ${ch.sections.map(section=>{const e=entry(section.id),weak=visibleWeak(section,e);return `<section class="computer-chapter-unit ${e.reviewed?.value?'is-reviewed':''}" id="computer-unit-${section.id}" data-computer-unit="${section.id}"><header><h4>${esc(section.number)} · ${esc(section.title)}${e.reviewed?.value&&!weak.size?completeBadge:''}</h4><div class="computer-unit-actions">${reviewButton(section)}<button type="button" class="mini-link" data-computer-detail="${section.id}">本节朗读与笔记 →</button></div></header>
+ ${section.parts.map(part=>renderPart(ch,part,weak,section.id)).join('')}</section>`;}).join('')}${renderSources(ch,ch.sections.flatMap(section=>section.parts))}`;
  window.ComputerSpeech.attachChapter(ch.number,ch.sections.map(section=>{
   return {
    id:section.id,
@@ -293,42 +472,36 @@ function renderChapter(ch) {
  bindReviewButtons(host);
  host.querySelectorAll('[data-computer-section]').forEach(button=>button.onclick=()=>$(`computer-unit-${button.dataset.computerSection}`)?.scrollIntoView({block:'start'}));
  paper.querySelectorAll('[data-computer-detail]').forEach(button=>button.onclick=()=>{window.ComputerSpeech.cancel();wholeChapter=false;selected=button.dataset.computerDetail;render();window.scrollTo(0,0);});
- const chapterBlanks = new Map(ch.sections.flatMap(section=>C.blanks(section)).map(blank=>[blank.id,blank]));
- const answerButtons = paper.querySelectorAll('[data-computer-blank]');
- function setAnswer(button,open){
-  const id=button.dataset.computerBlank;
-  const run=chapterBlanks.get(id);
-  if(!run||shown.has(id)===open)return;
-  if(open)shown.add(id);else shown.delete(id);
-  button.closest('.computer-figure-cloze')?.querySelectorAll('[data-computer-figure-mirror]').forEach(mask=>{
-   if(mask.dataset.computerFigureMirror===id)mask.hidden=open;
-  });
-  button.classList.toggle('is-revealed',open);
-  button.setAttribute('aria-expanded',String(open));
-  button.setAttribute('aria-label','第'+button.querySelector('.blank-number').textContent+'空，'+(open?'点击收起答案':'点击查看答案'));
-  button.querySelector('.blank-value').innerHTML=open?C.html(run.answer??run.text):'____';
- }
- answerButtons.forEach(button=>button.onclick=()=>{setAnswer(button,!shown.has(button.dataset.computerBlank));window.ComputerSpeech.syncBlankPrompt();});
- $('computerChapterShowAll').onclick=()=>{answerButtons.forEach(button=>setAnswer(button,true));window.ComputerSpeech.syncBlankPrompt();};
- $('computerChapterHideAll').onclick=()=>answerButtons.forEach(button=>setAnswer(button,false));
+ const answerButtons=bindAnswers(paper,'computerChapterShowAll','computerChapterHideAll');
  $('computerChapterShowAll').disabled=$('computerChapterHideAll').disabled=!answerButtons.length;
  paper.querySelectorAll('[data-computer-weak]').forEach(button=>button.onclick=async()=>{
   const section=sectionById(button.closest('[data-computer-unit]').dataset.computerUnit),id=button.dataset.computerWeak;
   const record=entry(section.id),marked=!C.weakIds(section,record).has(id);
   button.disabled=true;
-  try { if(await update(section.id,{weakBlanks:C.markWeak(section,record,id,marked).weakBlanks})){render();host.querySelector('[data-computer-weak="'+id+'"]')?.focus({preventScroll:true});} }
+  try { if(await update(section.id,{weakBlanks:C.markWeak(section,record,id,marked).weakBlanks})){renderInPlace();host.querySelector('[data-computer-weak="'+id+'"]')?.focus({preventScroll:true});} }
   finally {button.disabled=false;}
  });
 }
-function render(){const all=sections();if(!selected)selected=state().selected||all.find(s=>C.blanks(s).length)?.id||all[0].id;if(!all.some(x=>x.id===selected))selected=all[0].id;if(lastRendered!==selected){shown=new Set();lastRendered=selected;}chapter=D.chapters.findIndex(c=>c.sections.some(s=>s.id===selected));const c=D.chapters[chapter],section=c.sections.find(x=>x.id===selected),e=entry(selected),blanks=C.blanks(section),weak=C.weakIds(section,e),nav=onlyWeak?c.sections.filter(s=>C.weakCount(s,entry(s.id))):c.sections,index=nav.findIndex(s=>s.id===selected),visibleParts=section.parts.filter(p=>!onlyWeak||C.blocks(p,{onlyWeak:true,weakIds:weak}).length);
+function renderInPlace(){const x=window.scrollX,y=window.scrollY;render();window.scrollTo(x,y);}
+function render(){const all=sections();if(!selected)selected=state().selected||all.find(s=>C.blanks(s).length)?.id||all[0].id;if(!all.some(x=>x.id===selected))selected=all[0].id;if(lastRendered!==selected){shown=new Set();lastRendered=selected;}chapter=D.chapters.findIndex(c=>c.sections.some(s=>s.id===selected));const c=D.chapters[chapter],section=c.sections.find(x=>x.id===selected),e=entry(selected),blanks=C.blanks(section),weak=visibleWeak(section,e),nav=onlyWeak?c.sections.filter(s=>visibleWeak(s,entry(s.id)).size):c.sections,index=nav.findIndex(s=>s.id===selected),visibleParts=section.parts.filter(p=>!onlyWeak||C.blocks(p,{onlyWeak:true,weakIds:weak}).length);
 const paper=visibleParts.length?visibleParts.map(p=>renderPart(c,p,weak,section.id)).join(''):'<div class="computer-weak-empty"><strong>本节没有标记“不太会”的空。</strong><p>取消“本节只看不会”，可继续查看完整内容。</p></div>';
-$('computerSpecialView').innerHTML=`<header class="computer-heading"><p class="eyebrow">COMPUTER STUDY</p><h2>计算机专项</h2><p>点击编号看答案 · 点旗标标记“不太会”，再集中复习</p></header><div class="computer-chapters">${D.chapters.map((ch,i)=>`<div class="computer-chapter-group"><button type="button" class="btn ${i===chapter?'primary':'neutral'}" data-computer-chapter="${i}">第${ch.number}章 · ${esc(ch.title)}</button><button type="button" class="mini-link computer-chapter-weak" data-computer-chapter-weak="${i}" ${chapterWeak(ch)?'':'disabled'}>本章不会 · ${chapterWeak(ch)} 空</button></div>`).join('')}</div><div class="computer-mode"><button type="button" class="btn neutral" id="computerMode">${wholeChapter?'切换单节精练':'查看整章知识点'}</button><span>${wholeChapter?'整章阅读':'单节精练'}</span></div><div class="computer-layout"><aside class="computer-index"><p>本章目录</p>${c.sections.map(s=>{const count=C.weakCount(s,entry(s.id));return `<button type="button" class="computer-section ${s.id===selected?'selected':''} ${entry(s.id).reviewed?.value?'is-reviewed':''}" data-computer-section="${s.id}"><span>${esc(s.number)}</span><strong>${esc(s.title)}</strong><small>${[entry(s.id).reviewed?.value?'✓ 已复习完':entry(s.id).read?'已读':'',count?'不会 '+count+' 空':''].filter(Boolean).join(' · ')}</small></button>`;}).join('')}<a href="${c.pdf}" target="_blank" rel="noopener">打开本章原 PDF ↗</a></aside><article class="computer-paper"><div class="computer-section-title"><span>第${c.number}章 / ${esc(section.number)}</span><h3>${esc(section.title)}</h3><p>来源：2026强化班讲义 · 原 PDF 第 ${[...new Set(section.parts.map(x=>x.page))].join('、')} 页</p></div>${reviewButton(section)}<div id="computerSpeechHost"></div>${D.errata.filter(x=>x.section===section.id).map(x=>`<aside class="computer-errata"><strong>原文核对 · ${esc(x.title)}</strong><p>${esc(x.text)}</p><a href="${x.url}" target="_blank" rel="noopener">核对标准依据 ↗</a></aside>`).join('')}<div class="computer-cloze-toolbar"><div><strong>${blanks.length?'本节 '+blanks.length+' 个空':'章节导读'}</strong><span>${blanks.length?'已看 '+shown.size+' 个 · 不太会 '+weak.size+' 个':'这一节没有填空，可直接阅读'}</span></div>${blanks.length?`<div><label class="computer-weak-filter"><input type="checkbox" id="computerOnlyWeak" ${onlyWeak?'checked':''}>本节只看不会</label><button type="button" class="btn neutral" id="computerShowAll" ${blanks.length?'':'disabled'}>显示本节答案</button><button type="button" class="mini-link" id="computerHideAll" ${blanks.length?'':'disabled'}>全部遮住</button></div>`:''}</div>${onlyWeak?'<p class="computer-filter-note">保留不会的空所在段落，方便结合上下文复习。标记不计错题次数，也不改变已读和听完记录。</p>':''}${paper}<label class="input-row"><span>本节笔记 · 自动保存</span><textarea id="computerNote" rows="3" placeholder="记下易混淆处或老师补充的内容"></textarea></label><div class="computer-bottom"><button class="btn neutral" id="computerPrev" ${index<=0?'disabled':''}>← ${onlyWeak?'上个不会小节':'上一节'}</button><button class="btn ${e.read?'neutral':'primary'}" id="computerRead">${e.read?'✓ 本节已读过':'标记本节已读过'}</button><button class="btn neutral" id="computerNext" ${index>=nav.length-1||!nav.length?'disabled':''}>${onlyWeak?'下个不会小节':'下一节'} →</button></div><p class="fine-note">已完整听完 ${e.plays.length} 次 · 已读过只作学习进度，不记为答题正确。</p><p id="computerSave" role="status">记录随整站备份一起保留。</p></article></div>`;
+$('computerSpecialView').innerHTML=`<header class="computer-heading"><p class="eyebrow">COMPUTER STUDY</p><h2>计算机专项</h2><p>点击编号看答案 · 点旗标标记“不太会”，再集中复习</p><a class="btn neutral" href="gong8-lecture/book-text/01.html" target="_blank" rel="noopener">龚8原书文字版</a><a class="btn neutral" href="pdf-map/index.html" target="_blank" rel="noopener">第一章 PDF 导图</a></header><div class="computer-chapters">${D.chapters.map(chapterButton).join('')}</div><div class="computer-mode"><button type="button" class="btn neutral" id="computerMode">${wholeChapter?'切换单节精练':'查看整章知识点'}</button><span>${wholeChapter?'整章阅读':'单节精练'}</span></div><div class="computer-layout"><aside class="computer-index"><p>本章目录</p>${c.sections.map(s=>{const {record,weak:count,complete}=reviewStatus(s);return `<button type="button" class="computer-section ${s.id===selected?'selected':''} ${complete?'computer-completed':record.reviewed?.value?'is-reviewed':''}" data-computer-section="${s.id}"><span>${esc(s.number)}</span><strong>${esc(s.title)}</strong><small>${complete?completeBadge:[record.reviewed?.value?'已复习完':record.read?'已读':'',count?'不会 '+count+' 空':''].filter(Boolean).join(' · ')}</small></button>`;}).join('')}<a href="${c.pdf}" target="_blank" rel="noopener">打开本章原 PDF ↗</a></aside><article class="computer-paper"><div class="computer-section-title"><span>${esc(c.displayLabel||`第${c.number}章`)} / ${esc(section.number)}</span><h3>${esc(section.title)}${e.reviewed?.value&&!weak.size?completeBadge:''}</h3></div>${reviewButton(section)}<div id="computerSpeechHost"></div>${D.errata.filter(x=>x.section===section.id).map(x=>`<aside class="computer-errata"><strong>原文核对 · ${esc(x.title)}</strong><p>${esc(x.text)}</p><a href="${x.url}" target="_blank" rel="noopener">核对标准依据 ↗</a></aside>`).join('')}<div class="computer-cloze-toolbar"><div><strong>${blanks.length?'本节 '+blanks.length+' 个空':'章节导读'}</strong><span>${blanks.length?'已看 '+shown.size+' 个 · 不太会 '+weak.size+' 个':'这一节没有填空，可直接阅读'}</span></div>${blanks.length?`<div><label class="computer-weak-filter"><input type="checkbox" id="computerOnlyWeak" ${onlyWeak?'checked':''}>本节只看不会</label><button type="button" class="btn neutral" id="computerShowAll" ${blanks.length?'':'disabled'}>显示本节答案</button><button type="button" class="mini-link" id="computerHideAll" ${blanks.length?'':'disabled'}>全部遮住</button></div>`:''}</div>${onlyWeak?'<p class="computer-filter-note">保留不会的空所在段落，方便结合上下文复习。标记不计错题次数，也不改变已读和听完记录。</p>':''}${paper}${renderSources(c,visibleParts)}<label class="input-row"><span>本节笔记 · 自动保存</span><textarea id="computerNote" rows="3" placeholder="记下易混淆处或老师补充的内容"></textarea></label><div class="computer-bottom"><button class="btn neutral" id="computerPrev" ${index<=0?'disabled':''}>← ${onlyWeak?'上个不会小节':'上一节'}</button><button class="btn ${e.read?'neutral':'primary'}" id="computerRead">${e.read?'✓ 本节已读过':'标记本节已读过'}</button><button class="btn neutral" id="computerNext" ${index>=nav.length-1||!nav.length?'disabled':''}>${onlyWeak?'下个不会小节':'下一节'} →</button></div><p class="fine-note">已完整听完 ${e.plays.length} 次 · 已读过只作学习进度，不记为答题正确。</p><p id="computerSave" role="status">记录随整站备份一起保留。</p></article></div>`;
 $('computerMode').onclick=()=>{window.ComputerSpeech.cancel();wholeChapter=!wholeChapter;onlyWeak=false;render();};
 async function choose(id){if(!id)return;window.ComputerSpeech.cancel();selected=id;const saved=update(id,{});render();window.scrollTo({top:0,behavior:'auto'});return saved;}
-document.querySelectorAll('[data-computer-chapter]').forEach(b=>b.onclick=()=>{onlyWeak=false;return choose(D.chapters[Number(b.dataset.computerChapter)].sections[0].id);});document.querySelectorAll('[data-computer-chapter-weak]').forEach(b=>b.onclick=()=>{const ch=D.chapters[Number(b.dataset.computerChapterWeak)],next=ch.sections.find(s=>C.weakCount(s,entry(s.id)));if(next){wholeChapter=false;onlyWeak=true;return choose(next.id);}});document.querySelectorAll('[data-computer-section]').forEach(b=>b.onclick=()=>choose(b.dataset.computerSection));$('computerPrev').onclick=()=>choose(nav[index-1]?.id);$('computerNext').onclick=()=>choose(nav[index+1]?.id);$('computerRead').onclick=async()=>{if(await update(section.id,{read:true}))render();};$('computerNote').value=e.note||'';$('computerNote').oninput=()=>update(section.id,{note:$('computerNote').value});
-document.querySelectorAll('[data-computer-blank]').forEach(button=>button.onclick=()=>{const id=button.dataset.computerBlank;if(shown.has(id))shown.delete(id);else shown.add(id);render();document.querySelector('[data-computer-blank="'+id+'"]').focus({preventScroll:true});});document.querySelectorAll('[data-computer-weak]').forEach(button=>button.onclick=async()=>{const id=button.dataset.computerWeak,next=C.markWeak(section,entry(section.id),id,!C.weakIds(section,entry(section.id)).has(id));if(await update(section.id,{weakBlanks:next.weakBlanks})){render();(document.querySelector('[data-computer-weak="'+id+'"]')||$('computerOnlyWeak')).focus({preventScroll:true});}});if($('computerOnlyWeak'))$('computerOnlyWeak').onchange=ev=>{onlyWeak=ev.target.checked;render();};if($('computerShowAll'))$('computerShowAll').onclick=()=>{shown=new Set(blanks.map(b=>b.id));render();};if($('computerHideAll'))$('computerHideAll').onclick=()=>{shown.clear();render();};
+document.querySelectorAll('[data-computer-chapter]').forEach(b=>b.onclick=()=>{onlyWeak=false;return choose(D.chapters[Number(b.dataset.computerChapter)].sections[0].id);});document.querySelectorAll('[data-computer-chapter-weak]').forEach(b=>b.onclick=()=>{const ch=D.chapters[Number(b.dataset.computerChapterWeak)],next=ch.sections.find(s=>visibleWeak(s,entry(s.id)).size);if(next){wholeChapter=false,compareOriginal=false;onlyWeak=true;return choose(next.id);}});document.querySelectorAll('[data-computer-section]').forEach(b=>b.onclick=()=>choose(b.dataset.computerSection));$('computerPrev').onclick=()=>choose(nav[index-1]?.id);$('computerNext').onclick=()=>choose(nav[index+1]?.id);$('computerRead').onclick=async()=>{if(await update(section.id,{read:true}))render();};$('computerNote').value=e.note||'';$('computerNote').oninput=()=>update(section.id,{note:$('computerNote').value});
+bindAnswers($('computerSpecialView'),'computerShowAll','computerHideAll');document.querySelectorAll('[data-computer-weak]').forEach(button=>button.onclick=async()=>{const id=button.dataset.computerWeak,next=C.markWeak(section,entry(section.id),id,!C.weakIds(section,entry(section.id)).has(id));if(await update(section.id,{weakBlanks:next.weakBlanks})){renderInPlace();(document.querySelector('[data-computer-weak="'+id+'"]')||$('computerOnlyWeak')).focus({preventScroll:true});}});if($('computerOnlyWeak'))$('computerOnlyWeak').onchange=ev=>{onlyWeak=ev.target.checked;render();};
 if(wholeChapter){renderChapter(c);return;}
 bindReviewButtons($('computerSpecialView'));
-const correction=D.errata.filter(x=>x.section===section.id).map(x=>'原文核对。'+x.text).join('。');window.ComputerSpeech.attachText(section.id,section.title,C.text(section,shown,{onlyWeak,weakIds:weak})+(correction?'\n'+correction:''),$('computerSpeechHost'),async()=>{await update(section.id,{plays:[...entry(section.id).plays,new Date().toISOString()]});if(selected===section.id&&!$('computerSpecialView').classList.contains('hidden'))render();},speechPages(section,{onlyWeak,weakIds:weak},correction));}
+const correction=D.errata.filter(x=>x.section===section.id).map(x=>'原文核对。'+x.text).join('。');window.ComputerSpeech.attachText(section.id,section.title,C.text(section,shown,{onlyWeak,weakIds:weak})+(correction?'\n'+correction:''),$('computerSpeechHost'),async()=>{await update(section.id,{plays:[...entry(section.id).plays,new Date().toISOString()]});if(selected===section.id&&!$('computerSpecialView').classList.contains('hidden'))renderInPlace();},speechPages(section,{onlyWeak,weakIds:weak},correction));}
+document.getElementById('computerSpecialView').addEventListener('change',event=>{
+ if(event.target.matches('.computer-change-legend input'))compareOriginal=event.target.checked;
+});
+document.getElementById('computerSpecialView').addEventListener('click',event=>{
+ const button=event.target.closest('[data-computer-compare]');
+ if(!button)return;
+ const panel=button.closest('.computer-r300-change').querySelector(`[hidden data-computer-panel="${button.dataset.computerCompare}"]`);
+ panel.hidden=!panel.hidden;
+ button.setAttribute('aria-expanded',String(!panel.hidden));
+});
 window.ComputerSpecialUI={init:x=>api=x,render,merge};
 })();

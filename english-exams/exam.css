@@ -119,3 +119,10 @@ header,main{max-width:1340px}
 }
 .current-question-solution summary{cursor:pointer;color:var(--accent);font-weight:650}
 .current-question-solution p{white-space:pre-wrap}
+
+.question-content{grid-area:question;min-width:0}
+#questionGrade{padding:.8rem 1rem;margin:1rem 0;border:1px solid #c9d9cb;border-radius:.65rem;background:#edf4eb}
+#questionGrade>span{margin-left:.65rem}
+#questionGrade .actions{margin-top:.6rem;gap:.5rem;align-items:end}
+#questionGrade label{margin:0}
+#questionGrade input{display:block;width:6rem}

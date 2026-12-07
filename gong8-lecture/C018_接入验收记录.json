@@ -1,0 +1,22 @@
+{
+  "retained_topics": 297,
+  "retained_blank_ids": 296,
+  "retained_images": 193,
+  "retained_study_keys": 402,
+  "content_changed": false,
+  "actual_host_integration": "not tested: only entry HTML, dependent files absent",
+  "real_browser_storage_reload": "not tested: file navigation blocked by browser policy",
+  "storage_test_method": "Chromium content injection with simulated localStorage; not actual persistence",
+  "existing_state_loaded": true,
+  "mock_storage_roundtrip": true,
+  "valid_backup_merge_via_file_input": true,
+  "invalid_backup_rejected": true,
+  "backup_payload_only_known_keys": true,
+  "other_storage_keys_unchanged": true,
+  "unknown_existing_fields_preserved": true,
+  "blocked_storage_warning": true,
+  "all_cloze_show_hide": "pass",
+  "desktop_overflow_px": 0,
+  "mobile_overflow_px": 0,
+  "js_errors": 0
+}

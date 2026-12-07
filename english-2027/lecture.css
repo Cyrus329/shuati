@@ -1,0 +1,28 @@
+:root{color-scheme:light;--bg:#e2ece1;--paper:#ebf2e7;--ink:#193229;--muted:#465f52;--accent:#205d48;--line:#b7ccbb;--tint:#d9eade;--soft:#e2ece1}
+*{box-sizing:border-box}
+body{margin:0;padding:0 12px;background:var(--bg);color:var(--ink)}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:var(--accent)}
+.btn,.study-stamp{font:650 14px/1.45 var(--computer-reading-font);border:1px solid var(--line);border-radius:9px;padding:11px 15px;background:var(--paper);color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:white}
+.study-stamp i{font-style:normal;margin-inline-end:8px}
+.study-stamp[aria-pressed=true]{background:var(--tint)}
+.computer-index{max-height:65vh;overflow:auto}
+.computer-section strong{overflow-wrap:anywhere}
+.computer-text section{scroll-margin-top:16px}
+.computer-text table{width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:1.3em}
+.computer-text td,.computer-text th{vertical-align:top;text-align:start;padding:.65em;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.computer-text th:first-child{width:27%}
+.computer-text td p:last-child{margin-bottom:0}
+.lecture-example{color:var(--muted);padding-inline-start:1em;margin-top:-.35em}
+.lecture-backup{font-size:13px;margin:1.5em 0;color:var(--muted)}
+.lecture-backup summary{cursor:pointer;margin-bottom:.5em}
+@media(max-width:850px){#computerSpecialView .computer-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.computer-text td,.computer-text th{padding:.4em}.computer-text th:first-child{width:29%}}
+
+.computer-text .cloze-paragraph{margin-bottom:.65em}
+.computer-text .lecture-point-title{margin:1.3em 0 .45em;font-size:1.05em;font-weight:650}
+.computer-text .lecture-point-title + .cloze-paragraph{margin-top:0}
+.computer-text .lecture-example{margin-top:0;padding-inline-start:.65em}
+.computer-text td p:last-child{margin-bottom:0}

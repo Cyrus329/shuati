@@ -1,0 +1,10 @@
+.cloze-pilot-controls{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:.45rem 0;color:#205946}
+.cloze-pilot-controls .cloze-pilot-action{background:transparent;border:1px solid #b8cdbb;color:#205946;border-radius:.45em;padding:.25em .6em;font-size:.8em}
+.cloze-pilot-slot{display:inline-flex;align-items:baseline;gap:.18em;vertical-align:baseline}
+.cloze-pilot-slot sup{font-size:.6em;color:#496958}
+.cloze-pilot-slot button{background:transparent;color:#205946;padding:0;border:0;border-radius:0}
+.cloze-pilot-slot .cloze-pilot-blank{font:bold 1em inherit;font-weight:700;min-width:3.2em;min-height:1.1em;border-bottom:2px solid currentColor}
+.cloze-pilot-slot .cloze-pilot-flag[aria-pressed=true]{color:#a33c34}
+#mathM115View .cloze-pilot-quiet .m115-red,.cloze-pilot-quiet h3{color:inherit}
+.cloze-pilot-quiet .m115-figure img{filter:grayscale(1)}
+

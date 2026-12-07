@@ -1,0 +1,9 @@
+#r300View{--computer-reading-font:"Segoe UI Variable Text","Segoe UI","Microsoft YaHei UI",sans-serif;font-family:var(--computer-reading-font);max-width:1360px}
+#r300View .computer-heading h2{font-weight:800}
+#r300View .r300-paragraph{margin:.25rem 0 .85rem;overflow-wrap:anywhere}
+#r300View .r300-red{color:#b63222;font-weight:700}
+[data-theme="dark"] #r300View .r300-red{color:#ff9a88}
+#r300View .r300-blank{display:inline;color:var(--accent,#216951);padding-inline:.15em;white-space:nowrap}
+#r300View .r300-page-links,#r300Controls{margin-block:1rem}
+#r300View .r300-page-links button,#r300View .r300-page-links a{margin-right:.65rem}
+#r300Controls input{width:6rem}

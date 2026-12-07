@@ -1,0 +1,2103 @@
+{
+  "source": "M115_2027数学红字整合交付版.pdf",
+  "points": [
+    {
+      "id": "M01-01-01",
+      "title": "函数概念与定义域",
+      "page": 10,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M01-01-02",
+      "title": "函数值",
+      "page": 11,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M01-01-03",
+      "title": "奇偶性",
+      "page": 12,
+      "formal": true,
+      "clozeCount": 2,
+      "methods": [
+        "A4",
+        "H1"
+      ],
+      "examplePage": null
+    },
+    {
+      "id": "M01-01-04",
+      "title": "周期性",
+      "page": 13,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "E3",
+        "H2"
+      ],
+      "examplePage": null
+    },
+    {
+      "id": "M01-01-05",
+      "title": "单调性",
+      "page": 14,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M01-01-06",
+      "title": "有界性",
+      "page": 15,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M01-01-07",
+      "title": "复合函数",
+      "page": 16,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [
+        "A1",
+        "A2"
+      ],
+      "examplePage": null
+    },
+    {
+      "id": "M01-01-08",
+      "title": "反函数",
+      "page": 17,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "A3"
+      ],
+      "examplePage": null
+    },
+    {
+      "id": "M01-01-09",
+      "title": "基本初等函数与图像",
+      "page": 18,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M01-01-09A",
+      "title": "幂、指数与对数图像",
+      "page": 27,
+      "formal": false,
+      "clozeCount": 0,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M01-01-09B",
+      "title": "三角与反三角图像",
+      "page": 28,
+      "formal": false,
+      "clozeCount": 0,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M01-02-01",
+      "title": "极限概念与性质",
+      "page": 19,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "B1"
+      ],
+      "examplePage": null
+    },
+    {
+      "id": "M01-02-02",
+      "title": "极限四则运算",
+      "page": 20,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M01-02-03",
+      "title": "无穷小与无穷大",
+      "page": 21,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M01-02-04",
+      "title": "无穷小比较",
+      "page": 22,
+      "formal": true,
+      "clozeCount": 2,
+      "methods": [
+        "B3"
+      ],
+      "examplePage": null
+    },
+    {
+      "id": "M01-02-05",
+      "title": "常用等价无穷小",
+      "page": 23,
+      "formal": true,
+      "clozeCount": 2,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M01-02-06",
+      "title": "两个重要极限",
+      "page": 24,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M01-02-07",
+      "title": "极限存在准则",
+      "page": 25,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M01-02-08",
+      "title": "求极限方法选择",
+      "page": 26,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [
+        "B2",
+        "B6"
+      ],
+      "examplePage": 26
+    },
+    {
+      "id": "M01-03-01",
+      "title": "连续的定义与判定",
+      "page": 30,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M01-03-02",
+      "title": "间断点分类",
+      "page": 31,
+      "formal": true,
+      "clozeCount": 2,
+      "methods": [
+        "C1"
+      ],
+      "examplePage": null
+    },
+    {
+      "id": "M01-03-03",
+      "title": "连续性求极限与含参判定",
+      "page": 32,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M01-03-04",
+      "title": "闭区间连续函数：有界与最值",
+      "page": 33,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M01-03-05",
+      "title": "介值定理与零点存在定理",
+      "page": 34,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "C4"
+      ],
+      "examplePage": null
+    },
+    {
+      "id": "M01-03-06",
+      "title": "连续与间断图像辨析",
+      "page": 35,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M02-01-01",
+      "title": "导数定义与几何意义",
+      "page": 37,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "F3"
+      ],
+      "examplePage": null
+    },
+    {
+      "id": "M02-01-02",
+      "title": "可导与连续",
+      "page": 38,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "C2",
+        "C3"
+      ],
+      "examplePage": null
+    },
+    {
+      "id": "M02-01-03",
+      "title": "基本求导公式",
+      "page": 39,
+      "formal": true,
+      "clozeCount": 7,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M02-01-04",
+      "title": "四则运算与复合函数",
+      "page": 40,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": 40
+    },
+    {
+      "id": "M02-01-05",
+      "title": "隐函数与对数求导",
+      "page": 41,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [],
+      "examplePage": 41
+    },
+    {
+      "id": "M02-01-06",
+      "title": "参数方程与反函数求导",
+      "page": 42,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "B8",
+        "E2"
+      ],
+      "examplePage": null
+    },
+    {
+      "id": "M02-01-07",
+      "title": "高阶导数",
+      "page": 43,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "D1"
+      ],
+      "examplePage": null
+    },
+    {
+      "id": "M02-01-08",
+      "title": "微分",
+      "page": 44,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M02-02-01",
+      "title": "洛必达法则",
+      "page": 46,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": 46
+    },
+    {
+      "id": "M02-02-02",
+      "title": "其他未定式的转化",
+      "page": 47,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [
+        "B5"
+      ],
+      "examplePage": 47
+    },
+    {
+      "id": "M02-02-03",
+      "title": "单调区间",
+      "page": 48,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "F1"
+      ],
+      "examplePage": 48
+    },
+    {
+      "id": "M02-02-04",
+      "title": "极值存在条件",
+      "page": 49,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M02-02-05",
+      "title": "最值与优化问题",
+      "page": 50,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [
+        "F4"
+      ],
+      "examplePage": 50
+    },
+    {
+      "id": "M02-02-06",
+      "title": "凹凸性与拐点",
+      "page": 51,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "F2"
+      ],
+      "examplePage": null
+    },
+    {
+      "id": "M02-02-07",
+      "title": "渐近线",
+      "page": 52,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [
+        "A5"
+      ],
+      "examplePage": 52
+    },
+    {
+      "id": "M02-02-08",
+      "title": "函数图像综合分析",
+      "page": 53,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M02-03-01",
+      "title": "罗尔中值定理",
+      "page": 55,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M02-03-02",
+      "title": "拉格朗日中值定理",
+      "page": 56,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "B4",
+        "C6"
+      ],
+      "examplePage": null
+    },
+    {
+      "id": "M02-03-03",
+      "title": "柯西中值定理",
+      "page": 57,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M02-03-04",
+      "title": "泰勒中值定理",
+      "page": 58,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M02-03-05",
+      "title": "证明题方法归纳",
+      "page": 59,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [
+        "C5",
+        "C7"
+      ],
+      "examplePage": 59
+    },
+    {
+      "id": "M03-01-01",
+      "title": "原函数与不定积分",
+      "page": 61,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "D2"
+      ],
+      "examplePage": null
+    },
+    {
+      "id": "M03-01-02",
+      "title": "基本积分公式：代数与指数",
+      "page": 62,
+      "formal": true,
+      "clozeCount": 3,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M03-01-03",
+      "title": "基本积分公式：三角与反三角",
+      "page": 63,
+      "formal": true,
+      "clozeCount": 4,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M03-01-04",
+      "title": "第一类换元积分法（凑微分）",
+      "page": 64,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": 64
+    },
+    {
+      "id": "M03-01-05",
+      "title": "第二类换元积分法",
+      "page": 65,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "E1"
+      ],
+      "examplePage": null
+    },
+    {
+      "id": "M03-01-06",
+      "title": "分部积分法",
+      "page": 66,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": 66
+    },
+    {
+      "id": "M03-01-07",
+      "title": "积分方法选择与验算",
+      "page": 67,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [
+        "D3"
+      ],
+      "examplePage": null
+    },
+    {
+      "id": "M03-02-01",
+      "title": "定积分的概念与几何意义",
+      "page": 69,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M03-02-02",
+      "title": "定积分的性质与估值",
+      "page": 70,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "G2"
+      ],
+      "examplePage": null
+    },
+    {
+      "id": "M03-02-03",
+      "title": "变限积分函数求导",
+      "page": 71,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "B7",
+        "E4"
+      ],
+      "examplePage": 71
+    },
+    {
+      "id": "M03-02-04",
+      "title": "牛顿-莱布尼兹公式",
+      "page": 72,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "G1"
+      ],
+      "examplePage": 72
+    },
+    {
+      "id": "M03-02-05",
+      "title": "定积分换元法",
+      "page": 73,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": 73
+    },
+    {
+      "id": "M03-02-06",
+      "title": "定积分分部积分法",
+      "page": 74,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [
+        "D4"
+      ],
+      "examplePage": 74
+    },
+    {
+      "id": "M03-02-07",
+      "title": "对称性、周期性与方法选择",
+      "page": 75,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "H3"
+      ],
+      "examplePage": null
+    },
+    {
+      "id": "M03-02-08",
+      "title": "广义积分与瑕积分",
+      "page": 76,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "I1"
+      ],
+      "examplePage": null
+    },
+    {
+      "id": "M03-03-01",
+      "title": "微元法与积分建模",
+      "page": 78,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M03-03-02",
+      "title": "平面图形面积：对 x 积分",
+      "page": 79,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "G3"
+      ],
+      "examplePage": 79
+    },
+    {
+      "id": "M03-03-03",
+      "title": "平面图形面积：对 y 积分",
+      "page": 80,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M03-03-04",
+      "title": "绕 x 轴旋转：圆盘与圆环",
+      "page": 81,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "G4"
+      ],
+      "examplePage": 81
+    },
+    {
+      "id": "M03-03-05",
+      "title": "绕 y 轴旋转：圆盘与圆环",
+      "page": 82,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M03-03-06",
+      "title": "分段原则与方法选择",
+      "page": 83,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M04-01-01",
+      "title": "二元函数与定义域",
+      "page": 85,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M04-01-02",
+      "title": "二元函数极限与连续",
+      "page": 86,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M04-01-03",
+      "title": "一阶偏导数",
+      "page": 87,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M04-01-04",
+      "title": "二阶与高阶偏导数",
+      "page": 88,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M04-01-05",
+      "title": "全微分与可微条件",
+      "page": 89,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M04-01-06",
+      "title": "二元函数无条件极值",
+      "page": 90,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "F5"
+      ],
+      "examplePage": 90
+    },
+    {
+      "id": "M04-01-07",
+      "title": "拉格朗日乘数法与条件极值",
+      "page": 91,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "F6"
+      ],
+      "examplePage": 91
+    },
+    {
+      "id": "M04-02-01",
+      "title": "二重积分的概念与性质",
+      "page": 93,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M04-02-02",
+      "title": "直角坐标：先对 y 积分",
+      "page": 94,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": 94
+    },
+    {
+      "id": "M04-02-03",
+      "title": "直角坐标：先对 x 积分",
+      "page": 95,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": 95
+    },
+    {
+      "id": "M04-02-04",
+      "title": "交换积分次序",
+      "page": 96,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": 96
+    },
+    {
+      "id": "M04-02-05",
+      "title": "积分区域分割",
+      "page": 97,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [
+        "G5"
+      ],
+      "examplePage": null
+    },
+    {
+      "id": "M04-02-06",
+      "title": "极坐标计算",
+      "page": 98,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "G7",
+        "G8"
+      ],
+      "examplePage": 98
+    },
+    {
+      "id": "M04-02-07",
+      "title": "对称性与方法选择",
+      "page": 99,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "G6",
+        "H4"
+      ],
+      "examplePage": null
+    },
+    {
+      "id": "M05-01-01",
+      "title": "微分方程基本概念",
+      "page": 101,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M05-01-02",
+      "title": "可分离变量微分方程",
+      "page": 102,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "J1"
+      ],
+      "examplePage": 102
+    },
+    {
+      "id": "M05-01-03",
+      "title": "齐次微分方程",
+      "page": 103,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [],
+      "examplePage": 103
+    },
+    {
+      "id": "M05-01-04",
+      "title": "一阶线性微分方程",
+      "page": 104,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "J2"
+      ],
+      "examplePage": 104
+    },
+    {
+      "id": "M05-01-05",
+      "title": "初值问题与解的验算",
+      "page": 105,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "J3"
+      ],
+      "examplePage": 105
+    },
+    {
+      "id": "M05-01-06",
+      "title": "一阶方程识别与易错点",
+      "page": 106,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M05-02-01",
+      "title": "解的性质与通解结构",
+      "page": 108,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M05-02-02",
+      "title": "特征方程与根的分类",
+      "page": 109,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M05-02-03",
+      "title": "两个不相等的实根",
+      "page": 110,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": 110
+    },
+    {
+      "id": "M05-02-04",
+      "title": "两个相等的实根",
+      "page": 111,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": 111
+    },
+    {
+      "id": "M05-02-05",
+      "title": "一对共轭复根",
+      "page": 112,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": 112
+    },
+    {
+      "id": "M05-02-06",
+      "title": "初值问题与方法汇总",
+      "page": 113,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [
+        "J4"
+      ],
+      "examplePage": 113
+    },
+    {
+      "id": "M06-01-01",
+      "title": "级数的概念与敛散性",
+      "page": 115,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M06-01-02",
+      "title": "收敛的必要条件",
+      "page": 116,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M06-01-03",
+      "title": "收敛级数的基本性质",
+      "page": 117,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M06-01-04",
+      "title": "几何级数（等比级数）",
+      "page": 118,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M06-01-05",
+      "title": "p级数与调和级数",
+      "page": 119,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M06-02-01",
+      "title": "正项级数与部分和判定",
+      "page": 121,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M06-02-02",
+      "title": "比较判别法：不等式形式",
+      "page": 122,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M06-02-03",
+      "title": "比较判别法：极限形式",
+      "page": 123,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M06-02-04",
+      "title": "比值判别法",
+      "page": 124,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M06-02-05",
+      "title": "根值判别法",
+      "page": 125,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M06-02-06",
+      "title": "判别失效与反例",
+      "page": 126,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M06-02-07",
+      "title": "审敛方法选择与步骤",
+      "page": 127,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [
+        "I2"
+      ],
+      "examplePage": null
+    },
+    {
+      "id": "M06-03-01",
+      "title": "幂级数的概念",
+      "page": 129,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M06-03-02",
+      "title": "收敛半径：比值法",
+      "page": 130,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M06-03-03",
+      "title": "收敛半径：根值与缺项",
+      "page": 131,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [
+        "I3"
+      ],
+      "examplePage": 131
+    },
+    {
+      "id": "M06-03-04",
+      "title": "收敛区间与收敛域",
+      "page": 132,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M06-03-05",
+      "title": "端点判定与完整流程",
+      "page": 133,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [
+        "I4"
+      ],
+      "examplePage": 133
+    },
+    {
+      "id": "M06-03-06",
+      "title": "幂级数的运算法则",
+      "page": 134,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M06-03-07",
+      "title": "逐项求导与积分",
+      "page": 135,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M07-01-01",
+      "title": "行列式的定义与逆序数",
+      "page": 137,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M07-01-02",
+      "title": "二阶与三阶行列式",
+      "page": 138,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M07-01-03",
+      "title": "行列式的基本性质",
+      "page": 139,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [
+        "K2"
+      ],
+      "examplePage": null
+    },
+    {
+      "id": "M07-01-04",
+      "title": "余子式与代数余子式",
+      "page": 140,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M07-01-05",
+      "title": "按行与按列展开",
+      "page": 141,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M07-01-06",
+      "title": "特殊行列式与化三角法",
+      "page": 142,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "K1",
+        "K3"
+      ],
+      "examplePage": null
+    },
+    {
+      "id": "M07-01-07",
+      "title": "克莱姆法则",
+      "page": 143,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": 143
+    },
+    {
+      "id": "M07-01-08",
+      "title": "计算方法选择与验算",
+      "page": 144,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M07-02-01",
+      "title": "矩阵的概念与类型",
+      "page": 146,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M07-02-02",
+      "title": "矩阵加减与数乘",
+      "page": 147,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M07-02-03",
+      "title": "矩阵乘法",
+      "page": 148,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M07-02-04",
+      "title": "转置与乘积性质",
+      "page": 149,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M07-02-05",
+      "title": "可逆矩阵的概念与判定",
+      "page": 150,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "K4"
+      ],
+      "examplePage": null
+    },
+    {
+      "id": "M07-02-06",
+      "title": "伴随矩阵法求逆",
+      "page": 151,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M07-02-07",
+      "title": "矩阵初等变换",
+      "page": 152,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "K5"
+      ],
+      "examplePage": null
+    },
+    {
+      "id": "M07-02-08",
+      "title": "初等行变换求逆",
+      "page": 153,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M07-02-09",
+      "title": "矩阵的秩",
+      "page": 154,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "L2"
+      ],
+      "examplePage": null
+    },
+    {
+      "id": "M07-02-10",
+      "title": "简单矩阵方程",
+      "page": 155,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [
+        "K6"
+      ],
+      "examplePage": null
+    },
+    {
+      "id": "M07-03-01",
+      "title": "线性方程组与增广矩阵",
+      "page": 157,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M07-03-02",
+      "title": "齐次线性方程组解的判定",
+      "page": 158,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M07-03-03",
+      "title": "基础解系与齐次通解",
+      "page": 159,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "L3"
+      ],
+      "examplePage": 159
+    },
+    {
+      "id": "M07-03-04",
+      "title": "非齐次线性方程组解的判定",
+      "page": 160,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M07-03-05",
+      "title": "非齐次通解结构",
+      "page": 161,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "L4"
+      ],
+      "examplePage": null
+    },
+    {
+      "id": "M07-03-06",
+      "title": "高斯消元法与回代",
+      "page": 162,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [],
+      "examplePage": 162
+    },
+    {
+      "id": "M07-03-07",
+      "title": "含参线性方程组分类讨论",
+      "page": 163,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "L1"
+      ],
+      "examplePage": 163
+    },
+    {
+      "id": "M07-03-08",
+      "title": "方程组判定与方法总表",
+      "page": 164,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M08-01-01",
+      "title": "空间直角坐标系",
+      "page": 166,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M08-01-02",
+      "title": "向量的坐标表示与模",
+      "page": 167,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M08-01-03",
+      "title": "方向角与方向余弦",
+      "page": 168,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M08-01-04",
+      "title": "向量线性运算",
+      "page": 169,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M08-01-05",
+      "title": "数量积与向量夹角",
+      "page": 170,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M08-01-06",
+      "title": "向量积与几何面积",
+      "page": 171,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M08-01-07",
+      "title": "向量平行、垂直及方法选择",
+      "page": 172,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M08-02-01",
+      "title": "平面方程：点法式与一般式",
+      "page": 174,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M08-02-02",
+      "title": "平面方程：截距式及特殊平面",
+      "page": 175,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M08-02-03",
+      "title": "两个平面的位置关系",
+      "page": 176,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M08-02-04",
+      "title": "空间直线的三种方程",
+      "page": 177,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M08-02-05",
+      "title": "两条空间直线的位置关系",
+      "page": 178,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "M1"
+      ],
+      "examplePage": null
+    },
+    {
+      "id": "M08-02-06",
+      "title": "直线与平面的位置关系",
+      "page": 179,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M08-02-07",
+      "title": "空间几何综合判断与易错点",
+      "page": 180,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [
+        "M2"
+      ],
+      "examplePage": 180
+    },
+    {
+      "id": "M09-01-01",
+      "title": "随机试验、样本空间与随机事件",
+      "page": 182,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M09-01-02",
+      "title": "事件关系：包含、相等、互斥与对立",
+      "page": 183,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "N1"
+      ],
+      "examplePage": null
+    },
+    {
+      "id": "M09-01-03",
+      "title": "事件运算：交、并、差、补",
+      "page": 184,
+      "formal": true,
+      "clozeCount": 2,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M09-01-04",
+      "title": "事件运算法则与德摩根律",
+      "page": 185,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M09-01-05",
+      "title": "概率的统计定义与公理化定义",
+      "page": 186,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M09-01-06",
+      "title": "概率基本性质与加法公式",
+      "page": 187,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": 187
+    },
+    {
+      "id": "M09-02-01",
+      "title": "古典概率的模型与计数",
+      "page": 189,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "N2"
+      ],
+      "examplePage": 189
+    },
+    {
+      "id": "M09-02-02",
+      "title": "古典概率：直接法与对立事件法",
+      "page": 190,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": 190
+    },
+    {
+      "id": "M09-02-03",
+      "title": "条件概率与乘法公式",
+      "page": 191,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M09-02-04",
+      "title": "事件独立性的定义及判定",
+      "page": 192,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M09-02-05",
+      "title": "独立事件的概率计算",
+      "page": 193,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [],
+      "examplePage": 193
+    },
+    {
+      "id": "M09-02-06",
+      "title": "独立重复试验与方法选择",
+      "page": 194,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": 194
+    },
+    {
+      "id": "M09-03-01",
+      "title": "随机变量的概念与类型",
+      "page": 196,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M09-03-02",
+      "title": "离散型随机变量与分布律",
+      "page": 197,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "O1"
+      ],
+      "examplePage": 197
+    },
+    {
+      "id": "M09-03-03",
+      "title": "常见离散分布",
+      "page": 198,
+      "formal": true,
+      "clozeCount": 0,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M09-03-04",
+      "title": "分布函数与连续型分布（辅助）",
+      "page": 199,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": null
+    },
+    {
+      "id": "M09-03-05",
+      "title": "数学期望及性质",
+      "page": 200,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": 200
+    },
+    {
+      "id": "M09-03-06",
+      "title": "方差及性质",
+      "page": 201,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [],
+      "examplePage": 201
+    },
+    {
+      "id": "M09-03-07",
+      "title": "分布、期望与方差综合方法",
+      "page": 202,
+      "formal": true,
+      "clozeCount": 1,
+      "methods": [
+        "O2"
+      ],
+      "examplePage": 202
+    }
+  ],
+  "methods": [
+    {
+      "id": "A1",
+      "sourcePage": 514,
+      "targetPage": 16,
+      "content": "反推外层函数定义域时，内层未覆盖的输入无法由题设确定；复合化简恢复为 x，不等于原函数在整个实数域有定义。"
+    },
+    {
+      "id": "A2",
+      "sourcePage": 514,
+      "targetPage": 16,
+      "content": "分段复合先按内层分段，再解内层输出等于外层分界的方程；将新旧分界排序，逐段代入并检查端点。"
+    },
+    {
+      "id": "A3",
+      "sourcePage": 515,
+      "targetPage": 17,
+      "content": ""
+    },
+    {
+      "id": "A4",
+      "sourcePage": 515,
+      "targetPage": 12,
+      "content": "对数奇性可转化为真数乘积等于1：定义域对称、两个真数均为正后，再合并对数并回代参数。"
+    },
+    {
+      "id": "A5",
+      "sourcePage": 515,
+      "targetPage": 52,
+      "content": ""
+    },
+    {
+      "id": "B1",
+      "sourcePage": 516,
+      "targetPage": 19,
+      "content": "无界不等于趋于无穷，例如 x sin x 在正无穷方向无界却反复取零；若和差均有有限极限，可联立恢复各项，不能把未知是否存在的极限视为常数。"
+    },
+    {
+      "id": "B2",
+      "sourcePage": 516,
+      "targetPage": 26,
+      "content": "分母可统一夹住且权重非负时逐项估计后求和；负权重应分开估计或用绝对值界。裂项相消只在有限和内操作，不能把两个发散级数直接相减。"
+    },
+    {
+      "id": "B3",
+      "sourcePage": 517,
+      "targetPage": 22,
+      "content": "先写最低非零阶及系数；含参时若低阶项消失，先确定参数再比较下一阶。"
+    },
+    {
+      "id": "B4",
+      "sourcePage": 517,
+      "targetPage": 56,
+      "content": "若两点 u,v 同趋 a，u≠v，两函数在有关区间满足中值定理，导数在 a 连续且 G'(a)≠0，则 \\([F(u)-F(v)]/[G(u)-G(v)]\\to F'(a)/G'(a)\\)。两中值点一般不同。"
+    },
+    {
+      "id": "B5",
+      "sourcePage": 518,
+      "targetPage": 47,
+      "content": "正数乘积可先取对数，对数差合并比值；指数基点外减线性项时提取对应指数因子，主项抵消后保留后续项。先求极限再求导，不未经证明交换二者。"
+    },
+    {
+      "id": "B6",
+      "sourcePage": 518,
+      "targetPage": 26,
+      "content": "指数饱和型先判单侧指数趋零或无穷，再算完整分式。正无穷反正切可用互余关系变为趋零量；负半轴常数符号不同。正底数幂和可提出最大底数。"
+    },
+    {
+      "id": "B7",
+      "sourcePage": 519,
+      "targetPage": 71,
+      "content": "变限积分求极限：先找被积函数非零首项，积分使次数加一。若 \\(f(t)\\sim ct^m\\)（m 为非负整数且 c≠0，零点附近连续），则 \\(\\int_0^xf(t)dt\\sim cx^{m+1}/(m+1)\\)。移动区间可令 t=xu，缩放到固定区间并控制余项；注意绝对值及单侧符号。"
+    },
+    {
+      "id": "B8",
+      "sourcePage": 519,
+      "targetPage": 42,
+      "content": "复合导数的极限须先在允许区间求导，再分析各因子；仅知外函数在目标点可导，不足以推出其导数连续。"
+    },
+    {
+      "id": "C1",
+      "sourcePage": 520,
+      "targetPage": 31,
+      "content": "极限定义的新函数须先固定自变量求出整体表达式，再检查分段点、禁点的左右极限与函数值；内层发散不代表整体发散。"
+    },
+    {
+      "id": "C2",
+      "sourcePage": 520,
+      "targetPage": 38,
+      "content": "差商补定义先求连续补值，再代导数定义。二阶可导时可利用二阶展开；求该点导数与证明导函数连续的条件不同。"
+    },
+    {
+      "id": "C3",
+      "sourcePage": 521,
+      "targetPage": 38,
+      "content": "绝对值内层为零处逐点查差商。两可导因子在该点均为零时，其绝对值乘积差商趋零。交点处两个可导函数的 max/min：导数相等则二者均可导，不等则均不可导。"
+    },
+    {
+      "id": "C4",
+      "sourcePage": 521,
+      "targetPage": 34,
+      "content": "加权平均可结合最值与介值，通常只保证闭区间内的点；平移差构造须检查自变量范围。存在性、唯一性分别证明。"
+    },
+    {
+      "id": "C5",
+      "sourcePage": 522,
+      "targetPage": 59,
+      "content": "目标为某点导数等于 m，可构造 H=f-mx，找两个不同等值点再用罗尔。重复使用罗尔时重新核查导函数连续和可导条件；积分平均须除区间长度。"
+    },
+    {
+      "id": "C6",
+      "sourcePage": 522,
+      "targetPage": 56,
+      "content": "先由端点异号或连续函数在非退化区间积分为零得到内点零点 c，再用拉格朗日中值定理：若 \\(|f'|\\le M\\)，则 \\(|f(x)|\\le M|x-c|\\)。不能保证任意更小子区间均有零点。"
+    },
+    {
+      "id": "C7",
+      "sourcePage": 548,
+      "targetPage": 59,
+      "content": "证明存在 \\(f'=f\\) 的点，可构造 \\(H=e^{-x}f(x)\\)，利用介值先找到两个不同零点，再在该子区间对 H 用罗尔。只需闭区间连续、开区间可导，不需要导函数连续。"
+    },
+    {
+      "id": "D1",
+      "sourcePage": 523,
+      "targetPage": 43,
+      "content": "一次式乘指数的高阶导数只保留莱布尼兹展开的两项；多因式乘积在单根处只保留含该根因子的求导项。原点 n 阶导数为对应泰勒系数乘 n!。"
+    },
+    {
+      "id": "D2",
+      "sourcePage": 523,
+      "targetPage": 61,
+      "content": "已知原函数、积分关系或对数等式时，可在有定义区间两边求导恢复被积函数，再代入目标积分；不定积分勿漏 C。"
+    },
+    {
+      "id": "D3",
+      "sourcePage": 524,
+      "targetPage": 67,
+      "content": "四次分母先尝试共轭二次因子及配方，根式对数可用和差乘积为常数的结构化简，均需检查真数、分母和区间。"
+    },
+    {
+      "id": "D4",
+      "sourcePage": 524,
+      "targetPage": 74,
+      "content": "含二阶导数的积分，可选两端为零的二次权重 \\(w=(x-a)(x-b)\\) 重复分部。f 在闭区间二阶连续可导且两端值为0时，两次边界项消失；否则保留。"
+    },
+    {
+      "id": "E1",
+      "sourcePage": 525,
+      "targetPage": 65,
+      "content": "分母同时含 1+x² 与 1+2x² 的根式比值结构，可考虑整体根式换元；须由具体原式确定代换及新变量真实值域，不定积分回代，定积分换限。"
+    },
+    {
+      "id": "E2",
+      "sourcePage": 525,
+      "targetPage": 42,
+      "content": "先检查能否消参为单值显函数；若 x 与 t 满足隐式关系，先求 x 对 t 的导数；参数导数同时为零不能直接作商。"
+    },
+    {
+      "id": "E3",
+      "sourcePage": 526,
+      "targetPage": 13,
+      "content": "函数平移缩放关系若在相关邻域恒成立，可两边求导并通过整数次平移传递导数。若缩放系数为 c，负次传递要求 c 非零；仅知点值关系不能求导。"
+    },
+    {
+      "id": "E4",
+      "sourcePage": 526,
+      "targetPage": 71,
+      "content": "自由变量与哑变量分开：积分中的 t 为哑变量，外部 x 为自由变量。含 x 的线性权重可先展开再用变限积分求导；端点权重为零时相应边界项消失。"
+    },
+    {
+      "id": "F1",
+      "sourcePage": 527,
+      "targetPage": 48,
+      "content": "全区间单调含参题转为整个区间的导数符号约束。端点必要条件不相容可排除参数，相容仍须检查内部；局部差商极限非零时可用保号性直接判局部极值。"
+    },
+    {
+      "id": "F2",
+      "sourcePage": 527,
+      "targetPage": 51,
+      "content": "反求多项式系数可结合极值点一阶导数为零、拐点二阶导数为零及函数值列方程，解后必须检查符号与凹凸变化。"
+    },
+    {
+      "id": "F3",
+      "sourcePage": 528,
+      "targetPage": 37,
+      "content": "过外点切线先设切点 t，不能把外点当切点；不同切点的公共切线须分别比较斜率及截距。竖直切线另判。"
+    },
+    {
+      "id": "F4",
+      "sourcePage": 528,
+      "targetPage": 50,
+      "content": "几何最优化先画图找可行参数、交点，再按实际区域建立非负面积或体积函数。抛物线与其切线的差可化平方；比较所有候选点与边界。"
+    },
+    {
+      "id": "F5",
+      "sourcePage": 529,
+      "targetPage": 90,
+      "content": ""
+    },
+    {
+      "id": "F6",
+      "sourcePage": 529,
+      "targetPage": 91,
+      "content": ""
+    },
+    {
+      "id": "G1",
+      "sourcePage": 530,
+      "targetPage": 72,
+      "content": "固定上下限的积分可设为未知常数，对原函数关系在同一区间积分建立代数方程；多个固定积分设多个常数。系数为零时检查相容性，不能直接除。"
+    },
+    {
+      "id": "G2",
+      "sourcePage": 530,
+      "targetPage": 70,
+      "content": "递减可积函数在相邻区间的左侧平均值不小于右侧平均值。套层变限积分可通过分部消去内层，先选择合适端点权重。"
+    },
+    {
+      "id": "G3",
+      "sourcePage": 531,
+      "targetPage": 79,
+      "content": "面积等分先计算总面积，再令未知水平线一侧面积等于给定比例，求其高度；面积等分不是高度等分。"
+    },
+    {
+      "id": "G4",
+      "sourcePage": 531,
+      "targetPage": 81,
+      "content": ""
+    },
+    {
+      "id": "G5",
+      "sourcePage": 532,
+      "targetPage": 97,
+      "content": "若原式为两个区域积分之和，重叠区域应保留两次贡献；计算并集时才去除重复覆盖。最大值型被积函数沿两式相等的边界分块。"
+    },
+    {
+      "id": "G6",
+      "sourcePage": 532,
+      "targetPage": 99,
+      "content": "区域交换对称时，将原积分和交换变量后的积分相加；若分式同分母且两个分子相加恰等于分母，积分为区域面积的一半（分母几乎处处非零且积分存在）。"
+    },
+    {
+      "id": "G7",
+      "sourcePage": 533,
+      "targetPage": 98,
+      "content": "径向函数在完整圆盘上先提角度因子 2π，扇形取实际角度；半径趋零的区域可先化一元积分再比较非零首项。"
+    },
+    {
+      "id": "G8",
+      "sourcePage": 533,
+      "targetPage": 98,
+      "content": "移心圆极坐标 \\(r=a\\cos\\theta\\) 或 \\(r=b\\sin\\theta\\)，乘 r 可还原直角坐标圆方程。交叠区域先解径向边界相等的位置，并与原区域角度范围取交；不能套同心圆环面积。"
+    },
+    {
+      "id": "H1",
+      "sourcePage": 534,
+      "targetPage": 12,
+      "content": "对称定义域上可作奇偶分解：\\(f_e(x)=[f(x)+f(-x)]/2\\)，\\(f_o(x)=[f(x)-f(-x)]/2\\)。可导偶函数的导数为奇、奇函数导数为偶；反推原函数须保留积分常数。内层偶函数的复合在对称有效域为偶。"
+    },
+    {
+      "id": "H2",
+      "sourcePage": 534,
+      "targetPage": 13,
+      "content": "全实数域函数关于两个不同点中心奇对称，连续作两次中心对称得到平移不变，中心距离的两倍是一个正周期，不保证最小。"
+    },
+    {
+      "id": "H3",
+      "sourcePage": 535,
+      "targetPage": 75,
+      "content": "区间后半段作反射代换，外部权函数也同步变换；反射后相同才可乘2，相反则得零。"
+    },
+    {
+      "id": "H4",
+      "sourcePage": 535,
+      "targetPage": 99,
+      "content": "关于原点对称不一定关于每一坐标轴对称，须检查实际变换。"
+    },
+    {
+      "id": "I1",
+      "sourcePage": 536,
+      "targetPage": 76,
+      "content": "对数型反常积分可令 u=ln x，化成 p 型积分；若经过 x=1，应额外检查该瑕点。"
+    },
+    {
+      "id": "I2",
+      "sourcePage": 536,
+      "targetPage": 127,
+      "content": "已知收敛级数的和时，平移下标应扣去删去的有限项；比值或根值等于1时换法。"
+    },
+    {
+      "id": "I3",
+      "sourcePage": 537,
+      "targetPage": 131,
+      "content": "相邻系数振荡使比值极限不存在时，可用最终成立的指数界与几何级数比较；仅知两个级数的半径不足以确定系数商的半径。"
+    },
+    {
+      "id": "I4",
+      "sourcePage": 537,
+      "targetPage": 133,
+      "content": ""
+    },
+    {
+      "id": "J1",
+      "sourcePage": 538,
+      "targetPage": 102,
+      "content": "分离变量或齐次代换都须检查被除掉的因子的零解；开平方时保留符合原方程的正负分支。"
+    },
+    {
+      "id": "J2",
+      "sourcePage": 538,
+      "targetPage": 104,
+      "content": "若交换 x 与 y 后可得到线性方程，可在局部可逆区间按 x(y) 求解，再回代原关系；另查遗漏常值解。"
+    },
+    {
+      "id": "J3",
+      "sourcePage": 539,
+      "targetPage": 105,
+      "content": "积分方程含变限积分时，先代积分下限恢复初始条件，再求导；体积已知时先建截面面积积分，再利用变限积分求导。只提取考纲内解法。"
+    },
+    {
+      "id": "J4",
+      "sourcePage": 539,
+      "targetPage": 113,
+      "content": "初值与旋转体积联用时，先求考纲内方程的通解和特解，再确定几何区域、积分限与截面。二阶非齐次方程不增为独立考点。"
+    },
+    {
+      "id": "K1",
+      "sourcePage": 540,
+      "targetPage": 142,
+      "content": "主对角均为 a、其余均为 b 的 n 阶行列式（n≥2），先行加到第一行再提公因子，可得 \\((a-b)^{n-1}[a+(n-1)b]\\)。固定某列代数余子式的线性组合可识别为替换该列的行列式。"
+    },
+    {
+      "id": "K2",
+      "sourcePage": 540,
+      "targetPage": 139,
+      "content": "列的和可按线性性拆分，交换次序记符号。同一置换同时作用于行和列时符号抵消；非零元素若分成互不相连的行列组，可重排为分块对角。"
+    },
+    {
+      "id": "K3",
+      "sourcePage": 541,
+      "targetPage": 142,
+      "content": "三对角行列式（辅助）主对角 aᵢ、上邻 bᵢ、下邻 cᵢ：\\(D_n=a_nD_{n-1}-b_{n-1}c_{n-1}D_{n-2}\\)，D₀=1、D₁=a₁。只用于该特殊结构。"
+    },
+    {
+      "id": "K4",
+      "sourcePage": 541,
+      "targetPage": 150,
+      "content": "矩阵多项式先提公共左或右因子，构造乘积等于非零倍单位阵。标量单位阵加幂零矩阵可用有限几何和求逆（须验证幂零）；不可从 AB=AC 直接消去不可逆 A。"
+    },
+    {
+      "id": "K5",
+      "sourcePage": 542,
+      "targetPage": 152,
+      "content": "初等矩阵由对应操作作用于单位矩阵得到，行变换左乘、列变换右乘；逆向还原从同侧乘逆矩阵。"
+    },
+    {
+      "id": "K6",
+      "sourcePage": 542,
+      "targetPage": 155,
+      "content": ""
+    },
+    {
+      "id": "L1",
+      "sourcePage": 543,
+      "targetPage": 163,
+      "content": "系数行线性组合为零，则增广列对应组合也须为零；可先用该必要条件排除不可行参数，再比较秩分类。"
+    },
+    {
+      "id": "L2",
+      "sourcePage": 543,
+      "targetPage": 154,
+      "content": "列向量乘行向量的每列为同一列向量的倍数。AB=0 则 B 的每列均为 A 的齐次解。n≥2 方阵的伴随矩阵秩：r(A)=n 时为 n，r(A)=n-1 时为1，更低时为0（辅助）。"
+    },
+    {
+      "id": "L3",
+      "sourcePage": 544,
+      "targetPage": 159,
+      "content": "公共齐次解可将全部方程纵向拼接后消元；给出基础解系时先写线性组合参数式，再消去参数得到等价方程组，矩阵形式不唯一。"
+    },
+    {
+      "id": "L4",
+      "sourcePage": 544,
+      "targetPage": 161,
+      "content": "若若干向量都是同一非齐次方程的解，系数和为1的线性组合仍为特解，系数和为0的组合为齐次解。自由度为 n-r，齐次方向必须找全且独立。"
+    },
+    {
+      "id": "M1",
+      "sourcePage": 545,
+      "targetPage": 178,
+      "content": "过点 P 作与已知直线垂直且相交的直线：令交点 \\(M=Q_0+t\\boldsymbol d\\)，用 \\((M-P)\\cdot\\boldsymbol d=0\\) 求 t。若 P 不在已知直线上，M-P 作方向；若 P 在线上，任选与 d 垂直的非零方向。"
+    },
+    {
+      "id": "M2",
+      "sourcePage": 545,
+      "targetPage": 180,
+      "content": ""
+    },
+    {
+      "id": "N1",
+      "sourcePage": 546,
+      "targetPage": 183,
+      "content": "概率和为1不足以证明两个事件对立，仍须验证互斥与并集条件。"
+    },
+    {
+      "id": "N2",
+      "sourcePage": 546,
+      "targetPage": 189,
+      "content": ""
+    },
+    {
+      "id": "O1",
+      "sourcePage": 547,
+      "targetPage": 197,
+      "content": ""
+    },
+    {
+      "id": "O2",
+      "sourcePage": 547,
+      "targetPage": 202,
+      "content": ""
+    }
+  ],
+  "counts": {
+    "formalPoints": 169,
+    "plotSupplements": 2,
+    "methods": 70,
+    "examples": 47,
+    "blanks": 142,
+    "mathExpressions": 571,
+    "figures": 9
+  }
+}

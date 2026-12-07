@@ -1,0 +1,12 @@
+#englishEN136View iframe {
+ display:block;
+ width:100%;
+ min-height:720px;
+ height:calc(100dvh - 110px);
+ border:0;
+ border-radius:14px;
+ background:var(--paper);
+}
+@media(max-width:720px){
+ #englishEN136View iframe {min-height:540px;height:calc(100dvh - 125px)}
+}

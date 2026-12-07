@@ -1,0 +1,506 @@
+[
+  {
+    "id": "7.1.1a",
+    "source": "主教材印刷254页",
+    "kind": "补充正文",
+    "html": "<p>书中密钥的表现形式包括单词、短语或一串数字；加密算法或解密算法是与密钥对应的数学函数。</p>"
+  },
+  {
+    "id": "7.1.1b",
+    "source": "主教材印刷254—255页",
+    "kind": "知识对照表",
+    "html": "<p class=\"source\">例7.1 字母替换表（大写）</p><div style=\"overflow-x:auto;max-width:100%\"><table><thead><tr><th>原字母</th><th>替换字母</th></tr></thead><tbody><tr><td>ABCDEFGHIJKLM</td><td>NOPQRSTUVWXYZ</td></tr><tr><td>NOPQRSTUVWXYZ</td><td>ABCDEFGHIJKLM</td></tr></tbody></table></div>"
+  },
+  {
+    "id": "7.1.1b",
+    "source": "主教材印刷254页",
+    "kind": "重点挖空",
+    "html": "<p>ROT13的密钥是<button class=\"blank\" type=\"button\" aria-label=\"显示重点答案\" aria-pressed=\"false\" data-id=\"c015-1\"><span class=\"mask\">＿＿＿＿</span><span class=\"answer\" hidden>13</span></button>。</p>"
+  },
+  {
+    "id": "7.1.1d",
+    "source": "教材印刷255页 · 图7.1 对称加密示意图",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷255页 · 图7.1 对称加密示意图\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷255页 · 图7.1 对称加密示意图</figcaption></figure>"
+  },
+  {
+    "id": "7.1.1d",
+    "source": "主教材印刷256页",
+    "kind": "补充正文",
+    "html": "<p>教材英文全称：DES（data encryption standard，数据加密标准）；AES（advanced encryption standard，高级加密标准）；SM4（国家商用密码算法）。教材表7.1还列IDEA（欧洲数据加密标准）。</p>"
+  },
+  {
+    "id": "7.1.1e",
+    "source": "教材印刷256页 · 图7.2 非对称加密示意图",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷256页 · 图7.2 非对称加密示意图\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷256页 · 图7.2 非对称加密示意图</figcaption></figure>"
+  },
+  {
+    "id": "7.1.1e",
+    "source": "教材印刷257页 · 图7.3 非对称加密和解密的过程",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷257页 · 图7.3 非对称加密和解密的过程\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷257页 · 图7.3 非对称加密和解密的过程</figcaption></figure>"
+  },
+  {
+    "id": "7.1.1f",
+    "source": "主教材印刷256—257页",
+    "kind": "补充正文",
+    "html": "<p>教材记载RSA于1977年提出，并列举1024、2048、3072、4096位作为实际应用中的密钥长度示例。</p>"
+  },
+  {
+    "id": "7.1.1f",
+    "source": "教材印刷257页 · 图7.4 RSA密钥",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷257页 · 图7.4 RSA密钥\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷257页 · 图7.4 RSA密钥</figcaption></figure>"
+  },
+  {
+    "id": "7.1.1i",
+    "source": "主教材印刷258页",
+    "kind": "知识对照表",
+    "html": "<p class=\"source\">表7.1 两种加密方式的比较（教材口径）</p><div style=\"overflow-x:auto;max-width:100%\"><table><thead><tr><th>比较项目</th><th>对称加密</th><th>非对称加密</th></tr></thead><tbody><tr><td>应用</td><td>大量文件内容</td><td>少量核心数据、数字签名</td></tr><tr><td>速度</td><td>快</td><td>慢</td></tr><tr><td>密钥保密性</td><td>密钥保密</td><td>私钥保密、公钥公开</td></tr><tr><td>分发管理</td><td>复杂、代价高</td><td>简单</td></tr><tr><td>n个用户的密钥数</td><td>n(n−1)/2</td><td>2n</td></tr><tr><td>代表算法</td><td>DES、AES、IDEA</td><td>RSA、ECC</td></tr></tbody></table></div>"
+  },
+  {
+    "id": "7.1.2a",
+    "source": "主教材印刷259页",
+    "kind": "补充正文",
+    "html": "<p>例7.4的电子订单约定每套1000元，3个月后交付100套，任一方违约支付3万元。教材用这一案例说明签名的身份确认、不可抵赖及防止篡改三项要求。</p>"
+  },
+  {
+    "id": "7.1.3",
+    "source": "教材印刷260页 · 图7.5 生成消息摘要",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷260页 · 图7.5 生成消息摘要\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷260页 · 图7.5 生成消息摘要</figcaption></figure>"
+  },
+  {
+    "id": "7.1.3",
+    "source": "主教材印刷260页",
+    "kind": "补充正文",
+    "html": "<p>教材例7.5通过搜索SHA-256在线工具，输入“同济大学”生成固定长度摘要。英文缩写：MD5（message digest algorithm 5），SHA-256（secure hash algorithm 256-bit）。</p>"
+  },
+  {
+    "id": "7.1.4",
+    "source": "教材印刷261页 · 图7.6 对消息附加签名的生成与使用",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷261页 · 图7.6 对消息附加签名的生成与使用\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷261页 · 图7.6 对消息附加签名的生成与使用</figcaption></figure>"
+  },
+  {
+    "id": "7.2.1a",
+    "source": "主教材印刷261页",
+    "kind": "补充正文",
+    "html": "<p>BTC是bitcoin的缩写；教材列举网银、支付宝和微信支付作为电子货币的相关实例。</p>"
+  },
+  {
+    "id": "7.2.1b",
+    "source": "主教材印刷262页",
+    "kind": "补充正文",
+    "html": "<p>教材讨论传统交易的两项问题：中介收取手续费带来交易成本；交易记录由中介维护，需要信任中介。图7.7将总账簿中6条交易分散为三个区块的子账簿。</p>"
+  },
+  {
+    "id": "7.2.1b",
+    "source": "教材印刷262页 · 图7.7 账簿",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷262页 · 图7.7 账簿\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷262页 · 图7.7 账簿</figcaption></figure>"
+  },
+  {
+    "id": "7.2.1b",
+    "source": "教材印刷263页 · 图7.8 区块链",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷263页 · 图7.8 区块链\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷263页 · 图7.8 区块链</figcaption></figure>"
+  },
+  {
+    "id": "7.2.1c",
+    "source": "主教材印刷263页",
+    "kind": "补充正文",
+    "html": "<p>教材交易示例是小张向小李转账5个比特币；交易经签名和广播、节点验证、进入交易池、打包区块、全网验证后记账。</p>"
+  },
+  {
+    "id": "7.2.1d",
+    "source": "主教材印刷264页",
+    "kind": "补充正文",
+    "html": "<p>教材将工作量证明的条件表示为：SHA-256（随机数，父区块哈希值，交易池中的交易）小于某一指定值；找到解后公布，由其他节点验证。</p>"
+  },
+  {
+    "id": "7.2.1e",
+    "source": "主教材印刷264页",
+    "kind": "知识对照表",
+    "html": "<p class=\"source\">表7.2 比特币的奖励办法（原书历史示例）</p><div style=\"overflow-x:auto;max-width:100%\"><table><thead><tr><th>总量/BTC</th><th>奖励数量/BTC</th></tr></thead><tbody><tr><td>总量＜1050万</td><td>50</td></tr><tr><td>1050万≤总量＜1575万</td><td>25</td></tr><tr><td>1575万≤总量＜1837.5万</td><td>12.5</td></tr></tbody></table></div>"
+  },
+  {
+    "id": "7.2.1f",
+    "source": "教材印刷264页 · 图7.9 银行账号与钱包地址",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷264页 · 图7.9 银行账号与钱包地址\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷264页 · 图7.9 银行账号与钱包地址</figcaption></figure>"
+  },
+  {
+    "id": "7.2.1f",
+    "source": "教材印刷265页 · 图7.10 私钥、公钥、钱包地址的关系",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷265页 · 图7.10 私钥、公钥、钱包地址的关系\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷265页 · 图7.10 私钥、公钥、钱包地址的关系</figcaption></figure>"
+  },
+  {
+    "id": "7.2.2a",
+    "source": "教材印刷265页 · 图7.11 区块链",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷265页 · 图7.11 区块链\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷265页 · 图7.11 区块链</figcaption></figure>"
+  },
+  {
+    "id": "7.2.2a",
+    "source": "主教材印刷266页",
+    "kind": "补充正文",
+    "html": "<p>Nonce是number used once的缩写；教材举符合特定数量前导零作为区块哈希目标的示例。</p>"
+  },
+  {
+    "id": "7.2.2a",
+    "source": "主教材印刷266页",
+    "kind": "重点挖空",
+    "html": "<p>工作量证明的英文缩写为<button class=\"blank\" type=\"button\" aria-label=\"显示重点答案\" aria-pressed=\"false\" data-id=\"c015-2\"><span class=\"mask\">＿＿＿＿</span><span class=\"answer\" hidden>PoW</span></button>。</p>"
+  },
+  {
+    "id": "7.2.2b",
+    "source": "教材印刷266页 · 图7.12 Merkle树根",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷266页 · 图7.12 Merkle树根\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷266页 · 图7.12 Merkle树根</figcaption></figure>"
+  },
+  {
+    "id": "7.2.3a",
+    "source": "主教材印刷267页",
+    "kind": "补充正文",
+    "html": "<p>区块链2.0的应用还包括众筹、股权交易、贷款管理及金融衍生工具；3.0的应用还包括域名、邮件、鉴证等。</p>"
+  },
+  {
+    "id": "7.2.3b",
+    "source": "教材印刷268页 · 表7.3 生产账本",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷268页 · 表7.3 生产账本\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷268页 · 表7.3 生产账本</figcaption></figure>"
+  },
+  {
+    "id": "7.2.3b",
+    "source": "教材印刷268页 · 表7.4 运输账本",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷268页 · 表7.4 运输账本\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷268页 · 表7.4 运输账本</figcaption></figure>"
+  },
+  {
+    "id": "7.2.3b",
+    "source": "教材印刷268页 · 表7.5 销售账本",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷268页 · 表7.5 销售账本\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷268页 · 表7.5 销售账本</figcaption></figure>"
+  },
+  {
+    "id": "7.3a",
+    "source": "主教材印刷269页",
+    "kind": "补充正文",
+    "html": "<p>原书安装方式：进入Anaconda Prompt，执行pip install rsa；然后导入rsa，调用rsa.newkeys(n)获得密钥对。例7.7为16位密钥的教学演示。</p>"
+  },
+  {
+    "id": "8.1.1b",
+    "source": "主教材印刷273—274页",
+    "kind": "补充正文",
+    "html": "<p>教材还列举早稻田大学人形机器人，能进行简单对话、走动及抓取物体；大模型浪潮举文心一言、Copilot、LLaMA、SAM、Sora为例。</p>"
+  },
+  {
+    "id": "8.1.2b",
+    "source": "主教材印刷274页",
+    "kind": "补充正文",
+    "html": "<p>机器视觉的教材实例：人脸识别、目标追踪、自动驾驶；机器听觉实例：语音识别、语音合成。基于规则的思维常见于专家系统和决策支持系统。</p>"
+  },
+  {
+    "id": "8.1.2c",
+    "source": "教材印刷275页 · 图8.1 深度学习、机器学习与人工智能关系",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷275页 · 图8.1 深度学习、机器学习与人工智能关系\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷275页 · 图8.1 深度学习、机器学习与人工智能关系</figcaption></figure>"
+  },
+  {
+    "id": "8.1.3a",
+    "source": "教材印刷276页 · 图8.2 模式识别中的模式",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷276页 · 图8.2 模式识别中的模式\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷276页 · 图8.2 模式识别中的模式</figcaption></figure>"
+  },
+  {
+    "id": "8.1.3a",
+    "source": "主教材印刷276页",
+    "kind": "补充正文",
+    "html": "<p>教材用8幅不同写法的数字3说明“共同特征相同、具体模式不同”。模式识别还应用于金融风险评估。</p>"
+  },
+  {
+    "id": "8.1.3e",
+    "source": "主教材印刷278页",
+    "kind": "补充正文",
+    "html": "<p>智能控制的应用举例：无人驾驶、家庭自动化、电力系统、医疗设备。智能机器人具有感知、推理及决策能力。</p>"
+  },
+  {
+    "id": "8.2.1a",
+    "source": "教材印刷279页 · 图8.3—8.4 模型训练及预测",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷279页 · 图8.3—8.4 模型训练及预测\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷279页 · 图8.3—8.4 模型训练及预测</figcaption></figure>"
+  },
+  {
+    "id": "8.2.1a",
+    "source": "教材印刷279页 · 图8.5 传统编程示意",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷279页 · 图8.5 传统编程示意\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷279页 · 图8.5 传统编程示意</figcaption></figure>"
+  },
+  {
+    "id": "8.2.1a",
+    "source": "教材印刷279页 · 图8.6 机器学习的一般过程",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷279页 · 图8.6 机器学习的一般过程\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷279页 · 图8.6 机器学习的一般过程</figcaption></figure>"
+  },
+  {
+    "id": "8.2.1a",
+    "source": "主教材印刷279页",
+    "kind": "补充正文",
+    "html": "<p>教材把传统编程的目的概括为程序，把机器学习的目的概括为性能良好的模型；并指出机器学习所得知识可积累和传播。</p>"
+  },
+  {
+    "id": "8.2.1b",
+    "source": "主教材印刷279页",
+    "kind": "补充正文",
+    "html": "<p>Iris数据集由Ronald Fisher于1936年收集整理；教材另举Adult（成年人口）、Wine（红酒）数据集。</p>"
+  },
+  {
+    "id": "8.2.1b",
+    "source": "教材印刷280页 · 图8.7 数据集、训练集和测试集",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷280页 · 图8.7 数据集、训练集和测试集\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷280页 · 图8.7 数据集、训练集和测试集</figcaption></figure>"
+  },
+  {
+    "id": "8.2.1c",
+    "source": "主教材印刷280—281页",
+    "kind": "补充正文",
+    "html": "<p>教材区分训练样本和测试样本；特征可为数值、文本、音频或图像，选择何种特征影响模型性能，选择何种标签取决于应用目的。</p>"
+  },
+  {
+    "id": "8.2.1d",
+    "source": "教材印刷281页 · 图8.8—8.9 特征矩阵X和目标数组y",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷281页 · 图8.8—8.9 特征矩阵X和目标数组y\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷281页 · 图8.8—8.9 特征矩阵X和目标数组y</figcaption></figure>"
+  },
+  {
+    "id": "8.2.1e",
+    "source": "教材印刷282页 · 图8.10 机器学习的分类",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷282页 · 图8.10 机器学习的分类\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷282页 · 图8.10 机器学习的分类</figcaption></figure>"
+  },
+  {
+    "id": "8.2.1e",
+    "source": "教材印刷282页 · 图8.11 监督学习",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷282页 · 图8.11 监督学习\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷282页 · 图8.11 监督学习</figcaption></figure>"
+  },
+  {
+    "id": "8.2.1e",
+    "source": "主教材印刷282页",
+    "kind": "补充正文",
+    "html": "<p>教材图8.11的11个已知样本中有6个三角形、5个圆点；坐标形成特征矩阵，形状类别形成标签。</p>"
+  },
+  {
+    "id": "8.2.1f",
+    "source": "教材印刷283页 · 图8.13 无监督学习",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷283页 · 图8.13 无监督学习\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷283页 · 图8.13 无监督学习</figcaption></figure>"
+  },
+  {
+    "id": "8.2.1f",
+    "source": "教材印刷284页 · 图8.14 电影数据聚类",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷284页 · 图8.14 电影数据聚类\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷284页 · 图8.14 电影数据聚类</figcaption></figure>"
+  },
+  {
+    "id": "8.2.1f",
+    "source": "主教材印刷283页",
+    "kind": "补充正文",
+    "html": "<p>教材还列举降维、生成模型等无监督学习方法，图8.13展示30个无标签点经过学习形成3类。</p>"
+  },
+  {
+    "id": "8.2.1g",
+    "source": "教材印刷284页 · 图8.15 半监督学习",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷284页 · 图8.15 半监督学习\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷284页 · 图8.15 半监督学习</figcaption></figure>"
+  },
+  {
+    "id": "8.2.1h",
+    "source": "教材印刷284页 · 图8.16 强化学习",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷284页 · 图8.16 强化学习\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷284页 · 图8.16 强化学习</figcaption></figure>"
+  },
+  {
+    "id": "8.2.1h",
+    "source": "主教材印刷285页",
+    "kind": "补充正文",
+    "html": "<p>教材以2016年AlphaGo举例，说明强化学习是其中的关键技术之一。</p>"
+  },
+  {
+    "id": "8.2.2a",
+    "source": "教材印刷283页 · 图8.12 线性回归",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷283页 · 图8.12 线性回归\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷283页 · 图8.12 线性回归</figcaption></figure>"
+  },
+  {
+    "id": "8.2.2a",
+    "source": "教材印刷286页 · 图8.17 列表转换为二维矩阵",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷286页 · 图8.17 列表转换为二维矩阵\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷286页 · 图8.17 列表转换为二维矩阵</figcaption></figure>"
+  },
+  {
+    "id": "8.2.2a",
+    "source": "主教材印刷285页",
+    "kind": "知识对照表",
+    "html": "<p class=\"source\">表8.1 数学和物理成绩（原书数据）</p><div style=\"overflow-x:auto;max-width:100%\"><table><thead><tr><th>序号</th><th>数学</th><th>物理</th></tr></thead><tbody><tr><td>1</td><td>136</td><td>97</td></tr><tr><td>2</td><td>125</td><td>91</td></tr><tr><td>3</td><td>122</td><td>92</td></tr><tr><td>4</td><td>87</td><td>76</td></tr><tr><td>5</td><td>108</td><td>93</td></tr><tr><td>6</td><td>113</td><td>85</td></tr><tr><td>7</td><td>111</td><td>82</td></tr><tr><td>8</td><td>70</td><td>78</td></tr><tr><td>9</td><td>94</td><td>78</td></tr><tr><td>10</td><td>74</td><td>73</td></tr></tbody></table></div>"
+  },
+  {
+    "id": "8.2.2b",
+    "source": "配套书印刷38页",
+    "kind": "知识对照表",
+    "html": "<p class=\"source\">配套表7.1 居民人均消费支出与GDP</p><div style=\"overflow-x:auto;max-width:100%\"><table><thead><tr><th>年份</th><th>人均消费支出/元</th><th>人均GDP/元</th></tr></thead><tbody><tr><td>2015</td><td>15712</td><td>49351</td></tr><tr><td>2016</td><td>17111</td><td>53980</td></tr><tr><td>2017</td><td>18322</td><td>59660</td></tr><tr><td>2018</td><td>19853</td><td>64644</td></tr><tr><td>2019</td><td>21559</td><td>70892</td></tr><tr><td>2020</td><td>21210</td><td>72447</td></tr><tr><td>2021</td><td>24100</td><td>80976</td></tr><tr><td>2022</td><td>24538</td><td>85698</td></tr><tr><td>2023</td><td>26796</td><td>89358</td></tr><tr><td>2024</td><td>28227</td><td>95749</td></tr></tbody></table></div>"
+  },
+  {
+    "id": "8.2.2c",
+    "source": "配套书印刷39页",
+    "kind": "知识对照表",
+    "html": "<p class=\"source\">配套表7.2 学习时间和成绩</p><div style=\"overflow-x:auto;max-width:100%\"><table><thead><tr><th>学习时间/h</th><th>成绩</th></tr></thead><tbody><tr><td>0.5</td><td>10</td></tr><tr><td>1</td><td>13</td></tr><tr><td>1.5</td><td>20</td></tr><tr><td>2</td><td>50</td></tr><tr><td>2.5</td><td>48</td></tr><tr><td>3</td><td>75</td></tr><tr><td>3.5</td><td>73</td></tr><tr><td>4</td><td>81</td></tr><tr><td>4.5</td><td>64</td></tr><tr><td>5</td><td>90</td></tr><tr><td>5.5</td><td>93</td></tr></tbody></table></div>"
+  },
+  {
+    "id": "8.2.2d",
+    "source": "主教材印刷287—288页",
+    "kind": "补充正文",
+    "html": "<p>教材将kNN的步骤概括为计算距离、选择邻居、决策分类；图8.11在k=3时两个邻居为三角、一个为圆点，故判为三角。train_test_split的默认拆分比例为75:25，返回训练及测试特征矩阵、训练及测试目标数组。</p>"
+  },
+  {
+    "id": "8.2.2d",
+    "source": "主教材印刷287页",
+    "kind": "重点挖空",
+    "html": "<p>k近邻最常用的决策规则是<button class=\"blank\" type=\"button\" aria-label=\"显示重点答案\" aria-pressed=\"false\" data-id=\"c015-3\"><span class=\"mask\">＿＿＿＿</span><span class=\"answer\" hidden>多数投票</span></button>。</p>"
+  },
+  {
+    "id": "8.2.2f",
+    "source": "教材印刷288页 · 图8.18 k均值算法基本思想",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷288页 · 图8.18 k均值算法基本思想\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷288页 · 图8.18 k均值算法基本思想</figcaption></figure>"
+  },
+  {
+    "id": "8.2.2f",
+    "source": "教材印刷290页 · 图8.19 k均值聚类结果",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷290页 · 图8.19 k均值聚类结果\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷290页 · 图8.19 k均值聚类结果</figcaption></figure>"
+  },
+  {
+    "id": "8.2.2f",
+    "source": "主教材印刷289页",
+    "kind": "知识对照表",
+    "html": "<p class=\"source\">表8.2 电影数据</p><div style=\"overflow-x:auto;max-width:100%\"><table><thead><tr><th>电影</th><th>动作A</th><th>动作B</th></tr></thead><tbody><tr><td>战狼</td><td>100</td><td>5</td></tr><tr><td>红海行动</td><td>95</td><td>3</td></tr><tr><td>碟中谍6</td><td>105</td><td>31</td></tr><tr><td>前任3</td><td>2</td><td>59</td></tr><tr><td>春娇与志明</td><td>3</td><td>60</td></tr><tr><td>泰坦尼克号</td><td>10</td><td>80</td></tr></tbody></table></div>"
+  },
+  {
+    "id": "8.2.2g",
+    "source": "配套书印刷41—42页",
+    "kind": "知识对照表",
+    "html": "<p class=\"source\">配套表7.5 鸢尾花特征值</p><div style=\"overflow-x:auto;max-width:100%\"><table><thead><tr><th>sepal_length/cm</th><th>sepal_width/cm</th></tr></thead><tbody><tr><td>5.1</td><td>3.5</td></tr><tr><td>4.9</td><td>3</td></tr><tr><td>4.7</td><td>3.2</td></tr><tr><td>4.6</td><td>3.1</td></tr><tr><td>7</td><td>3.2</td></tr><tr><td>6.4</td><td>3.2</td></tr><tr><td>6.9</td><td>3.1</td></tr><tr><td>5.5</td><td>2.3</td></tr><tr><td>6.3</td><td>3.3</td></tr><tr><td>5.8</td><td>2.7</td></tr><tr><td>7.1</td><td>3</td></tr><tr><td>6.3</td><td>2.9</td></tr></tbody></table></div>"
+  },
+  {
+    "id": "8.3.1a",
+    "source": "教材印刷291页 · 图8.20 神经元结构",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷291页 · 图8.20 神经元结构\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷291页 · 图8.20 神经元结构</figcaption></figure>"
+  },
+  {
+    "id": "8.3.1a",
+    "source": "教材印刷291页 · 图8.21 MP模型",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷291页 · 图8.21 MP模型\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷291页 · 图8.21 MP模型</figcaption></figure>"
+  },
+  {
+    "id": "8.3.1a",
+    "source": "教材印刷292页 · 图8.22 阶跃函数",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷292页 · 图8.22 阶跃函数\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷292页 · 图8.22 阶跃函数</figcaption></figure>"
+  },
+  {
+    "id": "8.3.1a",
+    "source": "主教材印刷290—292页",
+    "kind": "补充正文",
+    "html": "<p>教材说明细胞体接受信号后改变电位，超过阈值时兴奋，通过轴突向其他神经元发送信号；阶跃输出1和0分别代表激活与抑制。</p>"
+  },
+  {
+    "id": "8.3.1a",
+    "source": "主教材印刷292页",
+    "kind": "重点挖空",
+    "html": "<p>阶跃函数输出1和0，分别对应<button class=\"blank\" type=\"button\" aria-label=\"显示重点答案\" aria-pressed=\"false\" data-id=\"c015-4\"><span class=\"mask\">＿＿＿＿</span><span class=\"answer\" hidden>激活、抑制</span></button>。</p>"
+  },
+  {
+    "id": "8.3.2a",
+    "source": "教材印刷292页 · 图8.23 感知机",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷292页 · 图8.23 感知机\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷292页 · 图8.23 感知机</figcaption></figure>"
+  },
+  {
+    "id": "8.3.2a",
+    "source": "教材印刷293页 · 图8.24—8.25 与运算和或运算",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷293页 · 图8.24—8.25 与运算和或运算\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷293页 · 图8.24—8.25 与运算和或运算</figcaption></figure>"
+  },
+  {
+    "id": "8.3.2a",
+    "source": "主教材印刷292页",
+    "kind": "补充正文",
+    "html": "<p>教材记载1957年Frank Rosenblatt提出感知机，输入层神经元数量取决于样本的特征数。</p>"
+  },
+  {
+    "id": "8.3.2b",
+    "source": "教材印刷293页 · 图8.26 单隐含层神经网络",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷293页 · 图8.26 单隐含层神经网络\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷293页 · 图8.26 单隐含层神经网络</figcaption></figure>"
+  },
+  {
+    "id": "8.3.2b",
+    "source": "教材印刷294页 · 图8.27 双隐含层神经网络",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷294页 · 图8.27 双隐含层神经网络\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷294页 · 图8.27 双隐含层神经网络</figcaption></figure>"
+  },
+  {
+    "id": "8.3.2c",
+    "source": "教材印刷295页 · 图8.28 鸢尾花分类感知机",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷295页 · 图8.28 鸢尾花分类感知机\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷295页 · 图8.28 鸢尾花分类感知机</figcaption></figure>"
+  },
+  {
+    "id": "8.3.3b",
+    "source": "主教材印刷296页",
+    "kind": "补充正文",
+    "html": "<p>教材对框架的用途举例：TensorFlow主要用于工业界；PyTorch基于Python、常用于大学机器学习课程；Keras提供高层API；PaddlePaddle用于图像、语音、自然语言处理和推荐等。</p>"
+  },
+  {
+    "id": "8.4a",
+    "source": "主教材印刷296—297页",
+    "kind": "补充正文",
+    "html": "<p>MNIST英文全称为Modified National Institute of Standards and Technology；原书安装命令为pip install torch，以及pip install torch torchvision torchaudio。教材数据路径分别为C:/TEST/mnist_train.csv及C:/TEST/mnist_test.csv。</p>"
+  },
+  {
+    "id": "8.4a",
+    "source": "主教材印刷296—297页",
+    "kind": "教材代码结构摘编",
+    "html": "<p class=\"source\">教材代码步骤（按原书变量及流程整理）</p><pre class=\"python-code\"><code>import numpy as np\nimport pandas as pd\nimport torch\nimport torch.nn as nn\nimport torch.utils.data\nimport matplotlib.pyplot as plt\ndf_train = pd.read_csv(&#x27;C:/TEST/mnist_train.csv&#x27;, header=None)\ndf_test = pd.read_csv(&#x27;C:/TEST/mnist_test.csv&#x27;, header=None)\nX_train = df_train.iloc[:, 1:].values.astype(np.float32)\ny_train = df_train.iloc[:, 0].values.astype(np.int64)\nX_test = df_test.iloc[:, 1:].values.astype(np.float32)\ny_test = df_test.iloc[:, 0].values.astype(np.int64)\nX_train, y_train = torch.tensor(X_train), torch.tensor(y_train)\nX_test, y_test = torch.tensor(X_test), torch.tensor(y_test)\ntrain_loader = torch.utils.data.DataLoader(torch.utils.data.TensorDataset(X_train,y_train), batch_size=64, shuffle=True)\ntest_loader = torch.utils.data.DataLoader(torch.utils.data.TensorDataset(X_test,y_test), batch_size=1000, shuffle=False)</code></pre>"
+  },
+  {
+    "id": "8.4b",
+    "source": "主教材印刷297—298页",
+    "kind": "教材代码结构摘编",
+    "html": "<p class=\"source\">教材代码步骤（按原书变量及流程整理）</p><pre class=\"python-code\"><code>model = nn.Sequential(nn.Flatten(), nn.Linear(28*28,128), nn.ReLU(), nn.Linear(128,64), nn.ReLU(), nn.Linear(64,10))\ndevice = torch.device(&#x27;cuda&#x27; if torch.cuda.is_available() else &#x27;cpu&#x27;)\nmodel.to(device)\ncriterion = nn.CrossEntropyLoss()\noptimizer = torch.optim.SGD(model.parameters(), lr=0.01)\nnum_epochs = 10\nfor epoch in range(num_epochs):\n    model.train()\n    for batch_idx, (images, labels) in enumerate(train_loader):\n        images, labels = images.to(device), labels.to(device)\n        outputs = model(images)\n        loss = criterion(outputs, labels)\n        optimizer.zero_grad()\n        loss.backward()\n        optimizer.step()\n        if (batch_idx+1) % 100 == 0:\n            print(f&#x27;Epoch [{epoch+1}/{num_epochs}], Step [{batch_idx+1}/{len(train_loader)}], Loss: {loss.item():.4f}&#x27;)</code></pre>"
+  },
+  {
+    "id": "8.4c",
+    "source": "主教材印刷298—299页",
+    "kind": "教材代码结构摘编",
+    "html": "<p class=\"source\">教材代码步骤（按原书变量及流程整理）</p><pre class=\"python-code\"><code>sample_image = X_test[0].reshape(28,28)\nsample_image_tensor = torch.tensor(sample_image, dtype=torch.float32).unsqueeze(0).unsqueeze(0).to(device)\nsample_image_tensor.requires_grad = False\noutput = model(sample_image_tensor)\n_, prediction = torch.max(output.data, 1)\npredicted_digit = prediction.item()\nprint(f&#x27;The predicted digit for the sample image is: {predicted_digit}&#x27;)\nplt.imshow(sample_image, cmap=&#x27;gray&#x27;)\nplt.title(f&#x27;Predicted Digit: {predicted_digit}&#x27;)\nplt.show()</code></pre>"
+  },
+  {
+    "id": "8.4c",
+    "source": "教材印刷299页 · 图8.29 识别的手写数字",
+    "kind": "教材局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"教材印刷299页 · 图8.29 识别的手写数字\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">教材印刷299页 · 图8.29 识别的手写数字</figcaption></figure>"
+  },
+  {
+    "id": "8.4d",
+    "source": "主教材印刷300页",
+    "kind": "补充正文",
+    "html": "<p>按原书出版时的描述，Sora是文生视频大模型，书中举最长60秒的视频为例；GPT参数主要指网络连接权重和阈值。这里仅记录教材描述。</p>"
+  }
+]

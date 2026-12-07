@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>第1章 计算机系统 · 龚8原书文字</title><style>*{box-sizing:border-box}
+body{margin:0;background:#e0ebe0;color:#1d352b;font:16px system-ui,sans-serif}
+header{position:sticky;top:0;z-index:1;display:flex;align-items:center;flex-wrap:wrap;gap:.65rem;padding:.8rem max(1rem,calc((100% - 965px)/2));background:#d3e4d5;border-bottom:1px solid #b6cbb9}
+select,input,button{font:inherit;padding:.36rem;color:inherit;background:#f0f6ee;border:1px solid #a7c0aa;border-radius:.35rem}
+input{width:5rem}form{display:flex;gap:.35rem;align-items:center}a{color:#175949}
+main{max-width:965px;margin:1rem auto 3rem;padding:clamp(1rem,4vw,2.8rem);background:#f0f5eb;border:1px solid #bccfbd;border-radius:.75rem;line-height:1.85}
+h1,h3{color:#19503c;line-height:1.45}h1{margin-top:0}section{margin-top:1.7rem;scroll-margin:8rem}
+.page{border-bottom:1px solid #c7d8c7;padding-bottom:.35rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem;color:#40604e}
+.literal,pre{white-space:pre-wrap;overflow-wrap:anywhere}p{margin:.65em 0}footer{margin-top:2rem}
+@media(max-width:600px){main{margin:.5rem}}
+figure{margin:1rem 0}figure img{max-width:100%;height:auto}figcaption{color:#426753}
+.wide{overflow-x:auto}table{border-collapse:collapse;width:100%;background:#f8fbf6}th,td{padding:.45rem .6rem;border:1px solid #b6cdb9;text-align:left}th{background:#d7e7d9}
+.practice,.eq{margin:1rem 0;padding:.65rem;background:#e4efe2;border-radius:.35rem}.practice a,.blank{margin-left:.55rem}.eq img{display:block;max-width:100%;height:auto;margin:.4rem 0}
+.board-image{position:relative}.board-image img{display:block}.board-marker{position:absolute;background:#17684e;color:white;border-radius:1em;padding:0 .35em;transform:translate(-50%,-50%)}
+.blank{padding:0 .25em;border:0;border-bottom:2px solid #3b7056;background:transparent;border-radius:0;font:inherit;color:#18553e}.blank .answer{font-weight:650}.code{background:#e3eee4;padding:.4em .6em}.source-diagram{text-align:center}.source-diagram img{display:block;margin:auto}
+.truth-tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.8rem;align-items:start}.truth-tables th,.truth-tables td{padding:.25rem .32rem;text-align:center}.truth-tables caption{font-weight:650}
+main section[id^="p"]{content-visibility:auto;contain-intrinsic-block-size:auto 850px}.book-subheading{font-size:1.1em;font-weight:750;line-height:1.45;color:#19503c;margin:1.35em 0 .35em}.book-page-number{font-size:.85rem;color:#526c5c;margin:0 0 .45rem}section[id]{scroll-margin-top:8rem}.book-example-label{font-size:1.08em;font-weight:800;color:#19503c;margin-right:.5em}
+.system-overview .hd-tree { margin: 0; padding: 0; }
+.system-overview .hd-tree li { border: 0; margin: 0; padding: 0; }
+.system-overview .hd-panel { container-type: inline-size; }
+.system-overview .hd-panel > ul > li > span { display: block; text-align: center; margin-bottom: .75rem; }
+.system-overview .hd-panel > ul > li > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.system-overview .hd-panel > ul > li > ul > li { border: 1px solid #accabc; border-radius: .45rem; padding: .65rem; }
+.system-overview .hd-panel > ul > li > ul > li > span { display: block; background: #dfede3; border-radius: .25rem; padding: .2rem .5rem; }
+.system-overview .hd-panel > ul > li > ul > li > ul > li { margin-top: .55rem; }
+.system-overview .hd-panel > ul > li > ul > li > ul > li > span { display: block; border-bottom: 1px solid #bed5c8; margin-bottom: .15rem; }
+.system-overview .hd-tree .hd-tree .hd-tree .hd-tree li { padding: .15rem 0; overflow-wrap: anywhere; }
+@container (max-width: 32rem) {
+  .system-overview .hd-panel > ul > li > ul { grid-template-columns: minmax(0, 1fr); }
+}
+</style><style id="python-reading-style">
+.python-example{margin:1.3rem 0 1.55rem;padding:1rem clamp(.75rem,2vw,1.25rem);border:1px solid #b6cbb9;border-radius:.55rem;background:#e6efe4}
+.python-example h3{margin:0 0 .65rem;font-size:1.05em}.python-example pre{margin:0;padding:.85rem 1rem;color:#1b382f;background:#f8fbf5;border:1px solid #c4d4c4;border-radius:.35rem;overflow-x:auto;white-space:pre;overflow-wrap:normal;font: .9em/1.65 Consolas,"Cascadia Mono",monospace}.python-example code{font:inherit}.python-example p:last-child{margin:.65rem 0 0;color:#355548}
+.book-subheading{font-size:1.1em;font-weight:750;line-height:1.45;color:#19503c;margin:1.35em 0 .35em}.book-page-number{font-size:.85rem;color:#526c5c;margin:0 0 .45rem}section[id]{scroll-margin-top:8rem}.book-example-label{font-size:1.08em;font-weight:800;color:#19503c;margin-right:.5em}</style><style id="instruction-example-style">
+#instruction-example{margin:1.2rem 0}.instruction-intro strong{margin-right:.5em;color:#19503c}
+#instruction-example figcaption{font-weight:700;color:#19503c;margin-bottom:.35rem}
+.instruction-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));column-gap:2rem;row-gap:.3rem;padding:0 1rem 0 2rem}
+.instruction-table{min-width:32rem}.instruction-table code{white-space:nowrap;font-size:1em;font-variant-numeric:tabular-nums}.instruction-table tbody tr:nth-child(odd) td{background:#eef5ed}.instruction-table th[scope=rowgroup]{background:#e3eee2}.instruction-table tbody th[scope=row]{background:#f0f6ef}
+.device-figure table th[scope=row]{width:25%;font-weight:650}.device-figure td{line-height:1.65}.device-figure figcaption{font-weight:700;color:#19503c;margin-bottom:.35rem}.device-figure a{display:inline-block;margin-top:.45rem;font-size:.9em}
+.book-subheading{font-size:1.1em;font-weight:750;line-height:1.45;color:#19503c;margin:1.35em 0 .35em}.book-page-number{font-size:.85rem;color:#526c5c;margin:0 0 .45rem}section[id]{scroll-margin-top:8rem}.book-example-label{font-size:1.08em;font-weight:800;color:#19503c;margin-right:.5em}</style><style id="hd-ch1-extra">.hd-panel{text-align:left;padding:.8rem clamp(.65rem,2vw,1.2rem);background:#f7fbf7;border:1px solid #afcdbf;border-radius:.55rem}.hd-cards{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:.55rem}.hd-cards>div{border-left:3px solid #2c7968;background:#e6f1e9;padding:.45rem .65rem}.hd-cards dt{font-weight:700}.hd-cards dd{margin:0}.hd-flow{margin:0;display:grid;gap:.45rem;padding-left:2rem}.hd-flow li{padding:.3rem .5rem;border:1px solid #b3ccbf;background:#e6f1e9}.hd-tree{margin:.25rem 0;padding-left:1.1rem;list-style:none}.hd-tree li{border-left:2px solid #79a99b;padding-left:.7rem;margin:.28rem 0}.hd-tree span{font-weight:700;color:#164d41}.book-subheading{font-size:1.1em;font-weight:750;line-height:1.45;color:#19503c;margin:1.35em 0 .35em}.book-page-number{font-size:.85rem;color:#526c5c;margin:0 0 .45rem}section[id]{scroll-margin-top:8rem}.book-example-label{font-size:1.08em;font-weight:800;color:#19503c;margin-right:.5em}</style><header><a href="../../index.html">返回学习册</a><label for="chapter">章节</label><select id="chapter"><option value="00.html">封面、前言和目录</option><option selected="" value="01.html">第1章 计算机系统</option><option value="02.html">第2章 数制和信息编码</option><option value="03.html">第3章 Python 程序设计初步</option><option value="04.html">第4章 问题求解和算法基础</option><option value="05.html">第5章 数据的组织与管理</option><option value="06.html">第6章 计算机网络与物联网</option><option value="07.html">第7章 信息安全与区块链技术基础</option><option value="08.html">第8章 人工智能技术基础</option><option value="09.html">参考文献与书末</option></select><form id="jump"><label for="page">书上页码</label><input id="page" max="305" min="1" required="" type="number"/><button>跳转</button></form></header><main><h1>第1章 计算机系统</h1><section id="p11"><p>计算机系统世界上第一台计算机于1946年诞生，至今已有近80年的历史。无论是高性能计算机、服务器，还是个人计算机、智能手机、嵌入式计算机，虽然计算机系统越来越复杂和多样化，计算能力和应用场景不断扩展，但计算机的科学基础、基本组成和工作原理仍然没有变化。本章主要介绍计算机的诞生和发展、计算机系统和工作原理、微型计算机硬件系统和操作系统基础。</p></section><section id="p12"><h3>1.1 计算机的诞生和发展</h3>
+<p>电子教案1.1 </p>
+<h3>1.1.1 计算技术的发展</h3>
+<p>每个人都拥有计算能力，但计算速度很慢。例如，祖冲之花了整整15年才将圆周率π推算至小数点后第7位。中国第一颗原子弹研制时，曾经出现了数百位科学家在大礼堂埋头打算盘的壮观场景。即使在现代，如果不借助计算机，计算一个30×30的行列式需要很多个人年的时间。为了追求“超算”的能力，人类发明了一系列的计算工具和计算技术。总的来说，计算技术的发展历史可以分为以下4个阶段：</p>
+<p>（1）第一代：<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿＿＿＿</span><span class="answer" hidden="">机械计算时代</span></button>人类最早的计算工具可以追溯到2000多年前的春秋战国时期，那时中国人发明了算筹。中国东汉时期成熟且开始广泛应用的算盘是世界上第一种机械计算工具，一直沿用至今。后来出现的计算尺（1622年）、加法机（1642年）、差分机（1822年）和分析机（1834年）等都是具有划时代意义的机械计算工具。</p>
+<p>在机械计算时代，尽管计算工具是机械的，但是现代计算机的一些基本概念已经开始形成。有人认为，算盘是最早的数字计算机，而珠算口诀则是最早的体系化的算法。编程的概念起源于雅卡尔提花机，通过打孔卡片控制印花图案，最终演变为通过计算指令的形式来存储所有数学计算步骤。人类历史上第一个程序员是诗人拜伦(Byron)之女埃达·洛夫莱斯（Ada Lovelace)，她为巴贝奇的差分机编写了一组求解伯努利数列的计算指令，这套指令也是人类历史上的第一套计算机算法程序。</p>
+<p>(2) 第二代：<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿＿＿＿</span><span class="answer" hidden="">电子计算时代</span></button>1946年2月，世界上第一台电子数字积分计算机（Electronic NumericalIntegrator and Computer，ENIAC)的诞生，标志着人类进入了电子计算时代。19世纪至20世纪上半叶，计算理论和技术取得了一系列突破，其中，<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿＿</span><span class="answer" hidden="">布尔代数</span></button>、<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿</span><span class="answer" hidden="">图灵机</span></button>、<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿＿＿＿＿＿＿</span><span class="answer" hidden="">冯·诺依曼体系结构</span></button>、<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿</span><span class="answer" hidden="">晶体管</span></button>这四大理论和技术被认为是电子计算的四大基石。布尔代数用来描述CPU等硬件的底层逻辑；图灵机作为一种通用计算模型，将复杂任务转化为自动的、不需人工干预的计算过程；冯·诺依曼体系结构奠定了现代计算机的基础；晶体管作为构成基本逻辑电路和存储电路的半导体器件，是建造现代计算机之塔的“砖块”。基于这四大理论和技术，电子计算技术迅速发展，形成了规模庞大的产业。</p>
+<p>(3)第三代：<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿＿＿＿</span><span class="answer" hidden="">网络计算时代</span></button>1980年代以来，随着互联网技术的发展和普及，计算资源和服务逐渐从本地计算机转移到云端。互联网将用户的终端设备与后台的云端服务连接起来，实现远程办</p></section><section id="p13"><h3>1.1 计算机的诞生和发展</h3>
+
+<p>公、在线购物、社交娱乐等活动。</p>
+<p>(4)第四代：<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿＿＿＿</span><span class="answer" hidden="">智能计算时代</span></button>进入2010年代后，随着人工智能，特别是深度学习的突破，计算机能够执行复杂的任务(如自然语言处理、图像识别、语音识别等)，甚至能够模拟人类的思维过程(如计算机下棋、机器人聊天、医疗诊断、文艺创作等)，这意味着人类已进入智能计算时代，开始努力实现“有计算的地方就有人工智能”。</p>
+<h3>1.1.2 现代计算技术基础</h3>
+<p>布尔代数、图灵机、冯·诺依曼体系结构、晶体管与集成电路，在理论、工作原理、体系结构、器件上奠定了现代计算技术的基础。</p>
+<h4 class="book-subheading">1. 布尔代数</h4><p>布尔代数是由英国数学家<button class="blank" type="button"><span class="answer" hidden>乔治·布尔</span></button>（GeorgeBoole）建立的一个数学体系。布尔代数提供了一种形式化、严密的逻辑体系，用于描述和操作<button class="blank" type="button"><span class="answer" hidden>逻辑命题</span></button>，并通过逻辑运算符（与、或、非）进行逻辑推理和计算。这种逻辑体系为计算机科学提供了重要的理论基础，影响着计算机系统的设计、算法的开发以及程序的逻辑控制。</p>
+<p>在布尔代数中，最基本的逻辑运算是<button class="blank" type="button"><span class="answer" hidden>与(and)</span></button>、<button class="blank" type="button"><span class="answer" hidden>或（or)</span></button>、<button class="blank" type="button"><span class="answer" hidden>非（not)</span></button>运算，所有的变量和表达式只能取<button class="blank" type="button"><span class="answer" hidden>真（True）</span></button>或<button class="blank" type="button"><span class="answer" hidden>假（False）</span></button>中的一个。运算符的运算规则如图1.1所示。</p>
+<figure class="source-diagram" data-figure="1.1"><div class="truth-tables"><table><caption>与（and）</caption><tbody><tr><th scope="row">x</th><td>True</td><td>True</td><td>False</td><td>False</td></tr><tr><th scope="row">y</th><td>True</td><td>False</td><td>True</td><td>False</td></tr><tr><th scope="row">x and y</th><td>True</td><td>False</td><td>False</td><td>False</td></tr></tbody></table><table><caption>或（or）</caption><tbody><tr><th scope="row">x</th><td>True</td><td>True</td><td>False</td><td>False</td></tr><tr><th scope="row">y</th><td>True</td><td>False</td><td>True</td><td>False</td></tr><tr><th scope="row">x or y</th><td>True</td><td>True</td><td>True</td><td>False</td></tr></tbody></table><table><caption>非（not）</caption><tbody><tr><th scope="row">x</th><td>True</td><td>False</td></tr><tr><th scope="row">not x</th><td>False</td><td>True</td></tr></tbody></table></div><figcaption>图1.1与（and）、或（or）、非（not）的运算规则</figcaption></figure>
+<p>逻辑运算符可以构建复杂的逻辑表达式，用于描述和解决各种问题，比如电路设计、逻辑推理和编程等。布尔代数是一个简单而强大的数学工具，在计算机科学领域中起着极其重要的作用。</p>
+<h4 class="book-subheading">2. 图灵机</h4><p>艾伦·马西森·图灵（AlanMathison Turing，1912—1954，见图1.2）是英国科学家。在第二次世界大战期间，为了能彻底破译德国军事密电，图灵设计并完成了真空管机器Colossus，多次成功地破译了德国作战密码，为反法西斯战争的胜利做出了卓越的贡献。</p>
+<figure class="source-diagram" data-figure="1.2"><img alt="图1.2 图灵" loading="lazy" src="diagrams/013-figure-1-2.png" width="156"/><figcaption>图1.2 图灵</figcaption></figure>
+<p>图灵为了回答究竟什么是计算、什么是可计算性等问</p></section><section id="p14">
+<p>题，在分析和总结了人类自身如何运用纸和笔等工具进行计算以后，提出了图灵机(Turingmachine，TM)模型，奠定了可计算性理论的基础。</p>
+<p>图灵机可以简单地看作是由下列两个部分组成的：</p>
+<p>①一条无限长的纸带，纸带分成了一个一个的小方格，用作无限存储。</p>
+<p>②一个读写头，能在纸带上读写和左右移动。</p>
+<p>图灵机开始运行时，纸带上只有<button class="blank" type="button"><span class="answer" hidden>输入串</span></button>，其他地方都是空的。若要保存信息，则<button class="blank" type="button"><span class="answer" hidden>读写头</span></button>可以将信息写在纸带上；若要读已经写下的信息，则读写头可以来回移动。机器不停地运动和读写，直到产生输出为止。</p>
+<p>为了更好地理解图灵机，下面以计算X+1的图灵机为例，说明图灵机的组成以及计算原理。</p>
+<p><strong class="book-example-label">例1.1</strong>构造图灵机M计算X+1。</p>
+<p>①图灵机M有3个状态：接受状态、拒绝状态和进位状态。初始时处于<button class="blank" type="button"><span class="answer" hidden>进位状态</span></button>。</p>
+<p>②假定数据X已经以<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿</span><span class="answer" hidden="">二进制</span></button>的形式写在纸带上。图灵机M从右边第1个写有0或1的方格开始向左扫描纸带。处于进位状态时，读写头若读到0或空白，则改写为<button class="blank" type="button"><span class="answer" hidden>1</span></button>，并且进入<button class="blank" type="button" data-review-key="改写为1，并且进入接受状态，立即停机"><span class="answer" hidden>接受状态</span></button>，立即停机；若读到1，则改写为<button class="blank" type="button"><span class="answer" hidden>0</span></button>，并且状态保持不变，读写头<button class="blank" type="button" data-review-key="改写为0，并且状态保持不变，读写头左移"><span class="answer" hidden>左移</span></button>。</p>
+<p>③重复第②步，图灵机M会在某个时刻进入接受状态后停机。</p>
+<p>图灵机M计算X+1的示意如图1.3所示。</p>
+<figure class="source-diagram" data-figure="1.3"><svg aria-label="图灵机 M 计算 X + 1" role="img" style="display:block;width:min(100%,590px);height:auto;margin:auto" viewbox="0 0 590 146" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow-1-3" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0 L10 5 L0 10 Z" fill="#23756f"></path></marker></defs><rect fill="#f6fbf8" height="100%" rx="12" width="100%"></rect><g fill="#183d35" font-family="system-ui, Microsoft YaHei, sans-serif"><rect fill="#e0f1eb" height="36" rx="4" stroke="#23756f" stroke-width="2" width="44" x="30" y="26"></rect><text dominant-baseline="middle" font-size="21" text-anchor="middle" x="52.0" y="44.0"></text><rect fill="#e0f1eb" height="36" rx="4" stroke="#23756f" stroke-width="2" width="44" x="74" y="26"></rect><text dominant-baseline="middle" font-size="21" text-anchor="middle" x="96.0" y="44.0"></text><rect fill="#e0f1eb" height="36" rx="4" stroke="#23756f" stroke-width="2" width="44" x="118" y="26"></rect><text dominant-baseline="middle" font-size="21" text-anchor="middle" x="140.0" y="44.0"></text><rect fill="#e0f1eb" height="36" rx="4" stroke="#23756f" stroke-width="2" width="44" x="162" y="26"></rect><text dominant-baseline="middle" font-size="21" text-anchor="middle" x="184.0" y="44.0">1</text><rect fill="#e0f1eb" height="36" rx="4" stroke="#23756f" stroke-width="2" width="44" x="206" y="26"></rect><text dominant-baseline="middle" font-size="21" text-anchor="middle" x="228.0" y="44.0">0</text><rect fill="#e0f1eb" height="36" rx="4" stroke="#23756f" stroke-width="2" width="44" x="250" y="26"></rect><text dominant-baseline="middle" font-size="21" text-anchor="middle" x="272.0" y="44.0">1</text><rect fill="#e0f1eb" height="36" rx="4" stroke="#23756f" stroke-width="2" width="44" x="294" y="26"></rect><text dominant-baseline="middle" font-size="21" text-anchor="middle" x="316.0" y="44.0">0</text><rect fill="#e0f1eb" height="36" rx="4" stroke="#23756f" stroke-width="2" width="44" x="338" y="26"></rect><text dominant-baseline="middle" font-size="21" text-anchor="middle" x="360.0" y="44.0">1</text><rect fill="#e0f1eb" height="36" rx="4" stroke="#23756f" stroke-width="2" width="44" x="382" y="26"></rect><text dominant-baseline="middle" font-size="21" text-anchor="middle" x="404.0" y="44.0">1</text><rect fill="#e0f1eb" height="36" rx="4" stroke="#23756f" stroke-width="2" width="44" x="426" y="26"></rect><text dominant-baseline="middle" font-size="21" text-anchor="middle" x="448.0" y="44.0"></text><rect fill="#e0f1eb" height="36" rx="4" stroke="#23756f" stroke-width="2" width="44" x="470" y="26"></rect><text dominant-baseline="middle" font-size="21" text-anchor="middle" x="492.0" y="44.0"></text><rect fill="#e0f1eb" height="36" rx="4" stroke="#23756f" stroke-width="2" width="44" x="514" y="26"></rect><text dominant-baseline="middle" font-size="21" text-anchor="middle" x="536.0" y="44.0"></text><path d="M404,94 L404,63" fill="none" marker-end="url(#arrow-1-3)" stroke="#23756f" stroke-width="2"></path><rect fill="#e0f1eb" height="36" rx="4" stroke="#23756f" stroke-width="2" width="94" x="357" y="96"></rect><text dominant-baseline="middle" font-size="17" text-anchor="middle" x="404.0" y="114.0">进位状态</text></g></svg><figcaption>图1.3 图灵机 M 计算 X + 1</figcaption></figure><details class="turing-lab" id="turing-lab">
+<summary>试一试 · 图灵机计算 X + 1</summary>
+<form><label for="turing-input">二进制 X</label><input id="turing-input" value="101011" type="text" inputmode="numeric" maxlength="24" pattern="[01]{1,24}" required><button type="submit">重置纸带</button><button type="button" data-step>单步执行</button><button type="button" data-run>运行到停机</button></form>
+<div class="turing-tape" aria-label="纸带"></div>
+<p role="status"></p>
+</details>
+<style>
+.turing-lab{border:1px solid #a7c0aa;border-radius:.55rem;padding:.7rem 1rem;margin:1rem 0 1.6rem}.turing-lab summary{cursor:pointer;font-weight:750;color:#19503c}.turing-lab form{flex-wrap:wrap;margin:.8rem 0}.turing-lab input{width:12ch}.turing-tape{display:flex;gap:.18rem;overflow:auto;padding:.25em .12em}.turing-tape span{flex:none;width:2em;height:2em;text-align:center;border:1px solid #7e9b8a;border-radius:.2rem;font-family:monospace}.turing-tape span[aria-current]{border:2px solid #196a55;color:#175949;font-weight:800;text-decoration:underline;text-underline-offset:.22em}
+</style>
+<script>
+(()=>{
+ const lab=document.querySelector('#turing-lab');
+ const input=lab.querySelector('input'),form=lab.querySelector('form');
+ const stepButton=lab.querySelector('[data-step]'),run=lab.querySelector('[data-run]');
+ const strip=lab.querySelector('.turing-tape'),status=lab.querySelector('[role="status"]');
+ let tape,head,halted,loaded;
+ function render(message){
+  strip.replaceChildren(...tape.map((value,index)=>{
+   const cell=document.createElement('span');cell.textContent=value;
+   if(index===head){cell.setAttribute('aria-current','true');cell.setAttribute('aria-label','读写头：'+value);}
+   return cell;
+  }));
+  strip.querySelector('[aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});
+  status.textContent=message;
+  stepButton.disabled=run.disabled=halted||input.value!==loaded;
+ }
+ function reset(){
+  loaded=input.value;tape=['□',...loaded,'□'];head=loaded.length;halted=false;
+  render('进位状态 · 读写头位于最右侧数字');
+ }
+ function tick(){
+  const current=tape[head];
+  if(current==='1'){tape[head--]='0';return '读到 1 → 写 0 → 左移一格，继续进位';}
+  tape[head]='1';halted=true;
+  const result=tape.filter(value=>value!=='□').join('');
+  return '读到'+(current==='□'?'空白':' 0')+' → 写 1 → 接受并停机。结果：'+result+'（十进制 '+parseInt(result,2)+'）';
+ }
+ form.onsubmit=event=>{event.preventDefault();reset();};
+ input.addEventListener('input',()=>{stepButton.disabled=run.disabled=input.value!==loaded||halted;status.textContent=input.value!==loaded?'输入已改，点击「重置纸带」加载。':halted?'已停机。':'可以继续执行。';});
+ stepButton.onclick=()=>render(tick());
+ run.onclick=()=>{let message;while(!halted)message=tick();render(message);};
+ reset();
+})();
+</script>
+<p>图灵机虽然解决一个简单的实际问题都显得很麻烦，但是反映了计算的本质。可计算性理论可以证明，图灵机拥有强大的计算能力，其功能与高级程序设计语言等价。丘奇、图灵和哥德尔曾断言：一切直觉上可计算的函数都可用图灵机计算，反之亦然，这就是著名的丘奇一图灵论题。</p>
+<p>图灵的另一个卓越贡献是提出了<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿＿</span><span class="answer" hidden="">图灵测试</span></button>，回答了什么样的机器具有智能，奠定了人工智能的理论基础。为纪念图灵的贡献，美国计算机学会（ACM)于1966年创立了“图灵奖”，每年颁发给在计算机科学领域做出突出贡献的研究人员，号称计算机业界和学术界的诺贝尔奖。</p></section><section id="p15"><h3>1.1 计算机的诞生和发展</h3>
+
+<h4 class="book-subheading">3. 冯·诺依曼体系结构</h4><p>目前，大家公认的第一台电子计算机是<button class="blank" type="button"><span class="answer" hidden>ENIAC</span></button>，如图1.4所示。这台计算机从<button class="blank" type="button"><span class="answer" hidden>1946年2月</span></button>开始投入使用，到1955年10月最后切断电源，服役9年多。虽然它每秒只能进行5000次加法运算，但它预示了科学家们将从繁重的计算中解脱出来。</p>
+<p>ENIAC存在两大缺点：一是没有存储器；二是用布线接板进行控制，甚至要搭接线路，计算速度也就被这一工作抵消了。所以，ENIAC的发明仅仅表明计算机的问世，对以后的计算机没有什么影响。EDVAC的发明才为现代计算机在体系结构和工作原理上奠定了基础。</p>
+<figure class="source-diagram" data-figure="1.4"><a href="real-photos/1.4.jpg" rel="noopener" target="_blank"><img alt="ENIAC 历史照片" class="real-photo" height="819" loading="lazy" src="real-photos/1.4.jpg" style="display:block;margin:auto;width:min(100%, 850px);height:auto" width="1072"/></a><figcaption>图1.4 ENIAC 历史照片 · <a href="https://commons.wikimedia.org/wiki/File:Eniac_(cropped).jpg" rel="noopener" target="_blank">U.S. Army，公有领域</a></figcaption></figure>
+<p>EDVAC (electronic discrete variable automatic computer，离散变量自动电子计算机）是人类制造的第二台电子计算机。</p>
+<p>1944年夏天，美籍匈牙利数学家约翰·冯·诺依曼（John von Neumann，1903—1957，见图1.5）以技术顾问身份加入了ENIAC研制小组。为了解决ENIAC存在的问题，冯·诺依曼与他的同事们在共同讨论的基础上，于1945年发表了《关于EDVAC的报告草案》。报告总结和详细说明了EDVAC的逻辑设计，其主要思想如下：</p>
+<p>①采用二进制表示数据。</p>
+<p>②“<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿＿</span><span class="answer" hidden="">存储程序</span></button>”，即程序和数据一起存储在内存中，计算机按照程序顺序执行。</p>
+<p>③计算机由5个部分组成：运算器、控制器、存储器、</p>
+<figure class="source-diagram" data-figure="1.5"><img alt="图1.5 约翰·冯·诺依曼" loading="lazy" src="diagrams/015-figure-1-5.png" width="146"/><figcaption>图1.5 约翰·冯·诺依曼</figcaption></figure>
+<p>输入设备和输出设备。</p>
+<p>冯·诺依曼所提出的体系结构被称为冯·诺依曼体系结构，一直沿用至今。几十年来，虽然现在的计算机从性能指标、运算速度、工作方式、应用领域等方面与当时的计算机有很大差别，但基本结构没有变，因此都属于冯·诺依曼计算机。但是，冯·诺依曼自己承认，他的关于计算机“<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿＿</span><span class="answer" hidden="">存储程序</span></button>”的想法来自图灵。</p>
+<p>ENIAC和EDVAC不是商用计算机。第一款商用计算机是1951年开始生产的UNI-VAC计算机。1947年，ENIAC的两个发明人创立了自己的计算机公司，生产UNIVAC计算机，计算机第一次作为商品被出售。UNIVAC用于公众领域的数据处理，共生产了近50台，不像ENIAC只有一台并且只用于军事目的。UNIVAC奠定了计算机工业的基础。</p></section><section id="p16">
+<h4 class="book-subheading">4. 晶体管与集成电路</h4><p>20世纪初，无线电技术面临着一个挑战：真空管体积太大，耗电严重，且极易损坏。1947年，美国贝尔实验室的威廉·肖克利（William Shockley)、沃尔特·布拉顿(Walter Brattain)、约翰·巴丁(John Bardeen)制造出了世界上第一个晶体管。这一创新宛如打开了一扇新世界的大门，标志着现代电子技术的诞生。</p>
+<p>20世纪50年代中期，晶体管开始在计算机领域应用。随着晶体管技术的不断迭代，特别是到20世纪60年代中期集成电路的发明，使计算机的体积越来越小，能耗越来越低，可靠性和性能越来越高。总的来说，计算机技术的每一次突破，都伴随着晶体管和集成电路性能的提升和成本的降低。</p>
+<p>英特尔公司（Intel)的创始人之一<button class="blank" type="button"><span class="answer" hidden>戈登·摩尔</span></button>（GordonMoore）曾提出：集成电路上可容纳的晶体管数量大约每<button class="blank" type="button"><span class="answer" hidden>18~24个月</span></button>便会<button class="blank" type="button"><span class="answer" hidden>增加一倍</span></button>，同时性能提升一倍，成本则相应降低。这就是著名的<button class="blank" type="button"><span class="answer" hidden>摩尔定律</span></button>。摩尔定律的提出为半导体行业的发展和创新提供了重要的指导，也成为推动计算机技术发展的动力之一。然而，随着技术的不断进步，晶体管尺寸越来越小，面临着物理限制和成本难题，一些人对摩尔定律的持续有效性提出了质疑。尽管如此，摩尔定律至今仍然被广泛认可，也在一定程度上促进了半导体技术的发展和创新。</p>
+<p>总之，晶体管与集成电路的发明是现代文明史上的里程碑事件。未来，随着纳米技术和新材料的发现，集成电路还将继续演化，为我们带来更多惊喜。</p>
+<h3>1.1.3 计算机的分类</h3>
+<p>尽管计算机朝着<button class="blank" type="button"><span class="answer" hidden>微型化</span></button>、<button class="blank" type="button"><span class="answer" hidden>巨型化</span></button>、<button class="blank" type="button"><span class="answer" hidden>网络化</span></button>和<button class="blank" type="button"><span class="answer" hidden>智能化</span></button>方向发展，但是在体系结构方面仍是冯·诺依曼计算机。然而人类的追求是无止境的，一刻也没有停止过研究更好、更快、功能更强的计算机。从目前的研究情况看，未来新型计算机可能有<button class="blank" type="button"><span class="answer" hidden>量子计算机</span></button>、<button class="blank" type="button"><span class="answer" hidden>光子计算机</span></button>、<button class="blank" type="button"><span class="answer" hidden>生物计算机</span></button>（分子计算机）等。</p>
+<p>随着计算机技术的发展和应用的推动，尤其是微处理器的发展，计算机的类型越来越多样化。根据用途及使用范围划分，计算机可分为<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿＿＿</span><span class="answer" hidden="">通用计算机</span></button>和<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿＿＿</span><span class="answer" hidden="">专用计算机</span></button>。通用计算机的特点是通用性强，具有很强的综合处理能力，能够解决各种类型的问题。</p>
+<p>专用计算机则功能单一，配有解决特定问题的软硬件，但能够高速、可靠地解决特定的问题。根据运算速度和性能等指标划分，计算机可以分成<button class="blank" type="button"><span class="answer" hidden>高性能计算机</span></button>、<button class="blank" type="button"><span class="answer" hidden>服务器</span></button>、<button class="blank" type="button"><span class="answer" hidden>微型计算机</span></button>、<button class="blank" type="button"><span class="answer" hidden>智能手机</span></button>、<button class="blank" type="button"><span class="answer" hidden>嵌入式计算机</span></button>5类。</p>
+<h4 class="book-subheading">1. 高性能计算机</h4>
+<p>高性能计算机又称超级计算机，过去被称为巨型机或大型机，是指速度最快、处理能力最强的计算机。我国在高性能计算机方面发展迅速，取得了骄人的成绩，拥有</p></section><section id="p17">
+<h3>1.1 计算机的诞生和发展</h3>
+<p>“银河”“天河”“神威”“曙光”等系列，在国民经济的关键领域得到了广泛应用。</p>
+<p>“<button class="blank" type="button"><span class="answer" hidden>神威·太湖之光</span></button>”曾在<button class="blank" type="button"><span class="answer" hidden>2016年11月</span></button>进行的世界500强高性能计算机（Top500）测试中排名第一，峰值速度达到每秒9.3亿亿次浮点运算。</p>
+<p>高性能计算机数量不多，但却有重要和特殊的用途。在军事上，它可用于战略防御系统、大型预警系统、航天测控系统等。在民用方面，它可用于大区域中长期天气预报、大面积物探信息处理系统、大型科学计算和模拟系统等。</p>
+<h4 class="book-subheading">2. 服务器</h4>
+<p>服务器是一种在网络环境中对外提供服务的计算机系统。从广义上讲，一台微型计算机也可以充当服务器，关键是它要安装<button class="blank" type="button"><span class="answer" hidden>网络操作系统</span></button>、网络协议和各种服务软件；从狭义上讲，服务器是专指通过网络对外提供服务的那些高性能计算机。与微型计算机相比，服务器对<button class="blank" type="button"><span class="answer" hidden>稳定性</span></button>、<button class="blank" type="button"><span class="answer" hidden>安全性</span></button>、处理性能等方面要求更高，因此硬件系统的要求也更高。</p>
+<p>根据提供的服务不同，服务器可以分为<button class="blank" type="button"><span class="answer" hidden>Web服务器</span></button>、FTP服务器、<button class="blank" type="button"><span class="answer" hidden>文件服务器</span></button>、数据库服务器等。</p>
+<h4 class="book-subheading">3. 微型计算机</h4>
+<p>微型计算机又称个人计算机（personal computer，<button class="blank" type="button"><span class="answer" hidden>PC</span></button>)，是使用<button class="blank" type="button"><span class="answer" hidden>微处理器</span></button>作为中央处理器（central processing unit，CPU）的计算机。</p>
+<p><button class="blank" type="button"><span class="answer" hidden>1971年</span></button>，Intel的工程师特德·霍夫（Ted Hoff)成功地在一个芯片上实现了CPU的功能，制成了世界上第一片4位微处理器<button class="blank" type="button"><span class="answer" hidden>Intel4004</span></button>，组成了世界上第一台4位微型计算机—<button class="blank" type="button"><span class="answer" hidden>MCS-4</span></button>，从此揭开了微型计算机大发展的帷幕。在过去的50多年中，微型计算机因其小、巧、轻、使用方便、价格便宜等优点得到迅速发展，成为计算机的主流。</p>
+<p>微型计算机的种类很多，主要分成5类：<button class="blank" type="button"><span class="answer" hidden>台式计算机</span></button>（desktop computer)、<button class="blank" type="button"><span class="answer" hidden>笔记本计算机</span></button>(notebook computer)、<button class="blank" type="button"><span class="answer" hidden>工作站</span></button>（workstation)、<button class="blank" type="button"><span class="answer" hidden>平板计算机</span></button>（tablet computer)和种类众多的移动设备（mobile device)，都属于微型计算机。常见的一体机(all-in-onecomputer)属于台式计算机的一种。</p>
+<p>工作站是一种专长处理某类特殊事务的<button class="blank" type="button"><span class="answer" hidden>高端微型计算机</span></button>，通常配置<button class="blank" type="button"><span class="answer" hidden>高分辨率</span></button>的大屏幕显示器和大容量的内、外存储器，具有较强的信息处理功能和高性能的图形、图像处理功能。工作站主要应用在计算机辅助设计/计算机辅助制造、动画设计、地理信息系统、图像处理、模拟仿真等领域。例如，C919的设计研发、模拟训练、装配验证是在惠普工作站上完成的。</p>
+<h4 class="book-subheading">4. 智能手机</h4>
+<p>智能手机不仅是一种<button class="blank" type="button"><span class="answer" hidden>通信设备</span></button>，更是一种性能优越的计算机。由于智能手机具有</p></section><section id="p18">
+<p>冯·诺依曼体系结构，配置了<button class="blank" type="button"><span class="answer" hidden>操作系统</span></button>，并且可以安装<button class="blank" type="button"><span class="answer" hidden>第三方软件</span></button>，所以也属于计算机的范畴。</p>
+<p>智能手机结合了计算、通信和多媒体处理等多种功能，极大地丰富了用户的生活和工作方式。</p>
+<h4 class="book-subheading">5. 嵌入式计算机</h4>
+<p>嵌入式计算机是指作为一个<button class="blank" type="button"><span class="answer" hidden>信息处理部件</span></button>，嵌入到<button class="blank" type="button"><span class="answer" hidden>应用系统</span></button>之中的计算机。嵌入式计算机与通用计算机相比，在基础原理方面没有原则性的区别，主要区别在于系统和功能软件集成于计算机<button class="blank" type="button"><span class="answer" hidden>硬件系统</span></button>之中，也就是说，系统的<button class="blank" type="button"><span class="answer" hidden>应用软件与硬件一体化</span></button>。</p>
+<p>在各种类型计算机中，嵌入式计算机应用最广泛，数量远超PC。电子产品、家用电器、汽车电子、工业控制、医疗设备、通信设备、安全系统等都是嵌入式计算机的重要应用领域。</p>
+<h3>1.1.4 拓展——量子计算机</h3>
+<p>从目前的研究进展来看，量子计算机是未来最有可能取得革命性突破的新型计算机。</p>
+<p>量子计算机是一类遵循量子力学规律进行高速数学和逻辑运算、存储及处理量子信息的物理装置。当某个装置处理和计算的是量子信息，运行的是量子算法时，它就是量子计算机。与冯·诺依曼计算机不同，量子计算机使用<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿＿＿＿＿＿＿＿＿</span><span class="answer" hidden="">量子比特（qubit)</span></button>作为基本的信息单位。量子比特有一些非常独特和强大的属性，如叠加态和纠缠态，这些属性使得量子计算机在某些特定类型的计算任务上比传统计算机更加高效。</p>
+<h4 class="book-subheading">1. 量子计算机的基本原理</h4>
+<p>量子计算机的基本原理依托于量子力学的几个关键概念，主要包括<button class="blank" type="button"><span class="answer" hidden>量子叠加</span></button>、<button class="blank" type="button"><span class="answer" hidden>量子纠缠</span></button>以及<button class="blank" type="button"><span class="answer" hidden>量子隧穿效应</span></button>。</p>
+<p>①量子叠加：量子叠加定理指的是量子系统可以同时处于多个状态。在传统计算机中，比特是信息表示的最小单位，一个比特位只能处于0或1的状态中的一个。而一个量子位可以同时处于0和1的状态，这种能力使得量子计算机在进行计算时有可能并行处理大量的信息。</p>
+<p>②量子纠缠：量子纠缠是量子力学中的一个现象，是指其中两个或更多的量子位变得如此紧密相关，以至于一个量子位的状态即刻决定了其他量子位的状态，无论它们之间相隔多远。这种特性可以用于量子通信和量子计算中的某些算法，提高处理速度和效率。</p>
+<p>③量子隧穿效应：是指允许微观粒子（如电子）穿过看似不可逾越的障碍。在量子计算中，这一效应可以被利用来实现特定类型的量子门和操作，这些操作在传统</p></section><section id="p19">
+<h3>1.1 计算机的诞生和发展</h3>
+<p>计算中无法或难以实现。</p>
+<p>量子计算机正是利用这些原理来执行量子算法的。其中一个著名的算法是<button class="blank" type="button"><span class="answer" hidden>Shor</span></button>算法，它能够高效地分解大整数，这在传统计算机上是非常耗时的任务；还有<button class="blank" type="button"><span class="answer" hidden>Grover</span></button>算法，它能够加速未排序数据库的搜索过程。</p>
+<p>总之，量子计算机之所以强大，是因为它能够利用量子位的叠加和纠缠状态来并行执行大量计算，这在某些情况下可以大大超越传统计算机的性能。然而，量子系统的高度敏感性和容易受到外部环境干扰的特性，也给量子计算带来了实际应用上的挑战。</p>
+<h4 class="book-subheading">2. 研究进展</h4>
+<p>尽管量子计算机的研究还处于早期阶段，但是在理论和实验上仍然取得了许多进展，主要有：</p>
+<p>①量子比特数量。量子比特数量和质量是评估量子计算机性能的关键指标。</p>
+<p>Google、IBM等公司，以及中国科学技术大学潘建伟团队已经开发出来具有几十甚至上百量子比特的原型机，量子比特的质量也有了显著提高。</p>
+<p>②量子通信和网络。实现远距离量子通信的愿景逐渐接近现实。利用量子纠缠，研究者们正在开发<button class="blank" type="button"><span class="answer" hidden>量子重复器</span></button>和<button class="blank" type="button"><span class="answer" hidden>量子卫星通信</span></button>技术，旨在建立全球量子互联网。<button class="blank" type="button"><span class="answer" hidden>量子密钥分发</span></button>是量子通信的一个重要应用，至今，量子密钥分发已经有了商用系统，且实践应用正在扩大。</p>
+<p>③量子算法和软件。研究者们正在为量子计算机开发新的算法，旨在充分利用其潜力来解决特定问题。除了Shor的大数分解算法，Grover的搜索算法也展示了量子计算在搜索问题上比经典算法更高效。</p>
+<h4 class="book-subheading">3. 量子计算机的应用</h4>
+<p>迄今为止的研究表明，量子计算机并不能替代传统计算机，而是扩展传统计算机处理问题的种类。有些问题特别适合用量子计算机进行计算，有些问题却不适合用量子计算机进行计算。尽管能够使用量子计算机进行计算的问题会越来越多，但试图利用量子计算机解决所有的计算问题是不现实的。</p>
+<p>从程序员的角度来看，量子计算机实际上是协处理器。过去，计算机使用了各种各样的协处理器，如<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿＿＿＿＿＿＿＿＿</span><span class="answer" hidden="">FPU（浮点处理单元）</span></button>、GPU（图形处理单元）。</p>
+<p>量子计算机的潜在应用范围非常广泛，可能会给多个领域带来革命性的改变。以下是一些最有希望的应用领域。</p>
+<p>(1) 加密和安全量子计算机能够执行Shor算法，理论上能在多项式时间内分解大整数，这可能会使当前的公钥加密系统变得不安全。它同时催生了对量子加密技术的研究，例如量子</p></section><section id="p20">
+<p>密钥分发利用量子态的唯一性质来实现理论上无法破解的通信安全。</p>
+<p>(2) 药物发现和生物医学量子计算通过量子模拟为研究复杂分子和生物化学过程提供了新工具，能够助力找到新药物和治疗方法。特别是在能够精确模拟分子结构和行为的情况下，量子计算机可以显著加速药物的研发流程。</p>
+<p>(3) 材料科学量子计算有潜力帮助科学家设计新材料，比如更高效的太阳能电池、更强大的超导材料或者新型的催化剂。通过量子模拟，科学家可以探索和预测新材料的性质，加速从实验室到市场的过程。</p>
+<p>(4) 优化问题量子计算在处理一类称为优化问题的任务上有天然的优势，这包括物流、制造、金融投资组合管理、航班调度和电力网络管理等领域的复杂计算。量子算法，比如量子退火和Grover搜索算法，可以加速这些问题的解决速度。</p>
+<p>(5) 机器学习和人工智能量子机器学习利用量子计算增强的处理能力，可以改进算法效率和处理能力，为人工智能（artificialintelligence，AI）应用，包括图像识别、自然语言处理以及复杂系统的模式识别等领域，提供加速和性能提升的潜力。</p>
+<p>(6) 金融服务量子计算可以优化风险管理，为期权定价、信贷评分和高频交易等领域提供更高效的算法。通过运用量子算法加速模拟和优化过程，金融机构可能会获得比现有技术更快、更准确的结果。</p>
+<p>(7) 气候变化研究量子计算机通过精确模拟和分析复杂的环境系统，有可能提供对气候变化影响更深层次的理解。它可以帮助科学家评估不同策略对环境的长远影响，并优化相关技术与策略，如碳捕获和存储技术的开发。</p>
+<p>总结来说，虽然量子计算机的全面商用化还处于早期阶段，但它的潜在应用领域广泛且具有革命性的潜力。</p>
+<h3>1.2 计算机系统和基本工作原理</h3>
+<p>电子教案1.2 随着计算机技术的快速发展和应用领域的不断扩展，计算机系统不断升级，功能也越来越强大，但计算机的基本组成和工作原理仍是大体相同的。本节主要介绍计算机硬件系统的冯·诺依曼型计算机、计算机软件系统和基本工作原理。</p></section><section id="p21"><h3>1.2 计算机系统和基本工作原理</h3>
+<p>一个完整的计算机系统由<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿＿</span><span class="answer" hidden="">硬件系统</span></button>和<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿＿</span><span class="answer" hidden="">软件系统</span></button>组成，如图1.6所示。硬件系统是指构成计算机的各种看得见、摸得着的物理器件，主要由中央处理器、存储器和各种输入输出设备组成，它们是计算机工作的物质基础。软件系统是运行在计算机硬件系统之上的各种软件的总称，包括系统软件和应用软件两大类，它们通常被安装、保存在计算机的外存中。</p>
+<p>控制器中央处理器运算器(CPU)主机随机存取存储器(RAM)内存储器只读存储器(ROM)硬件系统高速缓冲存储器(Cache)输入设备：键盘、鼠标、扫描仪、话筒等外部设备输出设备：显示器、打印机、绘图仪、音响等外存储器：硬盘、U盘等计算机系统操作系统：Windows、鸿蒙(Harmony OS)、Mac OS、UNIX、Linux等语言处理程序：C、C++、Java、Visual Basic、Python等的翻译程序系统软件和开发环境实用程序：诊断程序、排错程序等软件系统通用应用软件：数据库管理系统、办公软件包、计算机辅助设计等应用软件专用应用软件：如各单位的管理信息系统等</p>
+<figure class="source-diagram system-overview" data-figure="1.6"><div class="hd-panel"><ul class="hd-tree"><li><span>计算机系统</span><ul class="hd-tree"><li><span>硬件系统</span><ul class="hd-tree"><li><span>主机</span><ul class="hd-tree"><li><span>中央处理器（CPU）</span> 控制器、运算器</li><li><span>内存储器</span> RAM、ROM、Cache</li></ul></li><li><span>外部设备</span><ul class="hd-tree"><li><span>输入设备</span> 键盘、鼠标、扫描仪、话筒</li><li><span>输出设备</span> 显示器、打印机、绘图仪、音响</li><li><span>外存储器</span> 硬盘、U 盘</li></ul></li></ul></li><li><span>软件系统</span><ul class="hd-tree"><li><span>系统软件</span><ul class="hd-tree"><li><span>操作系统</span> Windows、鸿蒙、macOS、UNIX、Linux</li><li><span>语言处理程序</span> C、C++、Java、Visual Basic、Python 等的翻译程序与开发环境</li><li><span>实用程序</span> 诊断程序、排错程序</li></ul></li><li><span>应用软件</span><ul class="hd-tree"><li><span>通用应用软件</span> 数据库管理系统、办公软件包、计算机辅助设计</li><li><span>专用应用软件</span> 如各单位的管理信息系统</li></ul></li></ul></li></ul></li></ul></div><figcaption>图1.6 计算机系统的组成 · 清晰示意</figcaption></figure>
+<p>软件指的是计算机中存储、运行、处理的各种程序、数据及文档的集合，它们是计算机系统的“灵魂”，尚未安装任何软件的计算机称为“裸机”，而“裸机”只能识别由0、1组成的机器代码，没有软件系统的计算机几乎没有用武之地。</p>
+<h3>1.2.1 计算机的硬件系统</h3>
+<p>计算机的工作过程就是执行程序的过程。如何组织程序，这就涉及计算机的基本结构。第一台计算机ENIAC的诞生仅仅表明人类发明了计算机，从此进入了“计算”时代。上节提到，对后来的计算机在体系结构和工作原理上具有重大影响的，是在同一时期由美籍匈牙利数学家冯·诺依曼和他的同事们研制的EDVAC。EDVAC采用了“存储程序”的思想，以此思想为基础的各类计算机统称为冯·诺依曼型计算机。</p>
+<p>冯·诺依曼型计算机由5个基本部分组成：<button class="blank" type="button"><span class="answer" hidden>运算器</span></button>、<button class="blank" type="button"><span class="answer" hidden>控制器</span></button>、<button class="blank" type="button"><span class="answer" hidden>存储器</span></button>、<button class="blank" type="button"><span class="answer" hidden>输入设备</span></button>和<button class="blank" type="button"><span class="answer" hidden>输出设备</span></button>，它们的工作原理如图1.7所示，图中实线为<button class="blank" type="button"><span class="answer" hidden>数据流</span></button>，虚线为<button class="blank" type="button"><span class="answer" hidden>控制流</span></button>。下面分别介绍这5个部分。</p><figure class="wide"><figcaption>讲义表格 · 1.2.1　计算机的硬件系统</figcaption><table><thead><tr><th>容量单位</th><th>教材换算</th></tr></thead><tbody><tr><td>KB</td><td>2¹⁰ B = 1024 B</td></tr><tr><td>MB</td><td>2²⁰ B = 1024 KB</td></tr><tr><td>GB</td><td>2³⁰ B = 1024 MB</td></tr><tr><td>TB</td><td>2⁴⁰ B = 1024 GB</td></tr><tr><td>PB</td><td>2⁵⁰ B = 1024 TB</td></tr><tr><td>EB</td><td>2⁶⁰ B = 1024 PB</td></tr><tr><td>ZB</td><td>2⁷⁰ B = 1024 EB</td></tr></tbody></table></figure></section><section id="p22">
+<h3>第1章 计算机系统</h3>
+<p>存储器外存储器程序、数据计算结果输出设备输入设备内存储器运算器控制器数据流控制流-</p>
+<div class="literal">图1.7 冯·诺依曼型计算机的工作原理</div>
+<h4 class="book-subheading">1. 运算器</h4>
+<p>运算器是计算机中负责处理数据的核心部件，其组成主要包括以下几个部分：</p>
+<p>①算术逻辑单元（arithmetic and logic unit，<button class="blank" type="button"><span class="answer" hidden>ALU</span></button>)。ALU是运算器的核心，负责执行所有的<button class="blank" type="button"><span class="answer" hidden>算术和逻辑运算</span></button>。ALU能够进行加、减、乘、除基本四则运算，以及与、或、非等逻辑操作。此外，ALU还能执行移位、求补等操作。</p>
+<p>②累加器。累加器用于临时存储参与运算的<button class="blank" type="button"><span class="answer" hidden>操作数</span></button>以及<button class="blank" type="button"><span class="answer" hidden>运算的结果</span></button>，它是运算过程中的一个重要暂存设备。如果没有累加器这样的暂存器，每次计算后就必须把结果写回内存储器，然后再读回来。使用累加器可以加快这一过程，因为累加器的存取速度比内存储器的存取速度快得多。</p>
+<p>③通用寄存器组。通用寄存器组用于暂时存储数据，以便快速访问和处理。</p>
+<h4 class="book-subheading">2. 控制器</h4>
+<p>控制器（control unit，CU）是计算机的指挥中枢，指挥计算机各个部件按照指令的功能要求协同工作。其基本功能是从内存储器获取指令、分析指令以及向其他部件发出控制信号。</p>
+<p>控制器主要由<button class="blank" type="button"><span class="answer" hidden>程序计数器</span></button>(PC)、<button class="blank" type="button"><span class="answer" hidden>指令寄存器</span></button>(IR)、<button class="blank" type="button"><span class="answer" hidden>指令译码器</span></button>（ID)、<button class="blank" type="button"><span class="answer" hidden>时序控制器</span></button>以及<button class="blank" type="button"><span class="answer" hidden>微操作控制电路</span></button>等组成：</p>
+<p>①程序计数器：对程序中的指令进行计数，使得控制器能够一次读取一条指令。</p>
+<p>②指令寄存器：在指令执行期间暂时保存正在执行的指令。</p>
+<p>③指令译码器：识别指令的功能、分析指令的操作要求。</p>
+<p>④时序控制器：生成时序控制信号，协调在指令执行周期的各部件的工作。</p><figure style="margin:14px 0"><img alt="图1.7 冯·诺依曼型计算机的工作原理" decoding="async" height="490" loading="lazy" src="../figures/chapter1-figure-1.svg" style="width:100%;max-width:920px;height:auto;display:block" width="760"/><details class="board-original"><summary>对照教材原图</summary><img alt="图1.7 冯·诺依曼型计算机的工作原理 原图" decoding="async" loading="lazy" src="../figures/chapter1-figure-1-original.png"/></details><figcaption class="source">教材印刷12页 · 图1.7 冯·诺依曼型计算机的工作原理</figcaption></figure></section><section id="p23">
+<h3>1.2 计算机系统和基本工作原理</h3>
+<p>⑤微操作控制电路：产生各种控制操作命令。</p>
+<p>控制器与运算器共同组成了中央处理器，是计算机的核心部件。</p>
+<h4 class="book-subheading">3. 存储器</h4>
+<p>存储器（memory）主要用来存储程序和数据。对存储器的基本操作是按照指定位置存入或取出二进制信息的。</p>
+<p>存储器具有“取之不尽、一冲就走”的特性，也就是从存储单元读取数据后，该单元仍保存着原来的数据，可以重复读取；一旦把数据写入存储单元，该单元原有的数据就会被覆盖。</p>
+<p>(1) 存储器的分类按功能的不同，计算机中的存储器一般分为<button class="blank" type="button"><span class="answer" hidden>内存储器</span></button>和<button class="blank" type="button"><span class="answer" hidden>外存储器</span></button>两种类型。内存储器的<button class="blank" type="button"><span class="answer" hidden>读写速度快</span></button>，但存储容量小且价格较高；外存储器的<button class="blank" type="button"><span class="answer" hidden>容量大</span></button>、成本低，适合长期保存信息，但访问速度较慢。</p>
+<p>①内存储器。内存储器简称内存或主存，是计算机中用于存放执行中的程序和数据的存储设备，CPU可以快速地从内存中读取程序和数据，也可将数据写回内存。按存储器的读写功能划分，内存可分为只读存储器（ROM）和随机存取存储器(RAM)。ROM中的程序和数据只能读出，不能随意写入，是厂家在制造时用特殊方法写入的，且断电后其中的程序和数据不会丢失；RAM既可以读取程序和数据，又可以写入数据，断电后其中的程序和数据会自动消失。</p>
+<p>②外存储器。外存储器简称外存或辅存，用来<button class="blank" type="button"><span class="answer" hidden>长期</span></button>存放程序和数据。外存一般只与<button class="blank" type="button"><span class="answer" hidden>内存</span></button>进行数据交换。</p>
+<p>为了解决CPU（快）与存储器（慢）的速度差异，即能提高程序运行速度又兼顾存储的性价比，需要在不同的存储器之间就容量、速度和成本进行综合考虑。目前通常会采用多级存储器体系结构，即使用高速缓冲存储器（Cache)、内存储器和外存储器。这时内存包括主存与Cache两部分，Cache速度最快但容量最小，用于存放当前CPU使用最频繁的程序和数据，实现程序高速执行。</p>
+<p>(2)存储器的相关概念①位。在计算机中，数据存储的最小单位是一个二进制位（bit，简记b)。一位只能存储一个二进制数，即0或1。</p>
+<p>②字节。由于位太小，不足以表达数据的信息含义，所以把<button class="blank" type="button"><span class="answer" hidden>8个</span></button>连续的<button class="blank" type="button"><span class="answer" hidden>二进制位</span></button>组合在一起，构成一个字节(<button class="blank" type="button"><span class="answer" hidden>byte</span></button>，简记B)。通常，字节被作为度量计算机存储容量的基本单位。</p>
+<p>常用的存储容量单位有B、<button class="blank" type="button"><span class="answer" hidden>KB</span></button>、<button class="blank" type="button"><span class="answer" hidden>MB</span></button>、<button class="blank" type="button"><span class="answer" hidden>GB</span></button>、<button class="blank" type="button"><span class="answer" hidden>TB</span></button>、PB、EB、ZB等，它们之间的换算关系为</p></section><section id="p24">
+<p>1 KB = 210 B = 1 024 B 1 MB = 220B = 1 024 KB 1 GB=230B=1 024MB 1 TB = 240B = 1 024 GB 1 PB = 250B = 1 024 TB 1 EB= 260B = 1024PB 1 ZB = 270B = 1 024 EB③字(word)和字长（word length)。计算机处理数据时，CPU一次存取、加工和传送的数据单位称为“字”；每个“字”占有的二进制位数称为“字长”。</p>
+<p>通常，一个字由若干个字节组成。不同计算机系统的字长是不同的，常见的有8位、16位、32位、64位等。字长越长，计算机一次能处理数据的位数就越多，精度就越高。字长是计算机性能的一个重要指标，目前主流微型计算机的字长是64位。</p>
+<h4 class="book-subheading">4. 输入设备</h4>
+<p>输入设备用于接收用户输入的<button class="blank" type="button"><span class="answer" hidden>原始数据</span></button>和程序，并将它们转换成计算机可以识别的形式（<button class="blank" type="button"><span class="answer" hidden>二进制编码</span></button>）存放到内存中。常用的输入设备有<button class="blank" type="button"><span class="answer" hidden>键盘</span></button>、鼠标、触摸屏、摄像头、<button class="blank" type="button"><span class="answer" hidden>扫描</span></button>仪、游戏杆、话筒等。</p>
+<h4 class="book-subheading">5. 输出设备</h4>
+<p>输出设备用于将存放在内存中由计算机<button class="blank" type="button"><span class="answer" hidden>处理的结果</span></button>转变为用户可接受的形式。常用的输出设备有<button class="blank" type="button"><span class="answer" hidden>显示器</span></button>、触摸屏、打印机、绘图仪、音箱等。</p>
+<p>输入设备和输出设备简称<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿＿＿＿＿＿＿＿＿＿</span><span class="answer" hidden="">I/O(Input/Output)设备</span></button>。</p>
+<h3>1.2.2 计算机的软件系统</h3>
+<p><button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿＿</span><span class="answer" hidden="">系统软件</span></button>是指程序、程序运行所需要的数据以及开发、使用和维护程序所需要的文档的集合。计算机软件极为丰富，要对软件进行恰当地分类是相当困难的。一种通常的分类方法是将软件分为系统软件和<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿＿</span><span class="answer" hidden="">应用软件</span></button>两大类。实际上，系统软件和应用软件的界限并不十分明显，有些软件既可以认为是系统软件，也可以认为是应用软件，如数据库管理系统。</p>
+<p>系统软件是底层软件，负责软硬件的协同，并为应用软件提供运行支持；应用软件是高层软件，面向人类思维和问题求解。不同软件层次之间分工明确且相互配合。</p>
+<h4 class="book-subheading">1. 系统软件</h4>
+<p>系统软件是指<button class="blank" type="button"><span class="answer" hidden>控制计算机的运行</span></button>，管理计算机的各种资源，并为应用软件提供支持和服务的一类软件。在系统软件的支持下，用户才能运行各种应用软件。系统软件通常包括<button class="blank" type="button"><span class="answer" hidden>操作系统</span></button>、<button class="blank" type="button"><span class="answer" hidden>语言处理程序</span></button>和各种<button class="blank" type="button"><span class="answer" hidden>实用程序</span></button>等。</p><aside class="eq"><strong>原书公式与算式</strong><div class="rendered-equation" style="font:1.12em/1.65 Cambria Math,system-ui,sans-serif;margin:.35em 0">1 KB = 2<sup>10</sup> B = 1 024 B</div><div class="rendered-equation" style="font:1.12em/1.65 Cambria Math,system-ui,sans-serif;margin:.35em 0">1 MB = 2<sup>20</sup> B = 1 024 KB</div><div class="rendered-equation" style="font:1.12em/1.65 Cambria Math,system-ui,sans-serif;margin:.35em 0">1 GB = 2<sup>30</sup> B = 1 024 MB</div><div class="rendered-equation" style="font:1.12em/1.65 Cambria Math,system-ui,sans-serif;margin:.35em 0">1 TB = 2<sup>40</sup> B = 1 024 GB</div><div class="rendered-equation" style="font:1.12em/1.65 Cambria Math,system-ui,sans-serif;margin:.35em 0">1 PB = 2<sup>50</sup> B = 1 024 TB</div><div class="rendered-equation" style="font:1.12em/1.65 Cambria Math,system-ui,sans-serif;margin:.35em 0">1 EB = 2<sup>60</sup> B = 1 024 PB</div><div class="rendered-equation" style="font:1.12em/1.65 Cambria Math,system-ui,sans-serif;margin:.35em 0">1 ZB = 2<sup>70</sup> B = 1 024 EB</div></aside></section><section id="p25"><h3>1.2 计算机系统和基本工作原理</h3>
+
+<p>(1) 操作系统为了使计算机系统的所有软件、硬件资源协调一致、有条不紊地工作，就必须有一个软件来进行统一管理和调度，这种软件就是操作系统。引入操作系统有两个目的：</p>
+<p>首先，从用户的角度来看，操作系统将裸机改造成一台功能更强、服务质量更高、用户使用起来更灵活方便、更安全可靠的虚拟机，使得用户无须了解许多有关硬件和软件的细节就能使用计算机，从而提高用户的工作效率。</p>
+<p>其次，操作系统可以实现让各种应用合理地使用系统内包含的各种软件、硬件资源，提高整个系统的使用效率和经济效益。这如同运输系统的调度中心，可以保证整个系统的效率和正常运行。</p>
+<p>操作系统是最基本的系统软件，是现代计算机必配的软件，而且操作系统的性能很大程度上决定了整个计算机系统的性能。</p>
+<p>目前典型的操作系统有Windows、鸿蒙（Harmony OS)、UNIX、Linux、Mac OS等，详细介绍见1.4节。</p>
+<p>(2) 程序设计语言与语言处理程序自然语言是人们交流的工具，不同的语言（如汉语、英语等）描述的形式各不相同。程序设计语言是人与计算机交流的工具，是用来书写计算机程序的工具，也需要用相应的语言来进行描述。程序设计语言已有上千种，但现在最常用的不过十多种。</p>
+<p>目前常用的程序设计语言有C、C++、Java、Visual Basic、Windows 管理工具Python等。</p>
+<p>iSCSI 发起程序系统ODBC Data Sources (32-bit)众所周知，程序设计语言编写的程序必须经过一个翻译ODBC数据源(64位)过程转换为计算机所能识别的机器语言才能执行，实现这个系统Windows 内存诊断翻译过程的工具是语言处理程序，即翻译程序。翻译程序也本地安全策略称为编译器。针对不同的程序设计语言编写的程序，它们有磁盘清理各自的翻译程序，互相并不通用。</p>
+<p>打印管理蒸统关于程序设计语言和语言处理程序见第3章。</p>
+<p>服务高级安全Windows Defender防火增(3) 实用程序恢复驱动器实用程序完成一些与管理计算机系统资源及文件有关的任计算机管理务。通常情况下，计算机能够正常地运行，但有时也会发生各任务计划程序种类型的问题，如硬盘损坏、病毒感染、运行速度下降等。在事件查看器这些问题严重或扩散之前解决，是一些实用程序的作用之一。</p>
+<p>碎片整理和优化驱动器系统系统配置当今的操作系统都包含实用程序，如Windows10中的“Windows管理工具”中提供了磁盘清理、磁盘碎片整理程</p>
+<figure class="source-diagram" data-figure="1.8"><div class="hd-panel"><dl class="hd-cards"><div><dt>磁盘与存储</dt><dd>磁盘清理、iSCSI 发起程序</dd></div><div><dt>系统维护</dt><dd>Windows 内存诊断、系统配置、事件查看器</dd></div><div><dt>管理与调度</dt><dd>计算机管理、服务、任务计划程序</dd></div><div><dt>数据库与安全</dt><dd>ODBC 数据源（32 位 / 64 位）、本地安全策略、高级安全 Windows Defender 防火墙</dd></div><div><dt>其他工具</dt><dd>组件服务、打印管理、资源监视器、恢复驱动器、碎片整理和优化驱动器</dd></div></dl></div><figcaption>图1.8 Windows 管理工具 · 清晰示意</figcaption></figure>
+<p>管理工具”菜单序等，如图1.8所示。</p></section><section id="p26">
+<h3>第1章计算机系统</h3>
+<p>软件开发商也提供了一些独立的实用程序为系统服务，如系统设置和优化软件Windows优化大师、电脑管家、压缩文件软件WinRar等。</p>
+<h4 class="book-subheading">2. 应用软件</h4>
+<p>利用计算机的软硬件资源为某一<button class="blank" type="button"><span class="answer" hidden>专门的应用目的</span></button>而开发的软件称为<button class="blank" type="button"><span class="answer" hidden>应用软件</span></button>。随着微型计算机性能的提高、Internet网络的迅速发展，应用软件日趋丰富多彩。下面对一些常见的应用软件进行简要介绍。</p>
+<p>(1) 办公软件办公软件是为办公自动化服务的。现代办公涉及对文字、数字、表格、图形、图像、语音、视频等多种媒体信息的处理，就需要用到不同类型的软件。办公软件包含很多组件，一般有字处理、演示文稿、电子表格等。为了方便用户维护大量的数据，以及与网络时代同步，现在推出的办公软件还提供了小型的数据库管理系统、网页制作软件、电子邮件等组件。</p>
+<p>目前，常用的办公软件有微软公司的 Microsoft Office和我国金山公司的 Kingsoft Office等。</p>
+<p>(2) 图像和图形处理软件计算机已经广泛应用在图像和图形处理方面，除了硬件设备发展迅速外，各种图像处理和绘图软件也在快速发展。</p>
+<p>图像处理软件主要用于创建和编辑位图等图像文件。常用的图像处理软件有Adobe公司开发的Photoshop，广泛应用于美术设计、彩色印刷、版式设计、摄影和创建Web图片等。手机中也有不少免费的图像处理App，如美图秀秀、Faceu激萌、B612咔叽等，它们功能丰富、操作简单，深受年轻人的喜爱。</p>
+<p>绘图软件主要用于创建和编辑矢量图文件。常用的绘图软件有：AdobeIllustrator，主要用于矢量图形设计；AutoCAD，主要用于工程设计和建筑绘图；CorelDraw，主要用于平面设计；AdobeFreehand，主要用于插图和布局设计等。</p>
+<p>(3)动画制作软件图片比单纯文字更容易吸引人的目光，而动画又比静态图片更为引人入胜。一般动画制作软件都会提供各种动画编辑工具，只要依照自己的想法去排演动画，分镜的工作就交给软件处理即可。动画制作软件广泛用于游戏开发、电影制作、产品设计、建筑效果图等领域。常见的动画制作软件有：3dsMAX，主要用于三维动画制作；Flash，主要用于二维动画制作；AfterEffect，主要用于视频后期特效制作等。</p>
+<p>(4) 数据库系统数据库系统是20世纪60年代末产生并发展起来的，主要面向解决数据处理的非</p></section><section id="p27">
+<h3>1.2 计算机系统和基本工作原理</h3>
+<p>数值计算问题。数据库系统由数据库（存放数据）、数据库管理系统（管理数据）、数据库应用程序（应用数据）、数据库管理员（管理数据库系统）等组成。</p>
+<p>目前常用的数据库管理系统有 Access、MySQL、SQL Server、Oracle、GaussDB等。</p>
+<p>利用数据库管理系统的功能，自行设计开发符合自己需求的数据库应用软件，是目前计算机应用最为广泛并且发展最快的领域之一，已经和人们的工作、生活密切相关。常见的数据库应用软件既有银行业务系统、超市销售系统、铁路和航空等的售票系统，又有校园一卡通管理系统、学生选课成绩管理系统、通用考试系统等，这些都属于专用应用软件。</p>
+<p>(5) 互联网服务和手机应用软件信息时代，互联网在全世界迅速发展，人们的生活、工作、学习都离不开互联网。互联网服务和手机应用软件琳琅满目，常用的软件有浏览器、网络搜索引擎、即时通信工具、在线教育平台以及各种手机App等。</p>
+<h3>1.2.3 计算机的基本工作原理</h3>
+<p>按照冯·诺依曼型计算机的概念，计算机的基本工作原理是“存储程序”和“自动执行程序”。计算机利用内存储器来存放所要执行的程序，CPU依次从内存储器中取出程序中的每一条指令并加以分析和执行，直到执行完成该程序的全部指令。</p>
+<h4 class="book-subheading">1. 指令和指令系统</h4>
+<p>(1)指令及格式指令是能够被计算机识别并执行的二进制编码，又称为机器指令。它规定了计算机能够执行的操作以及操作对象所在的位置。在计算机中，每条指令表示一个简单的功能，许多条指令的功能实现了计算机复杂的功能需求。</p>
+<p>一条指令由两部分组成，如图1.9所示，其中：</p>
+<p>①<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿</span><span class="answer" hidden="">操作码</span></button>：告诉CPU应当执行何种操作。例如，取数、存数、加法、减法、乘法、除法、逻辑判断、输入、输出、移位、转移、停操作码<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿</span><span class="answer" hidden="">地址码</span></button>机等操作。操作码的位数决定了操作指令的条数和</p>
+<figure class="source-diagram" data-figure="1.9"><svg aria-label="指令格式" role="img" style="display:block;width:min(100%,470px);height:auto;margin:auto" viewbox="0 0 470 84" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow-1-9" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0 L10 5 L0 10 Z" fill="#23756f"></path></marker></defs><rect fill="#f6fbf8" height="100%" rx="12" width="100%"></rect><g fill="#183d35" font-family="system-ui, Microsoft YaHei, sans-serif"><rect fill="#e0f1eb" height="44" rx="4" stroke="#23756f" stroke-width="2" width="156" x="16" y="20"></rect><text dominant-baseline="middle" font-size="20" text-anchor="middle" x="94.0" y="42.0">操作码</text><rect fill="#e0f1eb" height="44" rx="4" stroke="#23756f" stroke-width="2" width="282" x="172" y="20"></rect><text dominant-baseline="middle" font-size="20" text-anchor="middle" x="313.0" y="42.0">地址码</text></g></svg></figure>
+<p>功能。</p>
+<p>②地址码：告诉CPU所要操作的数据的位置。数据通常存放在寄存器或内存中，因此地址码一般是内存地址或寄存器编号。</p>
+<p><strong class="book-example-label">例1.2</strong>某条16位的指令如图1.10所示，其中前6位操作码“000001”表示该指令从存储器取数，而后10位“0000001000”则给出将要读取的数据在存储器中的地址。</p></section><section id="p28"><figure class="source-diagram" data-figure="1.10"><svg aria-label="16 位指令示例" role="img" style="display:block;width:min(100%,470px);height:auto;margin:auto" viewbox="0 0 470 84" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow-1-10" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0 L10 5 L0 10 Z" fill="#23756f"></path></marker></defs><rect fill="#f6fbf8" height="100%" rx="12" width="100%"></rect><g fill="#183d35" font-family="system-ui, Microsoft YaHei, sans-serif"><rect fill="#e0f1eb" height="44" rx="4" stroke="#23756f" stroke-width="2" width="156" x="16" y="20"></rect><text dominant-baseline="middle" font-size="20" text-anchor="middle" x="94.0" y="42.0">000001</text><rect fill="#e0f1eb" height="44" rx="4" stroke="#23756f" stroke-width="2" width="282" x="172" y="20"></rect><text dominant-baseline="middle" font-size="20" text-anchor="middle" x="313.0" y="42.0">0000001000</text></g></svg><figcaption>图 1.10 16 位指令示例</figcaption></figure>
+<p>一条指令的长度、操作码所占的位数和所表示的操作类型、地址码中指令的格式等，不同类型的CPU都有自己的约定。</p>
+<p>(2)指令系统及指令类型指令系统指计算机的CPU所能执行的全部指令的集合。不同计算机的指令系统包含的指令种类和数目也不同，一般包含如下类型：</p>
+<p>①数据传送型。将数据在存储器之间、寄存器之间以及存储器和寄存器之间传送。</p>
+<p>②数据处理型。对数据进行加、减、乘、除等算术运算和与、或、非等逻辑运算。</p>
+<p>③程序控制型。控制程序中指令执行的顺序、程序调用指令等。</p>
+<p>④输入和输出型。实现输入输出设备与主机间的数据传送。</p>
+<p>⑤硬件控制型。对计算机的硬件进行控制和管理。</p>
+<div id="instruction-example">
+<p class="instruction-intro"><strong>例 1.3</strong> 计算 <var>s</var> = <var>a</var><var>x</var> + <var>b</var>。下方依次是算法步骤、指令和数据的存储结构。</p>
+<figure id="figure-1-11"><figcaption>图 1.11 算法描述</figcaption>
+<ol class="instruction-steps"><li>把 <var>x</var> 取到累加器</li><li>乘以 <var>a</var>，结果留在累加器</li><li>加上 <var>b</var>，结果留在累加器</li><li>把运算结果存入 <var>s</var></li><li>打印 <var>s</var></li><li>停机</li></ol></figure>
+<figure id="figure-1-12"><figcaption>图 1.12 指令和数据存储结构</figcaption>
+<div class="wide"><table class="instruction-table"><thead><tr><th rowspan="2" scope="col">存储地址<br/>（十进制）</th><th colspan="2" scope="colgroup">指令 / 数据</th><th rowspan="2" scope="col">注释</th></tr>
+<tr><th scope="col">操作码（6 位）</th><th scope="col">地址码（10 位）</th></tr></thead>
+<tbody><tr><th colspan="4" scope="rowgroup">程序区 · 0–5 号单元</th></tr><tr><th scope="row">0</th><td><code>000001</code></td><td><code>0000000110</code></td><td>取 6 号单元的数 x 到累加器</td></tr><tr><th scope="row">1</th><td><code>000100</code></td><td><code>0000000111</code></td><td>乘以 7 号单元的数 a，得到 ax，留在累加器</td></tr><tr><th scope="row">2</th><td><code>000011</code></td><td><code>0000001000</code></td><td>加上 8 号单元的数 b，得到 ax + b，留在累加器</td></tr><tr><th scope="row">3</th><td><code>000010</code></td><td><code>0000001001</code></td><td>将结果 s 存入 9 号单元</td></tr><tr><th scope="row">4</th><td><code>000101</code></td><td><code>0000001001</code></td><td>打印 9 号单元的值 s</td></tr><tr><th scope="row">5</th><td><code>000110</code></td><td>—</td><td>停机</td></tr></tbody>
+<tbody><tr><th colspan="4" scope="rowgroup">数据区 · 6–9 号单元</th></tr><tr><th scope="row">6</th><td colspan="2"><var>x</var></td><td>原始数据 x</td></tr><tr><th scope="row">7</th><td colspan="2"><var>a</var></td><td>原始数据 a</td></tr><tr><th scope="row">8</th><td colspan="2"><var>b</var></td><td>原始数据 b</td></tr><tr><th scope="row">9</th><td colspan="2"><var>s</var></td><td>计算结果</td></tr></tbody></table></div></figure></div><p>说明：为方便读者理解，图1.12中的数据存储地址用十进制数表示。0~5号存储单元存放的是程序代码，而6~9号存储单元存放数据。这就是冯·诺依曼的“程序和数据以同等地位存储在存储器中”的思想和实现。存储在存储器中的程序和数据可</p></section><section id="p29"><p>1.2计算机系统和基本工作原理</p>
+
+<p>被CPU按地址访问、读取和处理。</p>
+<h4 class="book-subheading">2. 计算机的工作原理</h4>
+<p>计算机工作的基本原理就是程序自动执行的过程。那么程序如何实现自动执行呢?</p>
+<p>计算机的运行过程主要是执行指令的过程。计算机执行指令时，首先根据程序计数器从内存中取出一条指令，将其加载到指令寄存器中，经控制器对指令寄存器中的指令进行译码分析，并根据指令的要求从内存或寄存器中取出数据，进行指定的运算或逻辑操作。然后再按指定的地址将结果存回内存或寄存器中，然后执行下一条指令，整个过程会持续进行，直到遇到结束指令或程序完成。程序执行过程如图1.13所示。</p>
+<p>是否是结束执行指令结束取指令分析指令开始指令?</p>
+<figure class="source-diagram" data-figure="1.13"><div class="hd-panel"><ol class="hd-flow"><li>开始</li><li>取指令</li><li>分析指令</li><li>是结束指令？是 → 结束；否 → 执行指令</li><li>执行后返回取指令</li></ol></div><figcaption>图1.13 程序的执行过程 · 清晰示意</figcaption></figure>
+<p><strong class="book-example-label">例1.4</strong>以指令070270H执行过程为例来认识计算机的基本工作原理，如图1.14所示。</p>
+<p>起始地址自动加1程序计数器(PC)内容地址0100H…控制器程序区指令寄操作码地址码070270H 0100H存器(IR)07H 0270H①②内存储器指令译码器(ID)操作控制线路…③数据0270H数据区累加器算术逻辑单元(ALU)运算器</p>
+<figure class="source-diagram" data-figure="1.14"><div class="hd-panel"><dl class="hd-cards"><div><dt>① 取指令</dt><dd>程序计数器 PC 给出地址 0100H。从内存程序区读出 070270H，送入指令寄存器 IR。PC 随后推进。</dd></div><div><dt>② 分析指令</dt><dd>指令译码器 ID 译出操作码 07H，并由地址码 0270H 定位内存数据区。</dd></div><div><dt>③ 执行指令</dt><dd>操作控制线路向运算器发出控制信号。算术逻辑单元 ALU 对操作数进行运算，累加器保存结果。</dd></div></dl></div><figcaption>图1.14 指令的执行过程 · 清晰示意</figcaption></figure>
+<p>分析：070270H指令的功能是取出0270H存储单元的数据与累加器的数据相加，结果仍存放在累加器中。</p></section><section id="p30"><p>▶20指令的执行过程分为以下3个步骤：</p>
+<p>①取指令：按照<button class="blank" type="button"><span class="answer" hidden>程序计数器</span></button>（PC）中的地址（0100H)，从内存储器中取出指令(070270H)，并送往<button class="blank" type="button"><span class="answer" hidden>指令寄存器</span></button>(IR)。</p>
+<p>②分析指令：对指令寄存器中存放的指令（070270H)进行分析，由<button class="blank" type="button"><span class="answer" hidden>指令译码器</span></button>（ID）对<button class="blank" type="button"><span class="answer" hidden>操作码</span></button>（07H）进行译码，将指令的操作码转换成相应的控制电位信号；由<button class="blank" type="button"><span class="answer" hidden>地址码</span></button>（0270H)确定操作数地址。</p>
+<p>③执行指令：由操作控制线路发出完成该操作所需要的一系列控制信息，去完成该指令所要求的操作。例如，指示算术逻辑单元（ALU）做加法，取内存单元(0270H)的值并与累加器的值相加，结果依旧放在累加器中。</p>
+<p>一条指令执行完成，程序计数器加1，继续重复执行下一条指令。</p>
+<h4 class="book-subheading">3. 流水线技术</h4>
+<p>早期的计算机串行执行指令，即执行完一条指令的各个步骤后再执行下一条指令。为了提高CPU执行指令的速度，后来采用流水线（pipeline）技术，将连续几条指令的各个步骤通过多个硬件处理单元进行部分的重叠操作，从而实现几条指令的并行处理，以加速程序的运行过程。流水线技术如同工厂的生产流水线，可以提高产品的生产效率。</p>
+<p>按照上面的介绍，最初计算机每条指令由3个步骤依次串行完成。采用流水线设计之后，如图1.15所示，在CPU中将<button class="blank" type="button"><span class="answer" hidden>取指令单元</span></button>、<button class="blank" type="button"><span class="answer" hidden>分析指令单元</span></button>与<button class="blank" type="button"><span class="answer" hidden>执行指令单元</span></button>分开。从CPU整体来看，在执行指令1的同时，又在并行地分析指令2和取指令3，这样使得指令可以连续不断地进行处理。在同一个较长的时间段内，显然拥有流水线设计的CPU能够处理更多的指令。目前，几乎所有的高性能计算机都采用了指令流水线技术。</p>
+<p>指令1分析指令1取指令1执行指令1指令2取指令2执行指令2分析指令2取指令3取指令3分析指令3指令3</p>
+<div class="literal">图1.15 流水线技术指令执行示意图</div>
+<h4 class="book-subheading">4. 多核技术</h4>
+<p>流水线技术虽然能使指令<button class="blank" type="button"><span class="answer" hidden>并行</span></button>处理，但在控制器中每个部件仍是<button class="blank" type="button"><span class="answer" hidden>串行</span></button>处理，提高程序执行速度的核心还是要提高处理器<button class="blank" type="button"><span class="answer" hidden>主频</span></button>的速度。主频与<button class="blank" type="button"><span class="answer" hidden>功耗</span></button>成指数关系，主频越高，功耗越高，发热量越大，散热就无法解决；而且主频速度也受半导体物理特性的限制。所以，主频只能提高到一定程度，存在一个极限。随着超大规模集成电路技术的发展，晶体管体积缩小，可通过放置多个计算引擎（<button class="blank" type="button"><span class="answer" hidden>内核</span></button>）来提升处理器的计算速</p><figure style="margin:14px 0"><img alt="图1.15 流水线技术指令执行示意图" decoding="async" height="220" loading="lazy" src="../figures/chapter1-figure-3.svg" style="width:100%;max-width:920px;height:auto;display:block" width="865"/><details class="board-original"><summary>对照教材原图</summary><img alt="图1.15 流水线技术指令执行示意图 原图" decoding="async" loading="lazy" src="../figures/chapter1-figure-3-original.png"/></details><figcaption class="source">教材印刷20页 · 图1.15 流水线技术指令执行示意图</figcaption></figure></section><section id="p31"><h3>1.2 计算机系统和基本工作原理</h3>
+
+<p>度，这就是多核（multicore）技术。多核虽也会增加功耗，但只是倍数关系，可以解决散热问题。</p>
+<p>多核技术是指在一个处理器（CPU）芯片中集成两个或多个计算引擎（内核）的技术。现代操作系统中，程序运行时的最小调度单位是线程，即线程是CPU时间分配的单位。多核技术通过在多个独立执行内核间分配任务，允许线程充分利用这些核心，从而提高线程级并行性并在同一时间内处理更多任务。因此，多核处理器代表了处理器体系结构发展的必然趋势。</p>
+<h3>1.2.4 拓展AIGC生成内容</h3>
+<p>前面介绍的计算机软件系统包含了系统软件和应用软件，那么可能有人要问当前热门的AIGC属于什么软件呢?</p>
+<p>1. AIGC 及相关概念AIGC的全称是 artificial intelligence generatived content，是一种基于人工智能自动生成内容的技术。随着计算能力的提升和算法模型的进步，AIGC在多个领域展示了惊人的应用潜力，从文本、图像到音频和视频，各类内容生成的可能性被大大扩展。</p>
+<p>AIGC不是传统意义上的系统软件或应用软件，而是一种<button class="blank" type="button"><span class="answer" hidden>内容生成技术</span></button>，也是一种新型内容生产方式。AIGC的核心在于使用<button class="blank" type="button"><span class="answer" hidden>深度学习算法</span></button>和<button class="blank" type="button"><span class="answer" hidden>训练</span></button>模型，通过海量数据的训练和学习，实现高质量内容的自动化生成。</p>
+<p>2017年，Google的研究人员提出了一种划时代的深度学习模型—Transformer，专为自然语言处理任务而设计。</p>
+<p>2018年，OpenAI的研究团队借助Transformer的强大潜力，开发出了GPT（gener-ative pre-trained transformer)，即<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿＿＿＿＿＿＿</span><span class="answer" hidden="">生成式预训练变换器</span></button>，是一种自然语言处理的预训练模型。这个基于互联网数据训练的文本生成深度学习模型，与仅针对单一任务的“小模型”相比，展现了大规模和预训练的显著特点。通过海量数据的训练，GPT成功实现了在多个领域的广泛应用，从语言建模到机器翻译，再到情感分析。</p>
+<p>2022年末，OpenAI开发出一款聊天机器人程序，即ChatGPT，其核心技术是基于GPT-3.5的语言模型微调而成的。这款聊天机器人不仅能够进行自然的多轮对话，还能生成编程代码、电子邮件、论文、小说、办公文案等各种文本，从而在自然语言处理领域取得了突破性进展。</p>
+<p>2022年AIGC被正式提出，成为人工智能领域的一个重要发展方向和热点话题。</p>
+<p>AIGC的发展速度惊人，年初时技艺尚显生疏，但几个月后便达到了专业级别，足以以假乱真。这种快速迭代的背后，得益于深度学习模型的不断完善、开源模式的推动以及大模型商业化的推动。</p></section><section id="p32">
+<p>2023年3月14日，ChatGPT4.0作为OpenAI的里程碑之作正式发布。它构建在GPT-4模型之上，相比前一代模型GPT-3.5，不仅在文本处理上有了显著提升，还增加了对图像等多模态输入的处理能力。这种进步使得ChatGPT4.0具有更广泛的应用场景，例如进行复杂的对话、编写代码、撰写论文等。</p>
+<p>2024年5月14日，OpenAI发布最新多模态大模型GPT-4o，o代表omni，即全能的意思。新模型可以实时接收文本、音频和视频的任意组合作为输入，并实时生成文本、音频和视频的任意组合作为输出。新模型使ChatGPT能够处理50种不同的语言，可以在短至232ms的时间内响应音频输入，而以往模型都是2s以上响应。此外，新模型还能读懂人的情感，做出有情感的回应。</p>
+<p>从本质上看，ChatGPT可以被视为AIGC的一个具体实例，专注于自然语言处理和对话生成。ChatGPT的发展和应用不仅展示了人工智能在特定任务上的强大能力，也进一步推动了AIGC技术的发展和应用范围的扩展。两者的共同目标是利用人工智能技术，提升内容创作的效率和质量，实现更加智能化的信息处理和人机交互体验。</p>
+<p>2. AIGC服务平台或工具微视频：</p>
+<p>AIGC服务平台或工具可以分为以下几类，即纯文本生成、图像生成、视频生成、AIGC的安装和使用代码生成和综合类等。</p>
+<p>(1) 纯文本生成这一类别的服务关注于自动撰写新闻稿、文章、社交媒体帖子等纯文本内容。借助自然语言处理模型，AI可以根据用户提供的提示或标题来生成各种文本内容。这类服务平台包括：</p>
+<p>①ChatGPT：由OpenAI开发的交互式AI大模型，它能进行问答、文本创作、代码编写等多种任务。</p>
+<p>②讯飞星火大模型：这是科大讯飞推出的AI语言模型，用于处理多种语言理解和生成的任务。</p>
+<p>③百度文心一言：这是百度推出的AI写作平台，它利用人工智能技术帮助用户高效地生成文本内容。</p>
+<p>(2) 图像生成这一类别的服务关注于创作视觉内容，如绘画、插图和图像编辑等。AI在图像领域的应用已经相当广泛，从基础形状到复杂的艺术作品都可以由AI生成。这类服务平台包括：</p>
+<p>①Midjourney:一个基于AI的图像生成工具，它可以根据文本提示创造出相应的图像。</p>
+<p>②StableDiffusion:一种深度学习模型，用于生成高分辨率的图像。它通过学习</p></section><section id="p33"><h3>1.2 计算机系统和基本工作原理</h3>
+
+<p>大量的数据来理解如何创建逼真的细节和纹理，从而能够输出高质量的视觉内容。</p>
+<p>③百度文心一言：其中的AI图像生成服务允许用户根据输入的描述文本自动生成图像。文心一言利用先进的算法分析文本信息，并将其转换为具体的视觉表现。</p>
+<p>(3) 视频生成AI应用于视频内容创作使得从剪辑到动画制作，甚至创建完整的视频故事线都成为可能。这些工具如Sora，为用户提供了新的方式来可视化和呈现信息：</p>
+<p>Sora：由OpenAI发布的人工智能模型，专门用于将文本描述生成视频。</p>
+<p>(4) 代码生成AI在辅助编程工作方面发挥了重要作用，能够帮助生成软件代码，涵盖多种编程语言和应用领域。这种类型的工具对于提高开发效率和准确性提供了极大的帮助：</p>
+<p>①Cursor:一个创新的编译器工具，能够自动生成代码。</p>
+<p>②CodeGeeX：一个AI编程助手，能够快速地生成代码，支持多种集成开发环境和编程语言。</p>
+<p>③ GitHub Copilot：GitHub官方推出的 AI编程助手，具有高度理解能力，生成的代码质量高。</p>
+<p>(5)综合类还有一些AIGC平台提供综合性的服务，不仅限于单一类型的内容生成，还有整合多种类型的生成能力，更全面地满足用户需求。其中包括：</p>
+<p>豆包：抖音旗下的一款多功能AI工具，可在网页端、iOS和Android端使用。它具备问答、文案撰写、图片生成、搜索摘要等功能。</p>
+<p>AIGC技术的发展为内容创作带来了革命性的变化，不仅提高了创作效率，还开辟了新的内容创作方式和应用场景。随着技术的不断进步和应用的深入，AIGC将在更多领域展现出独特的价值和潜力。</p>
+<h4 class="book-subheading">3. 应用举例</h4>
+<p>使用AIGC生成所需的内容，需要输入<button class="blank" type="button"><span class="answer" hidden>提示语</span></button>。提示语通常由<button class="blank" type="button"><span class="answer" hidden>单词</span></button>、<button class="blank" type="button"><span class="answer" hidden>词组</span></button>或<button class="blank" type="button"><span class="answer" hidden>短句</span></button>微视频：</p>
+<p>Cursor的安装和构成，也可以是图片提示语。提示语是引导AI生成内容的关键，影响着内容的质量使用和准确性。</p>
+<p><strong class="book-example-label">例1.5</strong>利用Cursor辅助编程工具生成程序代码。</p>
+<p>Cursor是一个利用人工智能技术，特别是 GPT-3.5或 GPT-4模型来辅助开发者编写代码的应用程序，可免费使用。</p>
+<p>在提示语框中输入提示语：随机生成10个数 按从大到小排序Python代码。</p>
+<p>生成的程序代码如下，复制到Python开发环境中，可调试运行。</p></section><section id="p34">
+<h3>第1章 计算机系统</h3>
+<section class="python-example" id="example-1-5"><h3>例 1.5　生成 10 个随机数并从大到小排序</h3><pre><code>import random
+
+numbers = [random.randint(1, 100) for _ in range(10)]
+sorted_numbers = sorted(numbers, reverse=True)
+print(sorted_numbers)</code></pre><p>书中一次运行的结果：[74,64,63,58,48,46,30,23,18,15]。每次生成的随机数可能不同。</p></section><p>思考：有了大模型生成代码，我们还要学习程序设计语言吗？回答是肯定的。尽管大模型能生成代码，但学习程序设计语言仍然重要。理解基本概念、调试优化、定制创新、上下文理解、质量保证、人际沟通和持续学习等方面的需要，都要求开发者具备编程知识，开发者仍然需要掌握编程知识和技能，以便更好地利用这些工具，确保软件质量和项目的成功。</p>
+<p><strong class="book-example-label">例1.6</strong>利用豆包生成图像。</p>
+<p>①在提示语框中输入提示语“1930年彩色武康大楼”，系统显示如图1.16所示的4幅画面。</p>
+<p>1930年彩色武康大楼微视频：</p>
+<p>豆包的安装和使用</p>
+<figure class="source-diagram" data-figure="1.16"><a href="real-photos/1.16.jpg" rel="noopener" target="_blank"><img alt="武康大楼实拍" class="real-photo" height="1440" loading="lazy" src="real-photos/1.16.jpg" style="display:block;margin:auto;width:min(100%, 540px);height:auto" width="960"/></a><figcaption>图1.16 武康大楼实拍 · <a href="https://commons.wikimedia.org/wiki/File:Wukang_Mansion_20250504-2.jpg" rel="noopener" target="_blank">Suicasmo，CC0 1.0</a></figcaption><details><summary>查看教材中的 AI 生成示例</summary><img alt="教材中的 AI 生成示例" loading="lazy" src="diagrams/034-figure-1-16.png"/></details></figure></section><section id="p35"><p>1.3微型计算机的硬件系统</p>
+
+<p>②在提示语框中输入提示语“双足机器人概念图三视图正面侧面背面3D效果色彩亮丽”，系统显示如图1.17所示的4幅画面。</p>
+<p>双足机器人概念图三视图正面侧面背面3D效果色彩亮丽</p>
+<figure class="source-diagram" data-figure="1.17"><a href="real-photos/1.17.jpg" rel="noopener" target="_blank"><img alt="本田 ASIMO 实拍 · 真实机器人对照" class="real-photo" height="1440" loading="lazy" src="real-photos/1.17.jpg" style="display:block;margin:auto;width:min(100%, 540px);height:auto" width="960"/></a><figcaption>图1.17 本田 ASIMO 实拍 · 真实机器人对照 · <a href="https://commons.wikimedia.org/wiki/File:ASIMO_4.28.11.jpg" rel="noopener" target="_blank">Vanillase，CC BY-SA 3.0</a></figcaption><details><summary>查看教材中的 AI 生成示例</summary><img alt="教材中的 AI 生成示例" loading="lazy" src="diagrams/035-figure-1-17.png"/></details></figure>
+<p>展望AIGC的未来前景，随着技术的不断进步，AIGC将在更多领域实现应用，如游戏开发、虚拟现实、教育等。当然，随着AIGC在内容创作中的地位的提升，其所涉及的版权、伦理等法律问题也将成为重要议题。</p>
+<h3>1.3 微型计算机的硬件系统</h3>
+<p>电子教案1.3 下面以台式机为例，介绍微型计算机的硬件系统。</p>
+<h3>1.3.1 主机系统</h3>
+<p>台式机由主机系统和外部设备组成。主机系统安装在机箱内，包括计算机的主要部件，如主板、CPU、内存、硬盘、电源等；外部设备则包括鼠标、键盘、显示器和打印机等，外部设备通过各种总线或接口连接到主机系统。</p></section><section id="p36">
+<h3>第1章计算机系统</h3>
+<h4 class="book-subheading">1. 主板</h4>
+<p>主板（mainboard）也称母板（motherboard)，是微型计算机中最大的一块集成电路板，也是其他部件和各种外部设备的<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿＿</span><span class="answer" hidden="">连接载体</span></button>，如图1.18所示。CPU、内存、显卡等部件通过插槽（或插座）安装在主板上，硬盘等外部设备在主板上也有各自的接口。在微型计算机中，所有的部件和外部设备通过主板连接起来，构成完整的系统。</p>
+<p>M.2接口内存条插槽散热片(下面是<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿</span><span class="answer" hidden="">芯片</span></button>组)SATA接口CPU插座显示接口USB接口HDMI接口网络接口音频接口PCI-E×16插槽(显卡)PCI-E×4插槽</p>
+<div class="literal">图1.18 主板</div>
+<p>主板主要由下列两大部分组成：</p>
+<p>①芯片。主要有芯片组（chipset)芯片、BIOS芯片、集成芯片等。</p>
+<p>②<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿＿＿</span><span class="answer" hidden="">插槽/接口</span></button>。主要有CPU插座、内存条插槽、PCI-E插槽、M.2接口、SATA接口、键盘/鼠标接口、USB接口等。</p>
+<p>芯片组是主板的灵魂，它决定了主板的结构及CPU的使用。如果说CPU是整个计算机系统的大脑，那么芯片组将是整个系统的心脏。可以这样说，计算机系统的整体性能和功能在很大程度上由主板上的芯片组决定。新发布的CPU都有相应的芯片组支持。</p>
+<p>芯片组配合CPU，完成CPU与内存、显卡等的数据传输。芯片组还负责控制和管理各种总线和接口，如USB接口、I/O接口、SATA接口等。芯片组一般位于离</p><figure style="margin:14px 0"><div class="board-image"><img alt="高清彩色主板教学示意图" decoding="async" height="1024" loading="lazy" src="../figures/motherboard-color.png" width="1536"/><span aria-hidden="true" class="board-marker" style="left:46%;top:38%">1</span><span aria-hidden="true" class="board-marker" style="left:55%;top:21%">2</span><span aria-hidden="true" class="board-marker" style="left:75%;top:57%">3</span><span aria-hidden="true" class="board-marker" style="left:89%;top:49%">4</span><span aria-hidden="true" class="board-marker" style="left:16.5%;top:50%">5</span><span aria-hidden="true" class="board-marker" style="left:24%;top:58%">6</span><span aria-hidden="true" class="board-marker" style="left:29.5%;top:66%">7</span><span aria-hidden="true" class="board-marker" style="left:35%;top:66%">8</span><span aria-hidden="true" class="board-marker" style="left:40%;top:76%">9</span><span aria-hidden="true" class="board-marker" style="left:61%;top:58%">10</span><span aria-hidden="true" class="board-marker" style="left:58%;top:75%">11</span></div><ol class="board-legend"><li><span>1</span> CPU 插座</li><li><span>2</span> 内存条插槽</li><li><span>3</span> 芯片组散热片</li><li><span>4</span> SATA 接口</li><li><span>5</span> 显示接口（VGA）</li><li><span>6</span> USB 接口</li><li><span>7</span> HDMI 接口</li><li><span>8</span> 网络接口</li><li><span>9</span> 音频接口</li><li><span>10</span> PCIe ×16 插槽（常用于显卡）</li><li><span>11</span> 较短的 PCIe 插槽</li></ol><details class="board-original"><summary>对照教材原图（含 M.2 接口及原插槽标注）</summary><img alt="教材图1.18 主板原图" decoding="async" loading="lazy" src="../figures/motherboard-textbook.png"/></details><figcaption class="source">图1.18 主板 · 彩色教学示意</figcaption></figure></section><section id="p37">
+<p>1.3微型计算机的硬件系统CPU插槽较远的地方，在扩展插槽的附近，这种布局考虑的是它所连接的I/O总线较多，离CPU远有利于布线。</p>
+<p>2. CPU CPU是计算机的核心，其重要性好比大脑对于人一样，它根据程序指令负责处理、运算计算机内部的所有数据，并且计算机上的所有部件都在CPU的控制下有序、协调地工作。CPU的主要性能指标有：</p>
+<p>①主频和外频。主频是指CPU的<button class="blank" type="button"><span class="answer" hidden>工作频率</span></button>，单位是<button class="blank" type="button"><span class="answer" hidden>赫兹</span></button>(Hz)，是衡量计算机性能的重要指标之一。目前CPU的工作频率已经达到6 GHz，由Intel酷睿i913900KS特别版处理器实现。</p>
+<p>外频是主板的工作频率。CPU的工作频率较高，而主板的工作频率较低。为了使两者协同工作，工程师发明了倍频技术，即让CPU以主板频率的一定倍数进行工作。</p>
+<p>主频与外频的关系为主频=<button class="blank" type="button"><span class="answer" hidden>外频×倍频系数</span></button>②<button class="blank" type="button"><span class="answer" hidden>字长</span></button>和位数。在计算机中，作为一个整体参与运算、处理和传送的一串二进制数称为一个“字”，组成“字”的二进制数的位数称为字长。目前，CPU的字长等于CPU通用寄存器的位数，也等于CPU位数。字长越长，意味着CPU可以在一次操作中处理的数据越多，因此有更强的性能。</p>
+<p>③高速缓冲存储器容量。由于CPU的速度很快，而主存的速度相对较慢，为了减少CPU的等待时间，就在CPU与主存之间设置高速缓冲存储器(Cache)，如</p>
+<figure class="source-diagram" data-figure="1.19"><svg aria-label="CPU 与主存之间的 Cache" role="img" style="display:block;width:min(100%,540px);height:auto;margin:auto" viewbox="0 0 540 110" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow-1-19" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0 L10 5 L0 10 Z" fill="#23756f"></path></marker></defs><rect fill="#f6fbf8" height="100%" rx="12" width="100%"></rect><g fill="#183d35" font-family="system-ui, Microsoft YaHei, sans-serif"><rect fill="#e0f1eb" height="58" rx="4" stroke="#23756f" stroke-width="2" width="116" x="20" y="25"></rect><text dominant-baseline="middle" font-size="20" text-anchor="middle" x="78.0" y="54.0">CPU</text><rect fill="#e0f1eb" height="58" rx="4" stroke="#23756f" stroke-width="2" width="116" x="212" y="25"></rect><text dominant-baseline="middle" font-size="20" text-anchor="middle" x="270.0" y="54.0">Cache</text><rect fill="#e0f1eb" height="58" rx="4" stroke="#23756f" stroke-width="2" width="116" x="404" y="25"></rect><text dominant-baseline="middle" font-size="20" text-anchor="middle" x="462.0" y="54.0">主存</text><path d="M141,54 L207,54" fill="none" marker-end="url(#arrow-1-19)" marker-start="url(#arrow-1-19)" stroke="#23756f" stroke-width="2"></path><path d="M333,54 L399,54" fill="none" marker-end="url(#arrow-1-19)" marker-start="url(#arrow-1-19)" stroke="#23756f" stroke-width="2"></path></g></svg></figure>
+<p>当CPU需要取指令时，首先从 <button class="blank" type="button"><span class="answer" hidden>Cache</span></button>取，从 Cache中取的速度比从<button class="blank" type="button"><span class="answer" hidden>主存</span></button>中取的速度快；若Cache中没有所需的指令，则从主存中读一批指令到Cache，再把所需的指令从Cache送到CPU执行。因此，设置Cache可以提高系统的整体性能和效率，Cache的容量是CPU的重要指标之一。</p>
+<p>CPU Cache主存</p>
+<div class="literal">图1.19CPU与主存之间的Cache</div>
+<p>为了在性能、成本和功耗之间取得平衡，目前CPU的Cache一般分成三级，如</p>
+<p>图1.20所示：</p>
+<p>●L1Cache：离CPU最近，访问速度最快，容量较小（通常为几KB到几十KB)。</p>
+<p>●L2 Cache：比L1稍远，速度稍慢，但容量较大（通常为几十KB到几MB)。</p>
+<p>●L3 Cache：比L2更远，速度更慢，但容量更大（通常为几MB到几十MB)。通</p><aside class="eq"><strong>原书公式与算式</strong><div class="rendered-equation" style="font:1.12em/1.65 Cambria Math,system-ui,sans-serif;margin:.35em 0">主频=外频×倍频系数</div></aside></section><section id="p38">
+<h3>第1章计算机系统</h3>
+<p>常L3Cache是共享高速缓存，为多个处理器核心提供高速缓存支持。</p>
+<p>核心1 L1 Cache L2 Cache L1 Cache L2 Cache核心2 CPU L3 Cache内存核心n L1 Cache L2 Cache</p>
+<div class="literal">图1.20CPU的三级Cache</div>
+<p>④多核和多线程。为了提高CPU的速度，以前是通过提高CPU的频率来实现的。然而，频率的提高也是有极限的。现在是通过在一个芯片上集成多个核心来提高CPU的速度。</p>
+<p>⑤制造工艺。在CPU芯片中，各种电路和电子器件之间所能达到的最小距离，已达到纳米级。工艺技术的不断改进，使得电子器件的尺寸不断缩小，集成度不断提高，功耗降低，从而提高了电子器件的性能。</p>
+<p>3. GPU GPU是指图形处理单元（graphics processing unit)，它的主要作用是辅助CPU进行图形图像处理、视频编码解码、游戏图形加速和并行计算等。它可以集成在CPU内部（显示核心），也可以是独立的芯片。GPU主要应用于显卡和计算卡。人们常说的GPU指的是显卡上的GPU。</p>
+<p>显卡是连接主板和显示器的一块集成电路板。它将计算机的显示信息进行转换，并向显示器提供信号，驱动并控制显示器的正确显示。显卡上的GPU进行图像处理、3D运算和图形加速等功能，所以带有GPU的显卡也称为“图形加速卡”或“3D加速卡”。</p>
+<p>GPU还应用于计算卡。计算卡是专门负责计算的一块集成电路板。计算卡上的GPU具有强大的并行计算能力，多个计算卡还可以通过并联、串联来增强，达到更高的计算性能。计算卡主要应用于超级计算机。</p>
+<p>CPU和GPU在计算机系统中是互补的关系，CPU擅长处理复杂的逻辑运算和指令序列，而GPU则擅长处理大量简单且可以并行处理的任务（如图像处理、深度学习等)。两者的合作使得计算机能够高效地处理各种复杂的计算任务。</p>
+<h4 class="book-subheading">4. 内存储器</h4>
+<p>内存储器是CPU能够直接访问的存储器，用于存放正在运行的程序和数据。内存储器分为3种类型：随机存取存储器（random access memory，RAM）、只读存储器</p><figure style="margin:14px 0"><img alt="图1.20 CPU三级Cache" decoding="async" height="280" loading="lazy" src="../figures/chapter1-figure-4.svg" style="width:100%;max-width:920px;height:auto;display:block" width="790"/><details class="board-original"><summary>对照教材原图</summary><img alt="图1.20 CPU三级Cache 原图" decoding="async" loading="lazy" src="../figures/chapter1-figure-4-original.png"/></details><figcaption class="source">教材印刷28页 · 图1.20 CPU三级Cache</figcaption></figure></section><section id="p39"><h3>1.3 微型计算机的硬件系统</h3>
+
+<p>(read only memory，ROM) 和高速缓冲存储器（Cache)。</p>
+<p>①RAM。RAM就是人们通常所说的内存。RAM里的任何内容都可以按地址随时进行存取，RAM的主要特点是数据存取速度较快，但是掉电后数据就丢失了。</p>
+<p>RAM主要的性能指标有两个：存储容量和存取速度。目前，内存条的存储容量可以达到64GB，存取速度主要由内存的工作频率决定，目前内存的工作频率可以达到7200MHz。</p>
+<p>目前使用的内存种类有DDR4、DDR5、DDR6，DDR5如图1.21所示。</p>
+<p>DDR5 KINGSTON BEAST</p>
+<figure class="source-diagram" data-figure="1.21"><a href="real-photos/1.21.jpg" rel="noopener" target="_blank"><img alt="Kingston FURY Beast DDR5 内存条" class="real-photo" height="374" loading="lazy" src="real-photos/1.21.jpg" style="display:block;margin:auto;width:min(100%, 850px);height:auto" width="1325"/></a><figcaption>图1.21 Kingston FURY Beast DDR5 内存条 · <a href="https://www.kingston.com/datasheets/KF560C36BBE-8.pdf" rel="noopener" target="_blank">金士顿官方数据手册，产品照片</a></figcaption></figure>
+<p>②ROM。ROM只能读取，不能写入，但断电后存储的程序和数据不会丢失。因此，ROM中存储了BIOS系统，它负责开机的系统检测和加载操作系统，如图1.22所示。</p>
+<p>在计算机开机时，首先执行ROM中的BIOS程序，然后检测硬件，再将操作系统加载到内存，最后执行操作系统，使得整个计算机系统置于操作系统的控制之下。计算机启动过程如图1.23所示。</p>
+<p>开机执行ROM中的BIOS程序检测硬件加载操作系统执行操作系统</p>
+<figure class="source-diagram" data-figure="1.23"><svg aria-label="计算机的启动过程" role="img" style="display:block;width:min(100%,398px);height:auto;margin:auto" viewbox="0 0 398 310" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow-1-23" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0 L10 5 L0 10 Z" fill="#23756f"></path></marker></defs><rect fill="#f6fbf8" height="100%" rx="12" width="100%"></rect><g fill="#183d35" font-family="system-ui, Microsoft YaHei, sans-serif"><rect fill="#e0f1eb" height="40" rx="4" stroke="#23756f" stroke-width="2" width="324" x="37" y="13"></rect><text dominant-baseline="middle" font-size="20" text-anchor="middle" x="199.0" y="33.0">开机</text><path d="M199,55 L199,71" fill="none" marker-end="url(#arrow-1-23)" stroke="#23756f" stroke-width="2"></path><rect fill="#e0f1eb" height="40" rx="4" stroke="#23756f" stroke-width="2" width="324" x="37" y="73"></rect><text dominant-baseline="middle" font-size="20" text-anchor="middle" x="199.0" y="93.0">执行 ROM 中的 BIOS 程序</text><path d="M199,115 L199,131" fill="none" marker-end="url(#arrow-1-23)" stroke="#23756f" stroke-width="2"></path><rect fill="#e0f1eb" height="40" rx="4" stroke="#23756f" stroke-width="2" width="324" x="37" y="133"></rect><text dominant-baseline="middle" font-size="20" text-anchor="middle" x="199.0" y="153.0">检测硬件</text><path d="M199,175 L199,191" fill="none" marker-end="url(#arrow-1-23)" stroke="#23756f" stroke-width="2"></path><rect fill="#e0f1eb" height="40" rx="4" stroke="#23756f" stroke-width="2" width="324" x="37" y="193"></rect><text dominant-baseline="middle" font-size="20" text-anchor="middle" x="199.0" y="213.0">加载操作系统</text><path d="M199,235 L199,251" fill="none" marker-end="url(#arrow-1-23)" stroke="#23756f" stroke-width="2"></path><rect fill="#e0f1eb" height="40" rx="4" stroke="#23756f" stroke-width="2" width="324" x="37" y="253"></rect><text dominant-baseline="middle" font-size="20" text-anchor="middle" x="199.0" y="273.0">执行操作系统</text></g></svg><figcaption>图1.23 计算机的启动过程</figcaption></figure>
+<figure class="source-diagram" data-figure="1.22"><a href="real-photos/1.22.jpg" rel="noopener" target="_blank"><img alt="Winbond 固件芯片实拍" class="real-photo" height="960" loading="lazy" src="real-photos/1.22.jpg" style="display:block;margin:auto;width:min(100%, 540px);height:auto" width="960"/></a><figcaption>图1.22 Winbond 固件芯片实拍 · <a href="https://commons.wikimedia.org/wiki/File:ASRock_775Twins-HDTV_-_BIOS_P1.30.7B_in_Winbond_W39V040BPZ-1343.jpg" rel="noopener" target="_blank">Raimond Spekking，CC BY-SA 4.0</a></figcaption></figure>
+<h4 class="book-subheading">5. 外存储器</h4>
+<p>外存储器的特点是存储容量大，断电后数据仍然保留，但访问速度较慢，主要用于存储长期保存的文件、数据和程序等，如操作系统、应用程序、文档等。外存储器既与内存储器相互分工配合，又具有输入输出的功能。</p></section><section id="p40">
+<p>①固态硬盘（solid-state disk，SSD) 是运用Flash/DRAM芯片发展出的最新的硬盘，如图1.24所示，其存储原理类似于U盘。和机械硬盘相比，固体硬盘具有读写速度快、容量小、价格高、使用寿命有限等特点。</p>
+<p>V-NAND SSD SAMSUNG 970EVOPlus NVMeM.2 1TB RONICS CO.LTD</p>
+<figure class="source-diagram" data-figure="1.24"><a href="real-photos/1.24.jpg" rel="noopener" target="_blank"><img alt="三星 970 EVO Plus 1TB 固态硬盘" class="real-photo" height="1214" loading="lazy" src="real-photos/1.24.jpg" style="display:block;margin:auto;width:min(100%, 540px);height:auto" width="1214"/></a><figcaption>图1.24 三星 970 EVO Plus 1TB 固态硬盘 · <a href="https://www.firstshop.co.za/products/samsung-970-evo-plus-m-2-1tb-pcie-3-0-v-nand-mlc-nvme-internal-ssd-mz-v7s1t0bw-99653" rel="noopener" target="_blank">FirstShop，产品照片</a></figcaption></figure>
+<p>固态硬盘广泛应用于台式机和笔记本计算机，它不仅可以提高操作系统的运行效率，还大大减轻了整个计算机的重量。台式机的硬盘配置一般采用固态硬盘和机械硬盘双硬盘的混合配置方式。这种方式的好处是，既可以提高操作系统的运行效率，又能将重要的数据、文档等保存在机械硬盘中，可以长久保存。</p>
+<p>②移动存储设备是数据存储和数据传输的重要设备，主要包括移动硬盘、U盘和各种Flash卡(记忆卡)等。</p>
+<p>U盘是一种具有USB接口的Flash存储器，因存储容量较大、价格较便宜、便于携带而成为目前最重要的可移动存储设备。</p>
+<p>Flash卡也是Flash存储器的一种，一般用作数码相机和手机的存储器。Flash卡的种类繁多，每种Flash卡存储原理类似，而接口不同。Flash卡需要相同接口的读卡器与计算机连接。</p>
+<p>移动硬盘通常是由小尺寸的机械硬盘和带有数据接口电路的外壳组成。机械硬盘的尺寸有两种：1.8英寸（1英寸=2.54cm）和2.5英寸。1.8英寸应用于移动硬盘，2.5英寸应用于台式机。移动硬盘具有容量大、数据传输速率高、使用方便、可靠性高等优点。</p>
+<h3>1.3.2 总线与接口</h3>
+<h4 class="book-subheading">1. 总线</h4>
+<p>在计算机系统中，总线（bus）是各部件（或设备）之间传输数据的<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿＿</span><span class="answer" hidden="">公用通道</span></button>。</p>
+<p>从主机各个部件之间的连接，到主机与外部设备之间的连接，几乎都采用了总线结构，所以计算机系统是多总线结构的。</p>
+<p>从作用来说，总线与高速公路相似。例如，为了解决北京与上海及沿线各城市之间的交通问题，就建设京沪高速公路（相当于总线），而北京、上海及沿线各城市</p><figure class="wide"><figcaption>讲义表格 · 1.3.2　总线与接口</figcaption><table><thead><tr><th>总线／接口</th><th>书中版本或参数</th><th>用途与特点</th></tr></thead><tbody><tr><td>串行总线</td><td>RS232、PS/2、USB</td><td>数据逐位传送</td></tr><tr><td>PCI-E</td><td>5.0×16：128 GB/s</td><td>多通道、点对点；较少通道的设备可插入相同或更多通道插槽</td></tr><tr><td>USB</td><td>2.0：60 MB/s；3.2：1.25 GB/s</td><td>外部设备连接，支持热插拔</td></tr><tr><td>SATA</td><td>2.0：3 Gb/s；3.0：6 Gb/s</td><td>连接硬盘，支持热插拔</td></tr><tr><td>M.2</td><td>原书读速示例4 GB/s</td><td>纯接口标准，可支持SATA、PCI-E、USB</td></tr><tr><td>HDMI</td><td>原书示例4K、60帧及8声道</td><td>数字音视频可同时传输</td></tr></tbody></table></figure></section><section id="p41"><h3>1.3 微型计算机的硬件系统</h3>
+
+<p>（相当于部件或外部设备）就连接到该高速公路上，如图1.25（a）所示。当然从工作原理上讲，总线与高速公路之间还是有较大不同的。在计算机网络中，通常也采用总线结构来解决各计算机之间的通信问题，而在计算机系统中总线则更多，如USB总线、PCI总线等。</p>
+<p>在总线结构中，各设备<button class="blank" type="button"><span class="answer" hidden>共享</span></button>总线的带宽，如图1.25（b）所示。例如，若总线的带宽为10Mb/s，总线上连接了5个设备，则每一个设备的带宽为2Mb/s。因此，当总线上连接的设备较多时，每一个设备的有效传输速率就变慢了。为了提高设备的数据传输速率，现在计算机系统中开始广泛采用<button class="blank" type="button"><span class="answer" hidden>点对点</span></button>的传输方式，如图1.25（c）所示。在这种总线结构中，每一个设备<button class="blank" type="button"><span class="answer" hidden>独享带宽</span></button>。</p>
+<p>天津南京设备设备总线点到点的总线高速公路济南上海北京设备设备设备设备设备(a) 高速公路(c) 点到点总线(b) 总线</p>
+<div class="literal">图1.25 总线与高速公路作用比较</div>
+<p>从数据传输方式看，总线可分为<button class="blank" type="button"><span class="answer" hidden>串行总线</span></button>和<button class="blank" type="button"><span class="answer" hidden>并行总线</span></button>。在串行总线中，二进制数据<button class="blank" type="button"><span class="answer" hidden>逐位</span></button>通过一根数据线发送到目的部件（或设备），如图1.26所示，常见的串行总线有RS232、PS/2、USB等。在并行总线中，数据线有许多根，故一次能发送<button class="blank" type="button"><span class="answer" hidden>多个二进制位</span></button>数据，如图1.27所示。</p>
+<div class="literal">0</div>
+<div class="literal">1</div>
+<div class="literal">10110100</div>
+<p>部件或设备部件或设备部件或设备部件或设备</p>
+<div class="literal">0</div>
+<div class="literal">0</div>
+<p>1次发送8位，1字节1次发送1次发送1位，1字节分8次发送</p>
+<figure class="source-diagram" data-figure="1.26"><svg aria-label="串行总线工作方式" role="img" style="display:block;width:min(100%,580px);height:auto;margin:auto" viewbox="0 0 580 235" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow-1-26" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0 L10 5 L0 10 Z" fill="#23756f"></path></marker></defs><rect fill="#f6fbf8" height="100%" rx="12" width="100%"></rect><g fill="#183d35" font-family="system-ui, Microsoft YaHei, sans-serif"><rect fill="#e0f1eb" height="154" rx="4" stroke="#23756f" stroke-width="2" width="94" x="20" y="28"></rect><text dominant-baseline="middle" font-size="20" text-anchor="middle" x="67.0" y="105.0"></text><rect fill="#e0f1eb" height="154" rx="4" stroke="#23756f" stroke-width="2" width="94" x="466" y="28"></rect><text dominant-baseline="middle" font-size="20" text-anchor="middle" x="513.0" y="105.0"></text><text dominant-baseline="middle" font-size="17" text-anchor="middle" x="67" y="83">部件或</text><text dominant-baseline="middle" font-size="17" text-anchor="middle" x="67" y="111">设备</text><text dominant-baseline="middle" font-size="17" text-anchor="middle" x="513" y="83">部件或</text><text dominant-baseline="middle" font-size="17" text-anchor="middle" x="513" y="111">设备</text><path d="M115,104 L464,104" fill="none" marker-end="url(#arrow-1-26)" stroke="#23756f" stroke-width="2"></path><text dominant-baseline="middle" font-size="22" text-anchor="middle" x="276" y="83">10110100</text><text dominant-baseline="middle" font-size="18" text-anchor="middle" x="290" y="208">一次发送 1 位，1 字节分 8 次发送</text></g></svg><figcaption>图1.26 串行总线工作方式</figcaption></figure>
+<figure class="source-diagram" data-figure="1.27"><svg aria-label="并行总线工作方式" role="img" style="display:block;width:min(100%,580px);height:auto;margin:auto" viewbox="0 0 580 235" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow-1-27" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0 L10 5 L0 10 Z" fill="#23756f"></path></marker></defs><rect fill="#f6fbf8" height="100%" rx="12" width="100%"></rect><g fill="#183d35" font-family="system-ui, Microsoft YaHei, sans-serif"><rect fill="#e0f1eb" height="154" rx="4" stroke="#23756f" stroke-width="2" width="94" x="20" y="28"></rect><text dominant-baseline="middle" font-size="20" text-anchor="middle" x="67.0" y="105.0"></text><rect fill="#e0f1eb" height="154" rx="4" stroke="#23756f" stroke-width="2" width="94" x="466" y="28"></rect><text dominant-baseline="middle" font-size="20" text-anchor="middle" x="513.0" y="105.0"></text><text dominant-baseline="middle" font-size="17" text-anchor="middle" x="67" y="83">部件或</text><text dominant-baseline="middle" font-size="17" text-anchor="middle" x="67" y="111">设备</text><text dominant-baseline="middle" font-size="17" text-anchor="middle" x="513" y="83">部件或</text><text dominant-baseline="middle" font-size="17" text-anchor="middle" x="513" y="111">设备</text><path d="M115,36 L464,36" fill="none" marker-end="url(#arrow-1-27)" stroke="#23756f" stroke-width="2"></path><text dominant-baseline="middle" font-size="15" text-anchor="middle" x="145" y="28">1</text><path d="M115,55 L464,55" fill="none" marker-end="url(#arrow-1-27)" stroke="#23756f" stroke-width="2"></path><text dominant-baseline="middle" font-size="15" text-anchor="middle" x="145" y="47">0</text><path d="M115,74 L464,74" fill="none" marker-end="url(#arrow-1-27)" stroke="#23756f" stroke-width="2"></path><text dominant-baseline="middle" font-size="15" text-anchor="middle" x="145" y="66">1</text><path d="M115,93 L464,93" fill="none" marker-end="url(#arrow-1-27)" stroke="#23756f" stroke-width="2"></path><text dominant-baseline="middle" font-size="15" text-anchor="middle" x="145" y="85">1</text><path d="M115,112 L464,112" fill="none" marker-end="url(#arrow-1-27)" stroke="#23756f" stroke-width="2"></path><text dominant-baseline="middle" font-size="15" text-anchor="middle" x="145" y="104">0</text><path d="M115,131 L464,131" fill="none" marker-end="url(#arrow-1-27)" stroke="#23756f" stroke-width="2"></path><text dominant-baseline="middle" font-size="15" text-anchor="middle" x="145" y="123">1</text><path d="M115,150 L464,150" fill="none" marker-end="url(#arrow-1-27)" stroke="#23756f" stroke-width="2"></path><text dominant-baseline="middle" font-size="15" text-anchor="middle" x="145" y="142">0</text><path d="M115,169 L464,169" fill="none" marker-end="url(#arrow-1-27)" stroke="#23756f" stroke-width="2"></path><text dominant-baseline="middle" font-size="15" text-anchor="middle" x="145" y="161">0</text><text dominant-baseline="middle" font-size="18" text-anchor="middle" x="290" y="208">一次发送 8 位，1 字节一次发送</text></g></svg><figcaption>图1.27 并行总线工作方式</figcaption></figure>
+<p>从表面上看，并行总线似乎比串行总线快，其实在高频率的条件下，串行总线比并行总线更好。因为在高频率的条件下，并行总线中传输数据的各位必须同步，这对器件的要求很严格，系统设计难度很高。相比之下，串行总线中传输数据的各位是串行传输的，比较容易处理，系统设计难度低，频率可以很高，最后数据传输率就可以很高。目前计算机中，串行总线正在取代并行总线。</p>
+<p>总线的主要技术指标有3个：<button class="blank" type="button"><span class="answer" hidden>总线带宽</span></button>、<button class="blank" type="button"><span class="answer" hidden>总线位宽</span></button>和<button class="blank" type="button"><span class="answer" hidden>工作频率</span></button>。</p><figure style="margin:14px 0"><img alt="图1.25 总线和点到点连接" decoding="async" height="240" loading="lazy" src="../figures/chapter1-figure-5.svg" style="width:100%;max-width:920px;height:auto;display:block" width="930"/><details class="board-original"><summary>对照教材原图</summary><img alt="图1.25 总线和点到点连接 原图" decoding="async" loading="lazy" src="../figures/chapter1-figure-5-original.png"/></details><figcaption class="source">教材印刷31页 · 图1.25 总线和点到点连接</figcaption></figure></section><section id="p42">
+<h3>第1章计算机系统</h3>
+<p>①总线带宽。总线带宽是指单位时间总线上传送的数据量，单位是位每秒(b/s)或字节每秒(B/s)，反映了总线的数据传输速率。总线带宽、总线位宽和工作频率之间的关系是：</p>
+<p>总线带宽=工作频率×总线位宽×传输次数(/8)其中：传输次数是指一个时钟周期内的数据传输次数，一般为1。上式中，不除以8，则总线带宽单位是b/s;除以8时，则总线带宽单位是B/s。</p>
+<p>②总线位宽。总线位宽是指总线能够同时传送的二进制数据的位数。例如，32位总线、64位总线等。总线位宽越宽，总线带宽也越宽。</p>
+<p>③工作频率。总线的工作频率以Hz为单位，工作频率越高，总线工作速度越快，总线带宽越宽。</p>
+<p>例如，PCI总线的工作频率为33MHz，总线位宽为32位，一个时钟周期内数据传输一次，则该PCI总线带宽=33MHz×32位×1次/8=1.32×108B/s=125MB/s。</p>
+<p>系统总线用于计算机系统各个部件的相互连接，是计算机系统中最重要的总线，人们常说的微型计算机总线就是指系统总线。</p>
+<p>常见的系统总线有<button class="blank" type="button"><span class="answer" hidden>PCI-E</span></button>、<button class="blank" type="button"><span class="answer" hidden>USB</span></button>、<button class="blank" type="button"><span class="answer" hidden>SATA</span></button>等。</p>
+<p>①PCI-E(PCIExpress，PCI扩展标准)是一种多通道的串行总线。PCI-E的主要优势就是数据传输速率高，总线带宽独享。因为每个PCI-E设备与控制器是点对点的连接，因此数据带宽是独享的。</p>
+<p>PCI-E采用多通道传输机制。多个通道相互独立，共同组成一条总线。例如，PCI-E×16表示16通道。一般PCI-E的设备应插在相同通道数的插槽上，但是PCI-E向下兼容，即PCI-E×4的设备可以插在PCI-E×4及以上的插槽上。</p>
+<p>PCI-E目前从1.0到6.0有6个版本，高版本的数据传输率更高，例如PCI-E 5.0×16的数据传输率可以达到128GB/s。</p>
+<p>②USB(universal serial bus，通用串行总线）是一个外部总线标准，用于计算机与外部设备的连接和通信。USB具有传输速率高、使用方便、支持热插拔等优点，可以连接键盘、鼠标、大容量存储设备等。USB也有多个版本，USB2.0的数据传输率为60 MB/s，USB 3.2 的数据传输率为1.25 GB/s。</p>
+<p>③ SATA(serial advanced technology attachment,串行先进技术总线） 是一种串行总线标准，主要用于连接固态硬盘和机械硬盘。SATA具有数据传输率高、支持热插拔的优点。SATA2.0的数据位输率为3 Gb/s，SATA3.0的数据传输率为6 Gb/s。</p>
+<h4 class="book-subheading">2. 接口</h4>
+<p>接口是两个部件之间的<button class="blank" type="button"><span class="answer" hidden>连接规范</span></button>，侧重<button class="blank" type="button"><span class="answer" hidden>信号和数据形式的转换</span></button>。总线则侧重对多个部件的互连，具有可扩展性、灵活性、规范化等特征。许多总线在制定标准的时</p><aside class="eq"><strong>原书公式与算式</strong><div class="rendered-equation" style="font:1.12em/1.65 Cambria Math,system-ui,sans-serif;margin:.35em 0">PCI 总线带宽 = 33 MHz × 32 位 × 1 ÷ 8 = 1.32 × 10<sup>8</sup> B/s（约 125 MiB/s）</div><div class="rendered-equation" style="font:1.12em/1.65 Cambria Math,system-ui,sans-serif;margin:.35em 0">5.0×16的数据传输率可以达到128GB/s。</div></aside></section><section id="p43"><p>1.3微型计算机的硬件系统</p>
+
+<p>候，往往也制定了接口标准，因此接口与总线有时也不加区分，合称为总线接口。例如PCI-E、SATA、USB等。</p>
+<p>计算机通过接口与外部设备相连。计算机上常见的接口有<button class="blank" type="button"><span class="answer" hidden>M.2</span></button>、<button class="blank" type="button"><span class="answer" hidden>HDMI</span></button>、<button class="blank" type="button"><span class="answer" hidden>USB</span></button>、<button class="blank" type="button"><span class="answer" hidden>音频</span></button>等。</p>
+<p>①M.2接口是一种纯接口标准，可以支持多种总线，如SATA、PCI-E和USB等。M.2接口主要用于连接固态硬盘。M.2接口的优点是数据传输率高，目前最大的读取速率可以达到4GB/s，写入速率可达3.5GMB/s。</p>
+<p>②HDMI（high definition multimedia interface，高清晰度多媒体接口）是一种全数字化视频和声音接口，可以发送未压缩的音频及视频信号。HDMI支持4K画质每秒60帧高清的视频信号以及非压缩的8声道数字音频。HDMI可以同时发送音频和视频信号，由于音频和视频信号采用同一条线路，大大简化了线路的安装，因此HDMI广泛应用于计算机、机顶盒、电视和数字音响等设备。</p>
+<h3>1.3.3 输入输出设备</h3>
+<p>输入输出设备（又称为外部设备）是计算机系统的重要组成部分。微型计算机的基本输入输出设备有键盘、鼠标、触摸屏、显示器、打印机等。由于信息技术的长足进步，现在许多数码设备，如数码相机、数码摄像机、摄像头、投影仪等，已经成为常用外部设备，甚至像磁卡、IC卡、射频卡等许多卡片的读写设备，条码扫描器以及指纹识别器等在许多应用领域也成为外部设备。本节简要介绍微型计算机的基本输入输出设备，其余的外部设备本书不再介绍，请读者在使用时查阅有关资料。</p>
+<h4 class="book-subheading">1. 基本输入设备</h4>
+<p>微型计算机的基本输入设备有<button class="blank" type="button"><span class="answer" hidden>键盘</span></button>、<button class="blank" type="button"><span class="answer" hidden>鼠标</span></button>、<button class="blank" type="button"><span class="answer" hidden>触摸屏</span></button>。</p>
+<p>①键盘是微型计算机必备的输入设备，通常连接在USB口上。近年来，利用“蓝牙”技术无线连接到计算机的无线键盘越来越多。</p>
+<p>②鼠标是微型计算机的基本输入设备，通常连接在USB口上。与无线键盘一样，无线鼠标也越来越多。</p>
+<p>常用的鼠标器有两种：一种是机械式的，另一种是光电式的。一般来说，光电鼠标比机械鼠标好，因为光电鼠标更精确、更耐用、更容易维护。</p>
+<p>在笔记本计算机中，一般还配备了轨迹球（trackpoint）、触压板（touchpad），它们都是用来控制鼠标的。</p>
+<p>③触摸屏是一种新型输入设备，是目前最简单、方便、自然的一种人机交互设备。触摸屏尽管诞生时间不长，但因其可以代替鼠标或键盘，故应用范围非常广阔，目前主要应用在平板计算机、智能手机，以及公共信息的查询和多媒体等领域。</p></section><section id="p44">
+<h3>第1章 计算机系统</h3>
+<p>触摸屏一般由透明材料制成，安装在显示器的前面。它将用户的触摸位置转变为计算机上的<button class="blank" type="button"><span class="answer" hidden>坐标信息</span></button>，输入到计算机中。触摸屏简化了计算机的操作，即使是对计算机一无所知的人，也能够方便使用，使计算机展现出更大的魅力。</p>
+<h4 class="book-subheading">2. 基本输出设备</h4>
+<p>微型计算机的基本输出设备有<button class="blank" type="button"><span class="answer" hidden>显示器</span></button>和<button class="blank" type="button"><span class="answer" hidden>打印机</span></button>。</p>
+<p>①显示器。显示器是微型计算机必备的输出设备。常用的显示器是液晶显示器(liquid crystal display，LCD)。液晶显示器的主要技术指标有分辨率、颜色质量以及响应时间。</p>
+<p>分辨率是指显示器单位长度上能显示的像素数量，也常常以显示器横向和纵向分别能显示的像素数量表示。分辨率越高，显示器能显示的像素越多。常见的分辨率有1280×1024、2560×1440、3840×2160、5120×2160像素等。</p>
+<p>颜色质量是显示器显示一个像素所使用的二进制位数。颜色位数决定了颜色数量，颜色位数越多，颜色数量越多。例如，将颜色质量设置为24位（真彩色），则颜色数量为<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿</span><span class="answer" hidden="">224</span></button>种。现在显示器允许用户选择32位的颜色质量，Windows允许用户自行选择颜色质量。</p>
+<p>响应时间是指屏幕上的像素由亮转暗或由暗转亮所需要的时间，单位是毫秒(ms)。响应时间越短，显示器闪烁就越少，在观看动态画面时不会有尾影。目前，液晶显示器的响应时间是2~4ms。</p>
+<p>②打印机。打印机是计算机最基本的输出设备之一。打印机主要的性能指标有两个：一是<button class="blank" type="button"><span class="answer" hidden>打印速度</span></button>，单位是<button class="blank" type="button"><span class="answer" hidden>ppm</span></button>（pages per minute，页每分），即每分钟可以打印的页数；二是分辨率，单位是dpi(dots per inch，点每英寸)，分辨率越高，打印质量越高。</p>
+<p>目前使用的打印机主要有<button class="blank" type="button"><span class="answer" hidden>针式打印机</span></button>、<button class="blank" type="button"><span class="answer" hidden>喷墨打印机</span></button>、<button class="blank" type="button"><span class="answer" hidden>激光打印机</span></button>和<button class="blank" type="button"><span class="answer" hidden>3D打印机</span></button>。</p>
+<p>针式打印机是利用打印钢针按字符的点阵打印出文字和图形。针式打印机按打印头的针数可分为9针打印机、24针打印机等。针式打印机工作时噪音较大，而且打印质量不好，但是具有价格便宜，能进行多层打印等特点，被银行、超市广泛使用。</p>
+<p>喷墨打印机将墨水通过精制的喷头喷到纸面上形成文字与图像。喷墨打印机体积小，重量轻，噪音低，打印精度较高，特别是其彩色印刷能力很强，但打印成本较高，适于小批量打印。</p>
+<p>激光打印机（见图1.28）利用激光扫描要打</p>
+<figure class="source-diagram" data-figure="1.28"><a href="real-photos/1.28.jpg" rel="noopener" target="_blank"><img alt="Brother HL-1050 激光打印机实拍" class="real-photo" height="720" loading="lazy" src="real-photos/1.28.jpg" style="display:block;margin:auto;width:min(100%, 850px);height:auto" width="960"/></a><figcaption>图1.28 Brother HL-1050 激光打印机实拍 · <a href="https://commons.wikimedia.org/wiki/File:Brother_HL-1050_01.jpg" rel="noopener" target="_blank">Hubert Berberich，公有领域</a></figcaption></figure>
+<p>印的信息，再转换成磁信号，在磁鼓上形成静电潜</p><aside class="eq"><strong>原书公式与算式</strong><div class="rendered-equation" style="font:1.12em/1.65 Cambria Math,system-ui,sans-serif;margin:.35em 0">率有1280×1024、2560×1440、3840×2160、5120×2160像素等。</div></aside></section><section id="p45"><h3>1.4 操作系统基础</h3>
+
+<p>像，使碳粉吸附在纸上，经加热定影后输出。激光打印机具有最高的打印质量和最快的打印速度，可以输出漂亮的文稿，也可以直接输出在用于印刷制版的透明胶片上。</p>
+<p>3D打印机是一种以计算机模型文件为基础，运用粉末状塑料或金属等可黏合材料，通过逐层打印的方式来构造物体的技术。它是一种新型的快速成型技术，传统的方法制造出一个模型通常需要数天，而用3D打印技术则可以将时间缩短为数个小时。</p>
+<p>3D打印被用于模型制造和定制产品的直接制造。3D打印有广泛的应用领域和广阔的应用前景。</p>
+<h3>1.4 操作系统基础</h3>
+<p>电子教案1.4 操作系统是最重要的系统软件。无论计算机技术如何纷繁多变，始终都需要操作系统为计算机提供基础支撑。</p>
+<h3>1.4.1 操作系统基础知识</h3>
+<h4 class="book-subheading">1. 什么是操作系统</h4>
+<p>计算机发展到今天，从微机到高性能计算机，再到智能手机，无一例外都配置了操作系统。计算机为什么要配置操作系统呢?</p>
+<p>分析一个在生活中经常遇到的问题：出行坐公交车，在天气、道路等正常的情况下，公交车要么不来，要么来好几辆。造成这种情况的责任是谁呢？显然是调度员的责任。调度员的职责应该是合理地调度车辆，并且确保：</p>
+<p>①乘客等待时间最短；</p>
+<p>②车辆载客量最多。</p>
+<p>计算机配置操作系统的目的是让操作系统像调度员一样去管理和调度资源。</p>
+<p>早期的计算机没有操作系统，计算机的运行需要人的干预，程序员兼职操作员，效率非常低下。为了使计算机系统中所有软硬件资源协调一致、有条不紊地工作，就必须有一个软件来进行统一的管理和调度，这种软件就是操作系统。因此，操作系统是管理和控制计算机所有软硬件资源的一组程序。现代计算机系统绝对不能缺少操作系统，正如人不能没有大脑一样，而且操作系统的性能很大程度上直接决定了整个计算机系统的性能。</p>
+<p>操作系统直接运行在裸机之上，是对计算机硬件系统的第一次扩充。在操作系统的支持下，计算机才能运行其他的软件。从用户的角度看，操作系统如同加在计算机硬件系统之上形成的一台虚拟机（通常广义上的计算机），它为用户构成了一个方便、</p></section><section id="p46">
+<p>有效、友好的使用环境。因此可以说，操作系统是计算机硬件与其他软件的接口，也是用户和计算机的接口，如图1.29所示。</p>
+<p>用户操作系统的出现是计算机软件系统发展史上的一个应用系统重要里程碑。</p>
+<p>操作系统2. 操作系统的分类裸机经过许多年的快速发展，操作系统种类繁多，功能</p>
+<figure class="source-diagram" data-figure="1.29"><svg aria-label="用户面对的计算机" role="img" style="display:block;width:min(100%,470px);height:auto;margin:auto" viewbox="0 0 470 200" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow-1-29" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0 L10 5 L0 10 Z" fill="#23756f"></path></marker></defs><rect fill="#f6fbf8" height="100%" rx="12" width="100%"></rect><g fill="#183d35" font-family="system-ui, Microsoft YaHei, sans-serif"><rect fill="#e0f1eb" height="42" rx="4" stroke="#23756f" stroke-width="2" width="352" x="60" y="140"></rect><text dominant-baseline="middle" font-size="20" text-anchor="middle" x="236.0" y="161.0">裸机</text><rect fill="#e0f1eb" height="41" rx="4" stroke="#23756f" stroke-width="2" width="252" x="110" y="99"></rect><text dominant-baseline="middle" font-size="20" text-anchor="middle" x="236.0" y="119.5">操作系统</text><rect fill="#e0f1eb" height="41" rx="4" stroke="#23756f" stroke-width="2" width="160" x="155" y="58"></rect><text dominant-baseline="middle" font-size="20" text-anchor="middle" x="235.0" y="78.5">应用系统</text><text dominant-baseline="middle" font-size="20" text-anchor="middle" x="358" y="23">用户</text><path d="M348,37 L302,57" fill="none" marker-end="url(#arrow-1-29)" stroke="#23756f" stroke-width="2"></path><path d="M358,37 L356,98" fill="none" marker-end="url(#arrow-1-29)" stroke="#23756f" stroke-width="2"></path></g></svg></figure>
+<p>也相差很大，已经能够满足各种不同的应用和各种不同的硬件配置。操作系统有以下各种不同的分类标准：</p>
+<p>按与用户对话的界面分类，可分为命令行界面操作系统（如MSDOS等）和图形用户界面操作系统（如Windows等）。</p>
+<p>按系统的功能分类，可分为3种基本类型，即批处理系统、分时操作系统、实时操作系统。随着计算机体系结构的发展，又出现了许多种操作系统，如个人计算机操作系统、网络操作系统和手机操作系统。</p>
+<p>(1) 批处理系统批处理系统是计算机发展早期的系统。在批处理系统中，用户可以把作业一批批地输入系统。它的主要特点是允许用户将由程序、数据以及说明如何运行该作业的操作说明书组成的作业一批批地提交给系统，然后不再与作业发生交互作用，直到作业运行完毕后，才能根据输出结果分析作业运行情况，确定是否需要适当修改再提交计算机。</p>
+<p>(2) 分时操作系统分时操作系统的主要特点是将CPU的时间划分成时间片，轮流接收和处理各个用户从终端输入的命令。如果用户的某个处理要求时间较长，分配的一个时间片还不够用，那么它只能暂停下来，等待下一次轮到时再继续运行。由于计算机运算的高速性和并行工作的特点，使得每个用户感觉不到别人也在使用这台计算机，就好像他独占了这台计算机。典型的分时操作系统有UNIX、Linux等。</p>
+<p>(3) 实时操作系统实时操作系统的主要特点是对信息的<button class="blank" type="button"><span class="answer" hidden>输入</span></button>、<button class="blank" type="button"><span class="answer" hidden>计算</span></button>和<button class="blank" type="button"><span class="answer" hidden>输出</span></button>都能在<button class="blank" type="button"><span class="answer" hidden>一定的时间范围</span></button>内完成。也就是说，计算机对输入信息要以足够快的速度进行响应和处理，并在确定的时间内给出结果或进行控制。超出时间范围就失去了控制的时机，控制也就失去了意义。响应时间的长短，根据具体应用领域及应用对象对计算机系统的实时性要求不同而不同。根据具体应用领域的不同，又可以将实时操作系统分成两类：实时控制系统（如导弹发射系统、飞机自动导航系统）和实时信息处理系统（如机票订购系统、联机检索系统)。常用的实时操作系统有RDOS等。</p></section><section id="p47"><h3>1.4 操作系统基础</h3>
+
+<p>(4)个人计算机操作系统个人计算机操作系统是一种运行在个人计算机上的单用户、多任务操作系统，主要特点是：计算机在某个时间内为单个用户服务；采用图形用户界面，界面友好；使用方便，用户无须专门学习，也能熟练操作。目前常用的有Windows、Linux等。</p>
+<p>(5) 网络操作系统网络操作系统是在单机操作系统的基础上发展起来的，能够管理<button class="blank" type="button"><span class="answer" hidden>网络通信</span></button>和网络上的<button class="blank" type="button"><span class="answer" hidden>共享资源</span></button>，协调各个主机中任务的运行，并向用户提供统一、高效、方便易用的网络接口。目前常用的有WindowsServer。</p>
+<p>(6)手机操作系统手机操作系统运行在高端智能手机上。智能手机具有独立的操作系统、良好的用户界面，以及很强的应用扩展性，能随意地安装和删除应用程序。目前常用的手机操作系统有 Android、iOS、HarmonyOS、Symbian、Windows Phone 和 BlackBerry OS。</p>
+<h4 class="book-subheading">3. 常用操作系统</h4>
+<p>操作系统种类很多，目前常用的有Windows、UNIX、<button class="blank" type="button"><span class="answer" hidden>Linux</span></button>、<button class="blank" type="button"><span class="answer" hidden>MacOS</span></button>、Android和<button class="blank" type="button"><span class="answer" hidden>HarmonyOS</span></button>。由于DOS曾在20世纪80年代的个人计算机中占有绝对主流地位，因此这里也作简要介绍。</p>
+<p>(1) DOS DOS（disk operating system，磁盘操作系统）是Microsoft 研制的配置在 PC上的单用户命令行界面操作系统。它曾经广泛地应用在PC上，对计算机的应用普及可以说是功不可没。DOS的特点是简单易学，硬件要求低，但功能简单且操作不便，现在已被Windows替代。</p>
+<p>(2) Windows Windows是基于图形用户界面的操作系统。因其生动、形象的用户界面，十分简便的操作方法，吸引着成千上万的用户，成为目前PC上普及率最高的一种操作系统。</p>
+<p>尽管Windows家族产品繁多，但是两个系列清晰可见：一是面向个人消费者和客户机端开发的WindowsXP/Vista/7/8/10系列；二是面向服务器端开发的 Windows Server 2003/2008/2012/2022。</p>
+<p>(3) UNIX UNIX是一种发展比较早的操作系统，一直占有操作系统市场较大的份额。UNIX优点是具有较好的<button class="blank" type="button"><span class="answer" hidden>可移植性</span></button>，可运行于许多不同类型的计算机上，具有较好的可靠性和安全性，支持多任务、多处理、多用户、网络管理和网络应用。缺点是缺乏统一的标准，应用程序不够丰富，并且不易学习，这些都限制了UNIX的普及。</p></section><section id="p48">
+<h3>第1章计算机系统</h3>
+<p>(4) Linux Linux是一种<button class="blank" type="button"><span class="answer" hidden>源代码开放</span></button>的操作系统。用户可以通过Internet 免费获取Linux及其生成工具的源代码，然后进行修改，建立一个自己的Linux开发平台，开发Linux软件。</p>
+<p>Linux实际上是从UNIX发展起来的，与UNIX兼容，能够运行大多数的UNIX工具软件、应用程序和网络协议。Linux继承了UNIX以网络为核心的设计思想，是一个性能稳定的多用户网络操作系统。同时，它还支持多任务、多进程和多CPU。</p>
+<p>Linux版本众多，厂商们利用Linux的核心程序，再加上外挂程序，就变成了现在的各种 Linux 版本。现在流行的 Linux 版本有 RedHat Linux、SUSE Linux 和 Ubuntu Linux。</p>
+<p>(5) Mac OS Mac OS是一套运行在苹果公司的Macintosh系列计算机上的操作系统。Mac OS是首个在商用领域成功的图形用户界面操作系统，现行最新的系统版本是MacOS Leopard。</p>
+<p>Mac OS具有较强的图形处理能力，广泛用于桌面出版和多媒体应用等领域。Mac OS的缺点是与Windows缺乏较好的兼容性，影响了它的普及。</p>
+<p>(6) Android Android是一种基于<button class="blank" type="button"><span class="answer" hidden>Linux</span></button>的自由及开放源代码的操作系统，主要用于<button class="blank" type="button"><span class="answer" hidden>移动设备</span></button>，如智能手机和平板计算机。Android操作系统最初由AndyRubin开发，主要支持智能手机，后来逐渐扩展到平板计算机及其他领域。目前，Android是智能手机上最重要的操作系统。</p>
+<p>(7) 鸿蒙系统鸿蒙系统（HarmonyOS）是华为公司<button class="blank" type="button"><span class="answer" hidden>2019年</span></button>发布的<button class="blank" type="button"><span class="answer" hidden>分布式操作系统</span></button>。它创造了一个超级虚拟终端互联的世界，将人、设备、场景有机地联系在一起，对消费者在全场景生活中接触的多种智能终端，实现极速发现、极速连接、硬件互助、资源共享，用合适的设备提供场景体验。</p>
+<h4 class="book-subheading">4. 操作系统的基本功能</h4>
+<p>计算机硬件系统由CPU、存储器、输入输出设备组成，软件和数据以文件的形式存储在外存储器上。因此，操作系统的基本功能是<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿＿＿</span><span class="answer" hidden="">处理机管理</span></button>、<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿＿</span><span class="answer" hidden="">存储管理</span></button>、<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿＿</span><span class="answer" hidden="">文件系统</span></button>（信息管理）和<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿＿</span><span class="answer" hidden="">设备管理</span></button>。</p>
+<p>(1) 处理机管理在计算机硬件系统中，处理机是最重要的资源之一，需要首先置于操作系统的管理之下。当有多个程序请求服务时，就会发生处理机的竞争，如何有效地进行调度以</p></section><section id="p49">
+<h3>1.4 操作系统基础</h3>
+<p>提高其效率，协调各程序之间的运行，合理地为所有用户服务是处理机管理的任务。</p>
+<p>(2) 存储管理操作系统的存储管理是指对计算机系统中存储资源的<button class="blank" type="button"><span class="answer" hidden>分配</span></button>、<button class="blank" type="button"><span class="answer" hidden>调度</span></button>和管理，确保数据和程序高效、安全地存取。存储资源是指计算机系统中的各种存储器。</p>
+<p>如何对存储器进行管理，不仅直接影响它们的利用率，而且还影响整个系统的性能。存储管理的功能很多，由于涉及内容非常专业，这里不再详细展开。</p>
+<p>(3) 文件系统在操作系统中，负责<button class="blank" type="button"><span class="answer" hidden>管理和存取文件信息</span></button>的部分称为文件系统。在文件系统的管理下，用户可以按照<button class="blank" type="button"><span class="answer" hidden>文件名</span></button>访问文件，而不必考虑各种外存储器的差异，不必了解文件在外存储器上的具体物理位置以及如何存放。文件系统为用户提供了一个简单、统一的访问文件的方法，因此它也被称为用户与外存储器的接口。</p>
+<p>(4) 设备管理操作系统需要管理连接到计算机的所有设备。操作系统通过<button class="blank" type="button"><span class="answer" hidden>设备驱动程序</span></button>管理设备，任何一个设备在使用之前都必须安装相应的设备驱动程序。我们之所以能够使用鼠标，是因为Windows安装时已经安装了鼠标驱动程序。另外，计算机外部设备千差万别，在速度、工作方式、操作类型等方面都有很大的差别，为此操作系统求同存异，为用户配置了一个简洁、可靠、易于维护的设备管理系统。</p>
+<h3>1.4.2 Windows</h3>
+<p>Windows自1983年诞生以来，在40多年的发展历程中，因其生动、形象的用户界面，简便的操作方法，吸引着众多的用户，一直是应用最广泛的操作系统。</p>
+<h4 class="book-subheading">1. 文件</h4>
+<p>文件是具有名字的一组相关信息的集合。在计算机系统中，所有的程序和数据都是以文件的形式存放在计算机的外存储器（如磁盘等）中。例如，C/C++或Python源程序、Word文档、各种可执行程序等都是文件。</p>
+<p>(1) 文件名文件名由文件主名和扩展名两个部分组成，如图1.30所示。</p>
+<p>不同的操作系统的文件名命名规则会有不同。×××××××××××××.×××文件主名扩展名例如，Windows的文件名是不区分大小写的，而</p>
+<figure class="source-diagram" data-figure="1.30"><svg aria-label="文件名的组成" role="img" style="display:block;width:min(100%,470px);height:auto;margin:auto" viewbox="0 0 470 112" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow-1-30" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0 L10 5 L0 10 Z" fill="#23756f"></path></marker></defs><rect fill="#f6fbf8" height="100%" rx="12" width="100%"></rect><g fill="#183d35" font-family="system-ui, Microsoft YaHei, sans-serif"><rect fill="#e0f1eb" height="42" rx="4" stroke="#23756f" stroke-width="2" width="185" x="45" y="16"></rect><text dominant-baseline="middle" font-size="20" text-anchor="middle" x="137.5" y="37.0">文件主名</text><text dominant-baseline="middle" font-size="20" text-anchor="middle" x="248" y="37">.</text><rect fill="#e0f1eb" height="42" rx="4" stroke="#23756f" stroke-width="2" width="160" x="264" y="16"></rect><text dominant-baseline="middle" font-size="20" text-anchor="middle" x="344.0" y="37.0">扩展名</text><text dominant-baseline="middle" font-size="18" text-anchor="middle" x="234" y="82">示例：report.docx</text></g></svg></figure>
+<p>UNIX的文件名是区分大小写的。</p>
+<p>(2) 文件类型文件扩展名表示文件的类型。例如，<button class="blank" type="button"><span class="answer" hidden>EXE</span></button>是可执行程序文件，CPP是C++源程序文件，<button class="blank" type="button"><span class="answer" hidden>JPG</span></button>是图像文件，HTM是网页文件，RAR是压缩文件等。</p></section><section id="p50">
+<h3>第1章 计算机系统</h3>
+<p>(3) 文件属性文件除了文件名外，还有<button class="blank" type="button"><span class="answer" hidden>文件大小</span></button>、<button class="blank" type="button"><span class="answer" hidden>创建或修改时间</span></button>、<button class="blank" type="button"><span class="answer" hidden>所有者信息</span></button>等，这些信息称为文件属性。</p>
+<p>(4) 通配符在搜索文件时，可以使用通配符“？”和“*”。“?”代表任意一个字符，“*”代表任意一个字符串。例如，“*.DOC”代表扩展名为DOC的所有文件，“？B*.EXE”代表第二个字符为B的所有程序文件。如果要指定多个文件名，则可以使用分号、逗号或空格作为分隔符，例如，“*.DOC；*.BMP；*.TXT”。</p>
+<p>(5) 快捷方式在桌面上，常见的那种左下角有一个弧形箭头的图标称为快捷方式，如图1.31所示。为了快速地启动某个应用程序或打开文件，通常在便捷的地方（如桌面或“开始”菜单）创建快捷方式。</p><figure class="source-diagram" data-figure="1.31"><div class="hd-panel"><dl class="hd-cards"><div><dt>↗ Word 快捷方式</dt><dd>双击快捷方式即可打开它指向的程序。</dd></div></dl></div><figcaption>图1.31 Word 快捷方式 · 清晰示意</figcaption></figure>
+<p>快捷方式是连接对象的图标，它不是这个对象本身，而是<button class="blank" type="button"><span class="answer" hidden>指向这个对象的指针</span></button>，这如同用一个人的照片代表这个人。不仅可以为应用WINWORD.EXE程序创建快捷方式，也可以为Windows中的任何一个对象建立快捷方图1.31Word式。例如，可以为程序文件、文件夹、控制面板、打印机、磁盘等创快捷方式建快捷方式。</p>
+<p>创建快捷方式有以下两个方法：</p>
+<p>①按住Ctrl+Shift组合键不放进行拖曳。例如，要在桌面上为Microsoft Word建立快捷方式，只需按住Ctrl+Shift组合键不放将Winword. exe拖曳到桌面上，桌面上就会出现如图1.31所示的快捷方式图标。</p>
+<p>②使用“文件新建快捷方式”命令。</p>
+<h4 class="book-subheading">2. 程序</h4>
+<p>程序是以文件的形式存放在外储存器中的，程序运行同样需要操作系统的管理，主要目的是把CPU的时间有效、合理地分配给各个正在运行的程序。</p>
+<p>在现代操作系统中，都是同时运行多个的程序。因此，从宏观上看，系统中多个程序是在<button class="blank" type="button"><span class="answer" hidden>并行执行</span></button>的；从微观上看，在任一时刻仅能执行一个程序，各程序是<button class="blank" type="button"><span class="answer" hidden>交替执行</span></button>的。由于系统中同时有多个程序在运行，它们共享系统资源，提高了系统资源的利用率。例如，图1.32是多道程序系统中3个程序在CPU中交替执行的情况。程序A执行没有结束就放弃了CPU，让程序B和程序C先后执行，程序C没有结束又让程序A抢占了CPU，然后轮到程序C执行。</p>
+<p>3. <button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿</span><span class="answer" hidden="">进程</span></button>进程，简单地说，就是一个正在执行的程序。或者说，进程是一个程序与其数据</p></section><section id="p51"><h3>1.4 操作系统基础</h3>
+
+<p>一起在计算机中顺序执行时所发生的活动。一个程序被加载到内存，系统就创建了一个进程，程序执行结束后，该进程也就消亡了。当一个程序（如Windows的“记事本”程序）有多个复本被同时打开执行，系统就创建了多个进程，尽管是同一个程序。</p>
+<p>内存程序A执行等待等待等待执行程序B等待执行程序C等待等待执行执行执行等待时间时间片说明：等待是指等待CPU或系统资源。处于等待状态的程序虽然不占用CPU，但仍然驻留内存。</p>
+<figure class="source-diagram" data-figure="1.32"><div class="hd-panel"><div class="wide"><table><thead><tr><th scope="col">内存中的程序</th><th scope="col">时间片 1</th><th scope="col">时间片 2</th><th scope="col">时间片 3</th><th scope="col">时间片 4</th><th scope="col">时间片 5</th><th scope="col">时间片 6</th></tr></thead><tbody><tr><td>程序 A</td><td>执行</td><td>等待</td><td>等待</td><td>等待</td><td>执行</td><td></td></tr><tr><td>程序 B</td><td>等待</td><td>执行</td><td></td><td></td><td></td><td></td></tr><tr><td>程序 C</td><td>等待</td><td>等待</td><td>执行</td><td>执行</td><td>等待</td><td>执行</td></tr></tbody></table></div><p>等待状态下程序仍驻留内存，可以等待 CPU 或其他系统资源。</p></div><figcaption>图1.32 多道程序系统中 3 个程序交替执行 · 清晰示意</figcaption></figure>
+<p>在任务管理器的“进程”选项卡中，用户可以查看到当前正在执行的进程，如</p>
+<p>图1.33所示。其中“记事本”程序被同时运行了3个副本，相当于同时打开了3个</p><figure class="source-diagram" data-figure="1.33"><div class="hd-panel"><dl class="hd-cards"><div><dt>打开多个实例</dt><dd>同一程序可以同时运行多个实例，例如三个记事本窗口。</dd></div><div><dt>在任务管理器查看</dt><dd>对照名称、CPU、内存、磁盘和网络等指标。</dd></div></dl></div><figcaption>图1.33 任务管理器中的进程 · 清晰示意</figcaption></figure>
+<p>文本文件，因而内存中有3个进程。</p>
+<p>任务管理器口一文件(E) 选项(Q) 查看(V)进程性能应用历史记录启动用户详细信息服务4%0%71%0%CPU状态磁盘名称内存网络应用(10)0 Mbps任务管理器36.0 MB 0 MB/秒0.8%记事本</p>
+<h3>1.8 MB</h3>
+<p>0 MB/秒0%0 Mbps&gt;0%记事本</p>
+<h3>1.7 MB</h3>
+<p>0 MB/秒0 Mbps记事本</p>
+<h3>0.8 MB</h3>
+<p>0 MB/秒0%0 Mbps Windows 资源管理器(6)0.8%150.7 MB 0 MB/秒0 Mbps WeChat (13)0%738.8 MB 0 MB/秒0 Mbps 412.5 MB 0%Python (8)0 MB/秒0 Mbps Microsoft Word (10)337.7 MB 0.3%0 MB/秒0 Mbps 270.4 MB Microsoft Edge (4)0%0 MB/秒0 Mbps 0 Mbps 0.5%Firefox (44)2,138.1... 0.1 MB/秒后台进程(106)腾讯电脑管家-小火箭(32位)0%15.4 MB 0 MB/秒0 Mbps结束任务(E)简略信息(D)</p>
+<div class="literal">图 1.33 进程</div></section><section id="p52">
+<h3>第1章 计算机系统</h3>
+<p>程序和进程的主要差异在于：</p>
+<p>①程序是一个<button class="blank" type="button"><span class="answer" hidden>静态</span></button>的概念，指的是存放在外存储器中的文件；进程是一个<button class="blank" type="button"><span class="answer" hidden>动态</span></button>的概念，描述程序执行时的动态行为。进程由程序执行而产生，如图1.34所示，进程随执行过程结束而消亡，所以进程是有生命周期的。</p>
+
+<figure class="source-diagram" data-figure="1.34"><svg aria-label="程序与进程的关系" role="img" style="display:block;width:min(100%,590px);height:auto;margin:auto" viewbox="0 0 590 145" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow-1-34" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0 L10 5 L0 10 Z" fill="#23756f"></path></marker></defs><rect fill="#f6fbf8" height="100%" rx="12" width="100%"></rect><g fill="#183d35" font-family="system-ui, Microsoft YaHei, sans-serif"><rect fill="#e0f1eb" height="55" rx="4" stroke="#23756f" stroke-width="2" width="135" x="21" y="34"></rect><text dominant-baseline="middle" font-size="20" text-anchor="middle" x="88.5" y="61.5">程序 A</text><text dominant-baseline="middle" font-size="17" text-anchor="middle" x="89" y="112">磁盘</text><path d="M160,62 L430,62" fill="none" marker-end="url(#arrow-1-34)" stroke="#23756f" stroke-width="2"></path><text dominant-baseline="middle" font-size="18" text-anchor="middle" x="295" y="38">执行并调入内存</text><rect fill="#e0f1eb" height="55" rx="4" stroke="#23756f" stroke-width="2" width="135" x="435" y="34"></rect><text dominant-baseline="middle" font-size="20" text-anchor="middle" x="502.5" y="61.5">进程 A</text><text dominant-baseline="middle" font-size="17" text-anchor="middle" x="501" y="112">内存</text></g></svg><figcaption>图1.34 程序与进程的关系</figcaption></figure>
+<p>②程序可以脱离机器长期保存，即使不执行的程序也是存在的。而进程是执行着的程序，当程序执行完毕，进程也就不存在了，所以进程的生命是暂时的。</p>
+<p>③一个程序可多次执行并产生多个不同的进程。</p>
+<section class="python-example" id="example-1-7"><h3>例 1.7　获取系统中的进程信息</h3><pre><code>import psutil
+
+for proc in psutil.process_iter():
+    print(proc.pid, proc.name(), proc.status(), proc.cpu_percent())</code></pre><p>process_iter() 用于遍历当前进程。每行依次输出进程 ID、名称、状态和 CPU 占用率。</p></section><p>程序运行结果如图1.35所示。</p>
+
+<figure class="source-diagram" data-figure="1.35"><div class="hd-panel"><div class="wide"><table><thead><tr><th scope="col">PID</th><th scope="col">名称</th><th scope="col">状态</th><th scope="col">CPU 占用率</th></tr></thead><tbody><tr><td>0</td><td>System Idle Process</td><td>running</td><td>0.0</td></tr><tr><td>4</td><td>System</td><td>running</td><td>0.0</td></tr><tr><td>124</td><td>Registry</td><td>running</td><td>0.0</td></tr><tr><td>492</td><td>smss.exe</td><td>running</td><td>0.0</td></tr></tbody></table></div></div><figcaption>图1.35 查看当前进程的 PID、名称、状态与 CPU 占用率 · 清晰示意</figcaption></figure>
+<h4 class="book-subheading">4. 线程</h4>
+<p>随着硬件和软件技术的发展，为了更好地实现并发处理和共享资源，提高CPU的利用率，目前许多操作系统把进程再“细分”成线程(thread)。</p></section><section id="p53">
+<h3>1.4 操作系统基础</h3>
+<p>一个进程细分成多个线程后，可以更好地共享资源。</p>
+<p>在Windows中，线程是<button class="blank" type="button"><span class="answer" hidden>CPU的分配单位</span></button>。把线程作为CPU的分配单位的好处是：</p>
+<p>充分共享资源，减少内存开销，提高并发性，切换速度相对较快。目前大部分的应用程序都是多线程的结构。</p>
+<section class="python-example" id="example-1-8"><h3>例 1.8　启动记事本并查看线程数</h3><pre><code>import subprocess
+import psutil
+
+proc = subprocess.Popen(["notepad.exe"])
+process = psutil.Process(proc.pid)
+num_threads = process.num_threads()
+
+print("线程数：", num_threads)</code></pre><p>Popen() 启动记事本。proc.pid 是新进程的 ID，用它创建 Process 对象，再调用 num_threads() 查询线程数。</p></section><h4 class="book-subheading">5. 目录结构</h4>
+<p>一个磁盘上的文件成千上万，为了有效地管理和使用文件，用户通常在磁盘上创建<button class="blank" type="button"><span class="answer" hidden>文件夹</span></button>（目录)，在文件夹下可再创建<button class="blank" type="button"><span class="answer" hidden>子文件夹</span></button>（子目录），也就是将磁盘上所有文件组织成树状结构，然后将文件分门别类地存放在不同的文件夹中，如图1.36所示。这种结构像一棵倒置的树，树根为根文件夹（根目录），树的每一个分支为文件夹(子目录)，树叶为文件。在树形结构中，用户可以将同一个项目有关的文件放在同一个文件夹中，也可以按文件类型或用途将文件分类存放；在不同的文件夹中可以存放同名文件，也可以将访问权限相同的文件放在同一个文件夹中集中管理。</p><figure style="margin:14px 0"><img alt="图1.36 树形目录结构" decoding="async" height="320" loading="lazy" src="../figures/chapter1-figure-6.svg" style="width:100%;max-width:920px;height:auto;display:block" width="740"/><details class="board-original"><summary>对照教材原图</summary><img alt="图1.36 树形目录结构 原图" decoding="async" loading="lazy" src="../figures/chapter1-figure-6-original.png"/></details><figcaption class="source">教材印刷43页 · 图1.36 树形目录结构</figcaption></figure>
+
+
+<p>当一个磁盘的目录结构被建立后，所有的文件可以分门别类地存放在所属的文件夹中。</p></section><section id="p54">
+<h3>第1章 计算机系统</h3>
+<p>接下来的问题是如何访问这些文件。若要访问的多个文件不在同一个目录中，就必须加上文件路径，以便<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿＿</span><span class="answer" hidden="">文件系统</span></button>可以查找到所需要的文件。</p>
+<p>文件路径分为以下两种：</p>
+<p>①绝对路径。从<button class="blank" type="button"><span class="answer" hidden>根目录</span></button>开始，依序到该文件之前的路径名称。</p>
+<p>②相对路径。从<button class="blank" type="button"><span class="answer" hidden>当前目录</span></button>开始，直接到某个文件之前的路径名称。</p>
+<p>在图 1.36所示的目录结构中，Notepad. exe 和 Test. doc 文件的绝对路径分别为 C:\Windows\System32\Notepad. exe和 C:\User\Test. doc。如果当前目录为 System32，则Data. mdb文件的相对路径为..\..\User\Data. mdb（用“..”表示上一级目录)。</p>
+<section class="python-example" id="example-1-9"><h3>例 1.9　列出指定文件夹中的项目名称</h3><pre><code>import os
+
+directory = "C:/Test"
+for name in os.listdir(directory):
+    print(name)</code></pre><p>os.listdir() 返回指定目录中的项目名称，包括文件和子文件夹。示例要求 C:/Test 已存在。</p></section><h4 class="book-subheading">6. 磁盘分区与创建逻辑驱动器</h4>
+<p>尽管固态硬盘不使用传统磁性技术，但仍然用“磁盘”泛指所有的硬盘。磁盘是计算机中最重要的外存储器，为了确保信息安全，掌握有关磁盘基本知识和管理方法是非常必要的。</p>
+<p>一个新的硬盘（假定出厂时没有进行任何处理）从安装到使用大致要经过以下3个步骤：</p>
+<p>①磁盘分区，可以将硬盘划分为磁盘主分区和磁盘扩展分区。</p>
+<p>②若有磁盘扩展分区，则需要将它再划分成若干个逻辑驱动器。</p>
+<p>③格式化逻辑驱动器。</p>
+<p>(1)磁盘分区与创建逻辑驱动器硬盘（包括移动硬盘）的容量很大，人们常把一个硬盘划分为几个分区，主要原因是：</p>
+<p>①便于在不同分区放置不同文件或数据，方便管理；</p>
+<p>②便于安装不同的系统，如将Windows、Linux分别安装在不同分区。</p>
+<p>在Windows10中，一个传统硬盘最多可以创建<button class="blank" type="button"><span class="answer" hidden>4个主分区</span></button>或<button class="blank" type="button"><span class="answer" hidden>3个主分区</span></button>和<button class="blank" type="button"><span class="answer" hidden>1个扩展分区</span></button>。主分区不能再细分，所有的逻辑驱动器组成一个扩展分区，如图1.37所示。</p></section><section id="p55">
+<h3>1.4 操作系统基础</h3>
+<p>删除分区时，主分区可以直接删除，扩展分区需要先删除逻辑驱动器后再删除。</p>
+<p>(2) 磁盘管理主分区NTFS C:</p>
+<p>微视频：</p>
+<p>在Windows10中，除了在安装时可以进行简单的磁磁盘分区主分区D:</p>
+<p>exFAT盘管理以外，磁盘管理一般是通过“磁盘管理”程序来主分区E:</p>
+<p>NTFS逻辑驱动器F:</p>
+<p>NTFS实现的。</p>
+<p>扩展分区exFAT G:</p>
+<p>逻辑驱动器</p>
+<p>图1.38是启动“磁盘管理”程序后看到的某一台计</p><figure class="source-diagram" data-figure="1.38"><div class="hd-panel"><dl class="hd-cards"><div><dt>卷列表</dt><dd>查看盘符、文件系统、容量、可用空间和状态。</dd></div><div><dt>磁盘布局</dt><dd>按磁盘查看各分区、卷及未分配空间的位置。</dd></div></dl></div><figcaption>图1.38 磁盘管理 · 清晰示意</figcaption></figure>
+<figure class="source-diagram" data-figure="1.37"><div class="hd-panel"><div class="wide"><table><thead><tr><th scope="col">分区类型</th><th scope="col">文件系统</th><th scope="col">盘符</th></tr></thead><tbody><tr><td>主分区</td><td>NTFS</td><td>C:</td></tr><tr><td>主分区</td><td>exFAT</td><td>D:</td></tr><tr><td>主分区</td><td>NTFS</td><td>E:</td></tr><tr><td>逻辑驱动器</td><td>NTFS</td><td>F:</td></tr><tr><td>逻辑驱动器</td><td>exFAT</td><td>G:</td></tr></tbody></table></div></div><figcaption>图1.37 主分区与逻辑驱动器 · 清晰示意</figcaption></figure>
+<p>算机的磁盘。从图中可以看到，计算机只有一个磁盘0，磁盘分区它被分为3个主分区（C:盘、系统保留分区和OEM厂商的备份分区）和只有1个逻辑驱动器的扩展分区。</p>
+<p>磁盘管理文件(E操作(A)查看(V)帮助(H)可用空间布局开销卷文件系统%可用类型状态容量状态良好(OEM分区)14.75 GB简单基本14.75 GB 0%100 % 否</p>
+<div class="literal">0</div>
+<p>状态良好(系统活动，主分区)0%NTFS 200 MB否84 %简单基本168 MB否(C:)状态良好(启动，故障转储，主分区)简单48.83 GB 0%NTFS 1.15 GB基本2 %否基本LENOVO (D:)状态良好(页面文件，逻辑驱动器)401.98 GB 369.33 GB简单0%NTFS 92 %磁盘0基本LENOVO (D:)(C)465.76 GB 401.98 GB NTFS 200 MB NTFS 14.75 GB 48.83 GB NTFS联机状态良好（系统状态良好(页面文件，逻辑驱动器)状态良好(OEM 分区)状态良好(启动，故障转储，主分区)CD-ROM 0 DVD (F:)无媒体未分配主分区扩展分区可用空间逻辑驱动器</p>
+<div class="literal">图1.38 磁盘管理</div>
+<p>创建磁盘分区和逻辑驱动器的方法是：在代表磁盘空间的区块上单击右键，在弹出的快捷菜单中选择“新建简单卷”命令即可。图1.39中创建了一个200GB的主分区。</p>
+<h4 class="book-subheading">7. 磁盘格式化</h4>
+<p>微视频：</p>
+<p>磁盘分区并创建逻辑驱动器后还不能使用，还需要<button class="blank" type="button"><span class="answer" hidden>格式化</span></button>。格式化的目的是安装磁盘格式化<button class="blank" type="button"><span class="answer" hidden>文件系统</span></button>，建立<button class="blank" type="button"><span class="answer" hidden>根目录</span></button>。</p>
+<p>使用的磁盘也可以重新格式化。如果对使用的磁盘进行格式化，则删除磁盘上的原有信息。因此，在对磁盘进行格式化时要特别慎重。</p>
+<p>磁盘可以被格式化的条件是：磁盘不能处于写保护状态，磁盘上不能有打开的文件。</p></section><section id="p56">
+<p>新建简单卷(1)..</p>
+<p>731.51 GB 200.00 GB RAW 931.51 GB未分配状态良好(主分区)新建跨区卷(N)...</p>
+<p>未分配打开(O)新建带区卷(T)..</p>
+<p>资源管理器(E)属性(P)将分区标记为活动分区(M)帮助(H)更改驱动器号和路径(C)...</p>
+<p>格式化(F)...</p>
+<p>扩展卷(X)..</p>
+<p>说明：</p>
+<p>压缩卷(H)...</p>
+<p>①RAW表示创建文件系统的主分区。</p>
+<p>删除卷(D)...</p>
+<p>②创建分区的同时可以指定文件系统、虚性(P)驱动器号和格式化。</p>
+<p>扩展分区可用空间帮助(H)</p>
+<figure class="source-diagram" data-figure="1.39"><div class="hd-panel"><ol class="hd-flow"><li>打开磁盘管理</li><li>选择未分配空间</li><li>新建简单卷</li><li>设置卷大小、盘符和文件系统</li><li>完成创建</li></ol></div><figcaption>图1.39 创建磁盘分区 · 清晰示意</figcaption></figure>
+<p>图1.40是格式化磁盘的对话框，其中各参数说明如下：</p><figure class="source-diagram" data-figure="1.40"><div class="hd-panel"><div class="wide"><table><thead><tr><th scope="col">项目</th><th scope="col">含义</th></tr></thead><tbody><tr><td>容量</td><td>待格式化卷的空间</td></tr><tr><td>文件系统</td><td>选择 NTFS、FAT32 或 exFAT 等可用选项</td></tr><tr><td>分配单元大小</td><td>设置文件系统最小分配单位</td></tr><tr><td>卷标</td><td>设置卷的显示名称</td></tr><tr><td>快速格式化</td><td>选择是否执行快速格式化</td></tr></tbody></table></div></div><figcaption>图1.40 格式化磁盘 · 清晰示意</figcaption></figure>
+<p>①容量。通常格式化磁盘时不能选择磁盘的容量。</p>
+<p>②文件系统。Windows支持FAT32、NTFS和 exFAT文件系统。</p>
+<p>③分配单元大小。这是指文件占用磁盘空间的基本单位。只有当文件系统采用NTFS时才可以选择；否则只能使用默认值。</p>
+<p>④卷标。卷的名称，也称为磁盘名称。</p>
+<p>如果选定快速格式化，则仅删除磁盘上的<button class="blank" type="button"><span class="answer" hidden>文件和文件夹</span></button>，而不检查<button class="blank" type="button"><span class="answer" hidden>磁盘的损坏情况</span></button>。快速格式化只适用于曾经格式化过的磁盘，并且磁盘没有损坏的情况。</p>
+<p>格式化 LENOVO (D:)容量():</p>
+<p>401 GB文件系统()NTFS (默认)分配单元大小（A）4096字节还原设备的默认值①卷标L)LENOVO格式化选项(Q)快速格式化仓建一个MS-DOS启动盘)关闭C)开始(S)</p>
+<div class="literal">图1.40 格式化磁盘</div></section><section id="p57">
+<h3>1.4 操作系统基础</h3>
+<p>8. <button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿＿</span><span class="answer" hidden="">控制面板</span></button>控制面板是用来进行系统设置和设备管理的一个工具集。控制面板的主要功能见图 1.41。</p>
+<figure class="source-diagram" data-figure="1.41"><div class="hd-panel"><dl class="hd-cards"><div><dt>系统和安全</dt><dd>系统维护、安全设置</dd></div><div><dt>网络和 Internet</dt><dd>网络连接及共享</dd></div><div><dt>硬件和声音</dt><dd>设备、打印机及声音设置</dd></div><div><dt>程序</dt><dd>程序与功能</dd></div><div><dt>用户账户</dt><dd>管理用户账户</dd></div><div><dt>外观、时钟和辅助功能</dt><dd>外观与个性化、时钟和区域、轻松使用</dd></div></dl></div><figcaption>图1.41 控制面板 · 清晰示意</figcaption></figure>
+<p>在控制面板中，可以很方便地管理用户、卸载应用程序和管理设备。</p>
+<p>(1) 用户管理Windows允许多个用户共同使用同一台计算机，这就需要进行用户管理，包括创建新用户以及为用户分配权限等。在Windows中，每一个用户都有自己的工作环境，如桌面、我的文档等。</p>
+<p>Windows中的用户有以下两种类型：</p>
+<p>①标准用户。标准用户可以使用大多数软件，以及更改不影响其他用户或计算机的系统设置。</p>
+<p>②管理员。管理员有计算机的完全访问权，可以做任何修改。</p>
+<p>用户管理的途径是选择“控制面板用户账户”。</p>
+<p>(2) 卸载应用程序在控制面板中，对程序的管理和设置集中在“程序”组中，如图1.42所示。在其中可以卸载程序、启用或关闭Windows功能等。</p>
+<p>注意：安装应用程序通常是通过应用程序自带的安装程序进行安装的。</p>
+<p>（3）硬件的添加和管理。每台计算机都配置了很多硬件设备，它们的性能和操作方式都不一样。</p></section><section id="p58">
+<figure class="source-diagram" data-figure="1.42"><div class="hd-panel"><dl class="hd-cards"><div><dt>程序和功能</dt><dd>卸载或更改程序，启用或关闭 Windows 功能。</dd></div><div><dt>默认程序</dt><dd>设置默认打开方式与文件关联。</dd></div></dl></div><figcaption>图1.42 控制面板中的「程序」 · 清晰示意</figcaption></figure><div class="device-explanation">
+<p>在操作系统的支持下，用户可以方便地添加和管理外部设备。</p>
+<p><strong>① 添加设备。</strong>许多外部设备通过 USB 端口连接。USB 设备支持即插即用（Plug and Play，PnP）和热插拔。即插即用仍然需要驱动程序；操作系统会自动检测设备，尝试安装驱动程序。第一次连接设备时，Windows 会识别设备并安装驱动程序。如果找不到驱动程序，Windows 会提示用户提供。</p>
+<p><strong>② 管理设备。</strong>外部设备在速度、工作方式和操作类型上各有差异。操作系统把这些设备集中起来，方便统一管理和维护。在 Windows 中，可以通过设备管理器查看硬件的安装和配置、硬件与程序的交互情况，也能检查设备状态或更新驱动程序。</p>
+<p><strong>打开方式</strong>　控制面板 → 硬件和声音 → 设备管理器。</p></div><figure class="device-figure" data-figure="1.43"><figcaption>图 1.43 设备管理器 · 设备类别示例</figcaption><div class="wide"><table><thead><tr><th scope="col">按功能归类</th><th scope="col">设备管理器中的项目示例</th></tr></thead><tbody><tr><th scope="row">系统与存储</th><td>处理器、固件、系统设备、磁盘驱动器、存储控制器</td></tr><tr><th scope="row">显示与声音</th><td>显示适配器、监视器、声音／视频／游戏控制器、音频输入和输出</td></tr><tr><th scope="row">网络与连接</th><td>网络适配器、蓝牙、USB 连接器及控制器</td></tr><tr><th scope="row">输入与外设</th><td>键盘、鼠标及其他指针设备、打印队列、照相机</td></tr></tbody></table></div><a href="../original-pages/058.pdf" rel="noopener" target="_blank">查看原书界面</a></figure>
+</section><section id="p59"><h3>1.4 操作系统基础</h3>
+
+<h4 class="book-subheading">9. 剪贴板</h4>
+<p>在Windows中，剪贴板是程序和文件之间用于传递信息的<button class="blank" type="button"><span class="answer" hidden>临时存储区</span></button>。剪贴板不但可以存储文本，还可以存储图像、声音等其他信息。通过它可以把文字、图像、声音等粘贴在一起形成一个图文并茂、有声有色的文档。</p>
+<p>剪贴板的使用步骤是先将信息复制或剪切到剪贴板这个临时存储区，然后在目标应用程序中将插入点定位在需要放置信息的位置，再使用应用程序的“编辑<button class="blank" type="button"><span class="answer" hidden>粘贴</span></button>”命令将剪贴板中的信息传到目标应用程序中，如图1.44所示。</p>
+<p>PrintScreen整个屏幕Ctrl+V Alt+PrintScreen窗口剪贴板粘贴Ctrl+C、Ctrl+X选定的文本复制、剪切</p>
+<figure class="source-diagram" data-figure="1.44"><svg aria-label="剪贴板的使用" role="img" style="display:block;width:min(100%,690px);height:auto;margin:auto" viewbox="0 0 690 225" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow-1-44" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0 0 L10 5 L0 10 Z" fill="#23756f"></path></marker></defs><rect fill="#f6fbf8" height="100%" rx="12" width="100%"></rect><g fill="#183d35" font-family="system-ui, Microsoft YaHei, sans-serif"><rect fill="#e0f1eb" height="147" rx="4" stroke="#23756f" stroke-width="2" width="110" x="363" y="31"></rect><text dominant-baseline="middle" font-size="20" text-anchor="middle" x="418.0" y="104.5">剪贴板</text><text dominant-baseline="middle" font-size="18" text-anchor="middle" x="76" y="55">整个屏幕</text><text dominant-baseline="middle" font-size="18" text-anchor="middle" x="76" y="105">窗口</text><text dominant-baseline="middle" font-size="18" text-anchor="middle" x="76" y="155">选定的文本</text><text dominant-baseline="middle" font-size="17" text-anchor="middle" x="242" y="42">PrintScreen</text><text dominant-baseline="middle" font-size="17" text-anchor="middle" x="242" y="92">Alt + PrintScreen</text><text dominant-baseline="middle" font-size="17" text-anchor="middle" x="242" y="142">Ctrl + C / Ctrl + X</text><path d="M143,59 L360,59" fill="none" marker-end="url(#arrow-1-44)" stroke="#23756f" stroke-width="2"></path><path d="M143,109 L360,109" fill="none" marker-end="url(#arrow-1-44)" stroke="#23756f" stroke-width="2"></path><path d="M143,159 L360,159" fill="none" marker-end="url(#arrow-1-44)" stroke="#23756f" stroke-width="2"></path><path d="M477,108 L663,108" fill="none" marker-end="url(#arrow-1-44)" stroke="#23756f" stroke-width="2"></path><text dominant-baseline="middle" font-size="18" text-anchor="middle" x="566" y="88">Ctrl + V</text><text dominant-baseline="middle" font-size="18" text-anchor="middle" x="566" y="135">粘贴</text><text dominant-baseline="middle" font-size="17" text-anchor="middle" x="245" y="185">复制 / 剪切</text></g></svg><figcaption>图1.44 剪贴板的使用</figcaption></figure>
+<h4 class="book-subheading">10. 任务管理器的使用</h4>
+<p>在Windows中，同时按下Ctrl+Alt+Delete组合键，再选择“任务管理器”，则打开如图1.45所示的“任务管理器”窗口。</p>
+<p>任务管理器口文件(F) 选项(O) 查看(V)进程性能应用历史记录启动用户详细信息服务V 74%6%0%0%名称状态CPU磁盘内存网络应用(10)0%设置</p>
+<h3>8.6 MB</h3>
+<p>0 MB/秒0 Mbps 1.1%任务管理器31.5 MB 0 MB/秒0 Mbps Windows 资源管理器(6)0%139.6 MB 0 MB/秒0 Mbps 20.9 MB Windows 资源管理器0%0 MB/秒0 Mbps 318.8 MB</p>
+<h3>0.1 Mbps</h3>
+<p>0.8%WeChat (3)</p>
+<h3>0.1 MB/秒</h3>
+<p>0 MB/秒0%150.5 MB Python (9)0 Mbps Microsoft 管理控制台0%</p>
+<h3>4.3 MB</h3>
+<p>0 MB/秒0 Mbps Microsoft Word (7)0.8%0 MB/秒462.3 MB 0 Mbps 467.4 MB 0 MB/秒0 Mbps 0.4%Microsoft Edge (8)</p>
+<h3>0.1 MB/秒</h3>
+<p>1,383.3 0 Mbps 0.6%Firefox (24)后台进程(133)腾讯电脑管家·小火箭(32位)12.5 MB 0 MB/秒0%0 Mbps结染任务(旧)简略信息(D)</p>
+<figure class="source-diagram" data-figure="1.45"><div class="hd-panel"><dl class="hd-cards"><div><dt>进程列表</dt><dd>按名称查看应用和后台进程。</dd></div><div><dt>资源列</dt><dd>比较 CPU、内存、磁盘和网络使用情况。</dd></div><div><dt>进程操作</dt><dd>选中应用或进程后，可在需要时结束任务。</dd></div></dl></div><figcaption>图1.45 任务管理器 · 清晰示意</figcaption></figure></section><section id="p60">
+<p>在任务管理器中，除了可以查看系统当前的信息外，还有下列用途：</p>
+<p>(1)终止未响应的应用程序当系统出现像“死机”一样的症状时，往往存在未响应的应用程序。此时，可以通过任务管理器终止这些未响应的应用程序，系统才会恢复正常。</p>
+<p>(2)终止进程的运行当CPU的使用率长时间达到或接近100%，或系统提供的内存长时间处于几乎耗尽的状态时，通常是系统感染了蠕虫病毒的缘故。利用任务管理器，找到CPU或内存占用率高的进程，然后终止它。需要注意的是，系统进程无法终止。</p>
+<h3>1.4.3 云服务</h3>
+<p>云服务是指互联网上可以为人们提供服务的各种各样云计算产品。云服务无处不在、触手可及。智能手机常把通讯录、微信记录、相册备份到云端，这是一种<button aria-label="显示重点答案" aria-pressed="false" class="blank" type="button"><span class="mask">＿＿＿</span><span class="answer" hidden="">个人云</span></button>服务；计算机用户可把常用的数据备份到网盘，这是一种简单的云存储服务；计算机开发人员申请虚拟主机，将数据库、Web网站部署在云端，甚至在云端搭建一个开发平台，这属于企业云服务。</p>
+<p>云服务种类繁多，彼此可能相互关联、相互依赖。常用的云服务有<button class="blank" type="button"><span class="answer" hidden>个人云</span></button>、<button class="blank" type="button"><span class="answer" hidden>云存储</span></button>、<button class="blank" type="button"><span class="answer" hidden>云主机</span></button>（云服务器）等。</p>
+<p>(1) 个人云个人云是指微型计算机、智能手机利用互联网实现<button class="blank" type="button"><span class="answer" hidden>存储</span></button>、<button class="blank" type="button"><span class="answer" hidden>同步</span></button>、<button class="blank" type="button"><span class="answer" hidden>获取</span></button>并<button class="blank" type="button"><span class="answer" hidden>分享</span></button>数据的一组在线服务。图1.46是某智能手机服务商提供的个人云，具有备份通讯录、短信、相册、录音等功能。这些功能有两种使用模式：一是申请开通后在WiFi连接的情况下设备空闲时自动备份，不需要人工操作；二是在PC上通过Web浏览器访问。</p>
+<p>查找设备云相册短信小米云盘通讯录笔记设置录音</p>
+<figure class="source-diagram" data-figure="1.46"><div class="hd-panel"><dl class="hd-cards"><div><dt>内容同步</dt><dd>照片、联系人、日历、便签等个人内容。</dd></div><div><dt>设备相关</dt><dd>通过同一账户使用同步、备份和设备管理。</dd></div></dl></div><figcaption>图1.46 智能手机的个人云 · 清晰示意</figcaption></figure>
+<p>个人云其实是云计算在个人应用领域的延伸，是以Internet为中心的个人信息处理。</p></section><section id="p61"><h3>1.4 操作系统基础</h3>
+
+<p>(2) 云存储网盘就是一种简单的云存储服务，提供的功能有文件的上传、下载、分享等，</p>
+<p>图1.47是百度网盘。从用户的角度来说，云存储就是将数据存储在云端；从技术的</p><figure class="source-diagram" data-figure="1.47"><div class="hd-panel"><dl class="hd-cards"><div><dt>云端文件</dt><dd>以文件夹整理存放在云端的文件。</dd></div><div><dt>常用操作</dt><dd>上传、下载、搜索和分享。</dd></div></dl></div><figcaption>图1.47 网盘与云存储 · 清晰示意</figcaption></figure>
+<p>角度来说，云存储就是将网络中大量各种不同类型的存储设备通过应用软件集合起来协同工作，共同对外提供数据存储和业务访问功能的系统。</p>
+<p>m☆YZQ98K客户信下载更多分享百度网盘网盘全部文件上传新建文件夹离线下载搜素您的文件我的设备图片全部文件已全额加称改日期↓大小文件名文档优秀在线开放课程中请表2016-10-20 13:43视频种子2016-01-18 16:21我的分享音乐2016-10-07 13:53 VB60.RAR 33.6M其它VB6.0简体中文版.RAR 2016-10·07 13:43 33.6M我的分享Visual Basic 6.0 SP6中文企业级.exe 530KB回收站2016年发布项日申报指两的函件.pdf 2016-06-09 09:08 48KB免费领取2048G容皇站</p>
+<div class="literal">图 1.47 百度网盘</div>
+<p>(3) 云主机云主机是指在一组<button class="blank" type="button"><span class="answer" hidden>集群主机</span></button>上<button class="blank" type="button"><span class="answer" hidden>虚拟</span></button>出多个类似独立主机的部分，集群中每个主机上都有云主机的一个镜像，具有非常高的安全稳定性。每一台云主机实际上是一个虚拟的计算环境，包含了CPU、内存、操作系统、磁盘等，如同物理主机一样管理。</p>
+<p>云主机是一种最基本的云服务，使用便捷、高效，就像使用水、电、煤气等资源一样。用户不仅不必采购计算机硬件设备，而且还可以根据业务需要扩容磁盘、增加带宽等。</p>
+<div class="literal">图1.48是某个云的主机申请单，CPU核心数量、内存容量、磁盘容量、操作系</div>
+<p>统等都是可选项、有弹性的，因此常被称为弹性云服务器。</p>
+<p>云主机一般通过<button class="blank" type="button"><span class="answer" hidden>域名</span></button>或<button class="blank" type="button"><span class="answer" hidden>IP地址</span></button>访问，可以部署Web网站、数据库等，因此也被称为云服务器。</p>
+<p>国内有名的云有阿里云、华为云、百度云等。</p>
+<p>云主机是目前流行的主机租用服务，它具有高性能服务器与优质网络带宽等优点，租用服务成本低，可靠性高。</p></section><section id="p62">
+<h3>第1章 计算机系统</h3>
+<p>基本信息* 云服务器名称：</p>
+<p>YZQ98K购买多台云服务器时，系统自动增加后缀，例如：我的云*可用分区：</p>
+<p>可用区1*云服务器类型：</p>
+<p>内存优化型了解更多通用型通用型实例提供均衡的计算、存储以及网络配置，适用于大多数的使用场量。通用型实例可用景。</p>
+<p>* vCPU:</p>
+<p>16核32核8核1核2核4核4GB 2GB 1GB为了保证性能体验，Windows2008/2012系统建议选择2GB及以上内存。</p>
+<p>选择的规格为: c1.medium | 1核 | 1GB*镜像类型：</p>
+<p>公共镜像共享镜像市场镜像私有镜像Windows Windows Server 2008 Enterprise SP2 64bit..</p>
+<p>磁盘：</p>
+<p>增加一块数据盘 您还可以挂载11块磁盘（云硬盘）</p>
+<figure class="source-diagram" data-figure="1.48"><div class="hd-panel"><dl class="hd-cards"><div><dt>基础信息</dt><dd>选择实例所在地域及配置。</dd></div><div><dt>计算与存储</dt><dd>按需要选择 CPU、内存与存储。</dd></div><div><dt>操作系统</dt><dd>为云服务器选择系统镜像。</dd></div></dl></div><figcaption>图1.48 申请云服务器 · 清晰示意</figcaption></figure>
+<h3>习题</h3>
+<p>1. 计算技术的发展分为哪4个阶段?</p>
+<p>2. 什么是布尔代数？布尔代数的基本运算有哪些?</p>
+<p>3. 什么是图灵机和图灵测试?</p>
+<p>4. 什么是摩尔定律?</p>
+<p>5.计算机的发展经历了哪几个阶段？各阶段的主要特征是什么?</p>
+<p>6. 按综合性能指标划分，计算机一般分为哪几类？请列出各类计算机的代表机型。</p>
+<p>7. 简述冯·诺依曼体系结构。</p>
+<p>8. 简述计算机的五大组成部分。</p>
+<p>9. 简述计算机的基本工作原理。</p>
+<p>10. 什么是流水线技术？作用是什么?</p>
+<p>11. 系统软件和应用软件各自的作用是什么?</p>
+<p>12.什么是GPT、ChatGPT、AIGC?</p>
+<p>13. ROM和RAM 的作用和区别是什么?</p></section><section id="p63">
+<h3>习题</h3>
+<p>14. 总线的概念是什么？简述总线类型。</p>
+<p>15.什么是主板？它主要有哪些部件?各部件之间如何连接?</p>
+<p>16. CPU 有哪些性能指标?</p>
+<p>17. 什么是多核技术？它的作用是什么?</p>
+<p>18. 简述高速缓冲存储器的作用及原理。</p>
+<p>19. 操作系统的主要功能是什么？为什么说操作系统既是计算机硬件与其他软件的接口，又是用户和计算机的接口？</p>
+<p>20. 如何查找C:盘上所有以 AUTO 开头的文件?</p>
+<p>21. 快捷方式和程序文件有什么区别?</p>
+<p>22.什么是进程？进程与程序有什么区别?</p>
+<p>23.什么是线程？线程与进程有什么区别?</p>
+<p>24. 绝对路径与相对路径有什么区别?</p>
+<p>25.什么是即插即用设备？如何安装非即插即用设备?</p>
+<p>26. 请举例说明自己使用过的云计算服务。</p></section><footer><a href="00.html">上一章</a> <a href="02.html">下一章</a></footer></main><script>document.querySelectorAll('.blank').forEach(b=>b.onclick=()=>{const shown=b.getAttribute('aria-pressed')==='true';b.setAttribute('aria-pressed',String(!shown));b.querySelector('.mask').hidden=!shown;b.querySelector('.answer').hidden=shown;});document.getElementById('chapter').onchange=e=>location.href=e.target.value;document.getElementById('jump').onsubmit=e=>{e.preventDefault();const n=document.getElementById('page').valueAsNumber+10;const ranges=[[1, 10], [11, 63], [64, 110], [111, 157], [158, 190], [191, 222], [223, 262], [263, 281], [282, 311], [312, 315]];const i=ranges.findIndex(([a,b])=>n>=a&&n<=b);if(i>=0)location.href=String(i).padStart(2,'0')+'.html#p'+n;};</script><script src="book-study.js?v=book-reading-position-20261207"></script><script src="../../computer-speech-core.js"></script><script src="../../study-speech.js?v=gong8-location-speed2"></script></html>

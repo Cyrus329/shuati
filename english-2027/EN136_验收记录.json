@@ -1,0 +1,19 @@
+{
+  "version": "EN136",
+  "topic_count": 14,
+  "cards": 972,
+  "chapter_points": 113,
+  "evidence": 44,
+  "source_mappings": 710,
+  "card_fields_verified_in_pdf": 2681,
+  "card_ids_preserved": 972,
+  "pdf_pages": 145,
+  "appendix_original_pages": 8,
+  "pdf_toc_entries": 15,
+  "chapter_main_unchanged": true,
+  "historical_pdf_files_archived": 15,
+  "original_questions_imported_this_round": 0,
+  "real_browser": "未验收",
+  "main_app_integration": "未执行",
+  "scope": "仅EN135现行内容统一成册和程序入口调整；不代表原教材独立复验。"
+}

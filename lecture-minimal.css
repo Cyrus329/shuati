@@ -1,0 +1,98 @@
+:where(#mathM115View,.lecture-minimal) {
+  --lecture-text:var(--ink);
+  --lecture-muted:var(--muted);
+  --lecture-line:var(--line);
+  --lecture-font:"Segoe UI","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;
+}
+:is(#mathM115View,.lecture-minimal) .computer-paper {
+  background:var(--paper);
+  color:var(--lecture-text);
+  border:1px solid var(--lecture-line);
+  border-radius:12px;
+  padding:clamp(19px,3vw,42px);
+  box-shadow:none;
+  font-family:var(--lecture-font);
+}
+:is(#mathM115View,.lecture-minimal) :is(.computer-reading-flow,.computer-paper > .computer-section-title,.computer-paper > .computer-cloze-toolbar) {max-inline-size:74ch;margin-inline:auto}
+:is(#mathM115View,.lecture-minimal) .computer-reading-flow {
+  font-family:var(--lecture-font);
+  font-size:clamp(16px,1.35vw,19px);
+  line-height:1.85;
+  color:var(--lecture-text);
+}
+:is(#mathM115View,.lecture-minimal) :is(.computer-section-title h3,.cloze-case,.math-point-title,.lecture-point-title) {
+  font-family:var(--lecture-font);
+  color:var(--ink);
+  font-weight:700;
+  letter-spacing:normal;
+}
+:is(#mathM115View,.lecture-minimal) .computer-section-title h3 {font-size:1.55rem;line-height:1.45;margin:.25em 0 .65em}
+:is(#mathM115View,.lecture-minimal) .computer-section-title > span {color:var(--lecture-muted);font-size:.88rem}
+:is(#mathM115View,.lecture-minimal) .computer-paper > .study-stamp {display:block;margin:.55rem auto}
+:is(#mathM115View,.lecture-minimal) .computer-cloze-toolbar {border-color:var(--lecture-line);margin-block:.7rem 1.15rem}
+:is(#mathM115View,.lecture-minimal) .cloze-case {
+  display:block;
+  font-size:1.12em;
+  padding:0;
+  background:none;
+  border:0;
+  border-radius:0;
+  margin:1.4em 0 .65em;
+}
+:is(#mathM115View,.lecture-minimal) .computer-reading-flow section + section {border-top:1px solid var(--lecture-line);margin-top:1.35em;padding-top:.4em}
+:is(#mathM115View,.lecture-minimal) .computer-text .computer-blank {
+  border:1px solid var(--lecture-line);
+  border-radius:999px;
+  padding:.06em .53em;
+  color:var(--lecture-text);
+  font:inherit;
+  font-size:.92em;
+  line-height:1.55;
+  gap:.3em;
+}
+:is(#mathM115View,.lecture-minimal) .blank-number {position:static;font-size:.68em;color:var(--lecture-muted)}
+:is(#mathM115View,.lecture-minimal) .blank-value {border-color:var(--accent);min-width:2.3em}
+:is(#mathM115View,.lecture-minimal) .computer-blank.is-revealed .blank-value {min-width:0;color:inherit;border-color:transparent;font-weight:550}
+:is(#mathM115View,.lecture-minimal) .computer-weak-toggle {color:var(--lecture-muted);border-color:transparent}
+:is(#mathM115View,.lecture-minimal) .computer-weak-toggle.is-weak {color:var(--accent);border-color:currentColor}
+:is(#mathM115View,.lecture-minimal) .computer-text .cloze-paragraph {margin-block:0 .78em}
+#mathM115View .computer-text .m115-red {color:var(--ink);font-weight:620}
+#mathM115View .computer-text math {font-family:"Cambria Math",math;font-size:1.06em;color:inherit}
+#mathM115View .computer-text .math-native-row {color:inherit}
+#mathM115View .computer-text .math-compact-scan {mix-blend-mode:multiply}
+
+#mathM115View .math-source-switch {display:block;max-inline-size:74ch;margin:0 auto 1rem;color:var(--lecture-muted);font-size:.85rem}
+#mathM115View .math-example {overflow-x:auto}
+
+#mathM115View .computer-heading h2 {font-size:clamp(22px,2vw,30px)}
+#mathM115View > .computer-chapters {gap:6px;margin:9px 0}
+#mathM115View > .computer-chapters .btn {min-height:0;padding:6px 10px;font-size:.86rem;line-height:1.45}
+#mathM115View > .computer-layout {margin-top:15px}
+#mathM115View .computer-paper {padding:clamp(18px,2.5vw,32px)}
+#mathM115View .computer-paper > :is(.computer-reading-flow,.computer-section-title,.computer-cloze-toolbar,.math-source-switch) {max-inline-size:none;margin-inline:0}
+#mathM115View .computer-section-title h3 {margin:0;font-size:1.35rem}
+#mathM115View .computer-cloze-toolbar {padding:.6rem 0;margin:.45rem 0 .8rem;gap:.4rem}
+#mathM115View .computer-cloze-toolbar .btn {min-height:0;padding:4px 7px;font-size:.77rem;background:transparent;box-shadow:none}
+#mathM115View .math-review-toggle[aria-pressed=true] {color:var(--accent);border-color:currentColor}
+#mathM115View .computer-reading-flow > section > [data-m115-page]:first-child > .math-point-title:first-child {margin-top:0}
+#mathM115View .math-source-switch {margin:1rem 0 0;padding-top:.6rem;border-top:1px solid var(--lecture-line)}
+
+
+:is(#mathM115View,.lecture-minimal #computerSpecialView) .computer-reading-flow table {width:100%;border-collapse:collapse;table-layout:auto;background:#f6f9f3}
+:is(#mathM115View,.lecture-minimal #computerSpecialView) .computer-reading-flow table :is(th,td) {border:1px solid #91ad9a;padding:.5em .6em;color:#183529}
+:is(#mathM115View,.lecture-minimal #computerSpecialView) .computer-reading-flow table thead th {background:#c7ddcc;font-weight:700}
+:is(#mathM115View,.lecture-minimal #computerSpecialView) .computer-reading-flow table tbody th {background:#dcebdd;font-weight:650}
+:is(#mathM115View,.lecture-minimal #computerSpecialView) .computer-reading-flow table tbody tr:nth-child(even) td {background:#eaf2e8}
+:is(#mathM115View,.lecture-minimal #computerSpecialView) .computer-reading-flow table caption {text-align:left;font-weight:700;margin:0 0 .45em}
+.lecture-minimal #computerSpecialView .sentence-pilot-table th:first-child {width:auto}
+.lecture-minimal #computerSpecialView .sentence-pilot-table th {text-wrap:balance}
+#mathM115View .math-chapter-one .chapter-compare {overflow-x:auto;margin:1em 0 1.65em}
+#mathM115View .math-chapter-one .m115-figure img:not(.math-compact-scan) {max-height:20rem;width:auto;object-fit:contain}
+#mathM115View .math-chapter-one .math-compact-scan {max-height:2.5em}
+.lecture-minimal #computerSpecialView .sentence-pilot-table td > p {margin:.1em 0 .45em}
+
+#mathM115View .lecture-supplement,.lecture-minimal .lecture-supplement {margin:.65em 0 1em;padding:.4em .65em;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font:inherit;min-height:0}
+#mathM115View .lecture-supplement .ml-inline {display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}
+#mathM115View .lecture-supplement svg {max-width:100%}
+.lecture-supplement summary {cursor:pointer;color:var(--accent);font-size:.87em}
+.lecture-supplement[open] summary {margin-bottom:.65em}

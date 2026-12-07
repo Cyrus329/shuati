@@ -1,0 +1,566 @@
+[
+  {
+    "id": "16.1.3",
+    "source": "配套书印刷91—92页",
+    "kind": "补充正文",
+    "html": "<p>例16.1通过“更多”展开查找和替换的高级选项，选择特殊格式中的段落标记等对象，并在替换项设置所需字符格式。使用“全部替换”可一次完成整篇文档的批量修改。</p>"
+  },
+  {
+    "id": "16.1.3",
+    "source": "配套书印刷91页 · 图16.2 查找和替换对话框",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷91页 · 图16.2 查找和替换对话框\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷91页 · 图16.2 查找和替换对话框</figcaption></figure>"
+  },
+  {
+    "id": "16.1.3",
+    "source": "配套书印刷92页 · 图16.3 字体格式设置对话框",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷92页 · 图16.3 字体格式设置对话框\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷92页 · 图16.3 字体格式设置对话框</figcaption></figure>"
+  },
+  {
+    "id": "16.2.1",
+    "source": "配套书印刷93页",
+    "kind": "补充正文",
+    "html": "<p>字体对话框的“高级”选项卡中，字符间距还包括缩放比例、间距（标准、加宽、紧缩）及位置（标准、提升、降低）等项目。图16.5的示范为间距加宽1磅、位置降低3磅。</p>"
+  },
+  {
+    "id": "16.2.1",
+    "source": "配套书印刷93页 · 图16.4—16.5 字体功能组与高级选项卡",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷93页 · 图16.4—16.5 字体功能组与高级选项卡\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷93页 · 图16.4—16.5 字体功能组与高级选项卡</figcaption></figure>"
+  },
+  {
+    "id": "16.2.2a",
+    "source": "配套书印刷94页",
+    "kind": "补充正文",
+    "html": "<p>教材段落定义：以一个段落标记为结束的一段内容，可以包含文字、图形等；开始选项卡段落功能组包括缩进、行距、项目符号和编号等命令。</p>"
+  },
+  {
+    "id": "16.2.2a",
+    "source": "配套书印刷94页 · 图16.7 段落格式对话框",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷94页 · 图16.7 段落格式对话框\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷94页 · 图16.7 段落格式对话框</figcaption></figure>"
+  },
+  {
+    "id": "16.2.3b",
+    "source": "配套书印刷97页",
+    "kind": "补充正文",
+    "html": "<p>例16.3：先将两段文本间插入下一页分节符，在中间节设置纸张方向为横向，再插入分节符，后续正文恢复纵向。不同节可拥有不同页面格式。</p>"
+  },
+  {
+    "id": "16.2.3b",
+    "source": "配套书印刷97页 · 图16.12 分节后不同方向的页面",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷97页 · 图16.12 分节后不同方向的页面\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷97页 · 图16.12 分节后不同方向的页面</figcaption></figure>"
+  },
+  {
+    "id": "16.2.3c",
+    "source": "配套书印刷98页 · 图16.13 页眉和页脚工具设计功能区",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷98页 · 图16.13 页眉和页脚工具设计功能区\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷98页 · 图16.13 页眉和页脚工具设计功能区</figcaption></figure>"
+  },
+  {
+    "id": "16.3.1a",
+    "source": "配套书印刷98页",
+    "kind": "补充正文",
+    "html": "<p>教材给出两种规则表格建立方法：直接在插入表格网格中选定行列，或通过插入表格对话框指定列数、行数及自动调整操作。</p>"
+  },
+  {
+    "id": "16.3.1a",
+    "source": "配套书印刷98页 · 图16.14—16.15 插入表格菜单及对话框",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷98页 · 图16.14—16.15 插入表格菜单及对话框\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷98页 · 图16.14—16.15 插入表格菜单及对话框</figcaption></figure>"
+  },
+  {
+    "id": "16.3.1b",
+    "source": "配套书印刷99页 · 图16.16 绘制的不规则表格",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷99页 · 图16.16 绘制的不规则表格\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷99页 · 图16.16 绘制的不规则表格</figcaption></figure>"
+  },
+  {
+    "id": "16.3.2a",
+    "source": "配套书印刷100页",
+    "kind": "补充正文",
+    "html": "<p>教材图16.18展示插入对象的多种形式，包括图片、形状、SmartArt、艺术字、公式等；相应的命令分布在插入选项卡中。</p>"
+  },
+  {
+    "id": "16.3.2a",
+    "source": "配套书印刷100页 · 图16.18 插入的多种图形对象",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷100页 · 图16.18 插入的多种图形对象\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷100页 · 图16.18 插入的多种图形对象</figcaption></figure>"
+  },
+  {
+    "id": "16.3.2b",
+    "source": "配套书印刷101页",
+    "kind": "补充正文",
+    "html": "<p>例16.5通过多次插入形状绘制流程图，各图形可调整大小、位置、填充与线条；选中多个对象后使用组合命令统一移动或缩放。</p>"
+  },
+  {
+    "id": "16.3.2c",
+    "source": "配套书印刷101页 · 图16.21—16.22 首字下沉设置与效果",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷101页 · 图16.21—16.22 首字下沉设置与效果\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷101页 · 图16.21—16.22 首字下沉设置与效果</figcaption></figure>"
+  },
+  {
+    "id": "16.3.2c",
+    "source": "配套书印刷101页",
+    "kind": "补充正文",
+    "html": "<p>首字下沉对话框中提供无、下沉、悬挂三种位置，教材通过示范设置首字的字体、下沉行数以及距正文的距离。</p>"
+  },
+  {
+    "id": "16.3.2d",
+    "source": "配套书印刷102页 · 图16.23 绘图工具格式选项卡",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷102页 · 图16.23 绘图工具格式选项卡\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷102页 · 图16.23 绘图工具格式选项卡</figcaption></figure>"
+  },
+  {
+    "id": "16.3.2d",
+    "source": "配套书印刷102页 · 图16.24 文本效果的转换菜单",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷102页 · 图16.24 文本效果的转换菜单\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷102页 · 图16.24 文本效果的转换菜单</figcaption></figure>"
+  },
+  {
+    "id": "16.3.2e",
+    "source": "配套书印刷103页 · 图16.25 公式工具设计选项卡",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷103页 · 图16.25 公式工具设计选项卡\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷103页 · 图16.25 公式工具设计选项卡</figcaption></figure>"
+  },
+  {
+    "id": "16.3.2f",
+    "source": "配套书印刷104页 · 图16.26 布局对话框",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷104页 · 图16.26 布局对话框\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷104页 · 图16.26 布局对话框</figcaption></figure>"
+  },
+  {
+    "id": "16.3.2f",
+    "source": "配套书印刷104页 · 图16.27 文字环绕下拉列表",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷104页 · 图16.27 文字环绕下拉列表\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷104页 · 图16.27 文字环绕下拉列表</figcaption></figure>"
+  },
+  {
+    "id": "16.4a",
+    "source": "配套书印刷106页",
+    "kind": "补充正文",
+    "html": "<p>长文档生成目录的准备工作：先在文档中确定章、节、小节的层级，再分别应用样式中的标题1、标题2、标题3。</p>"
+  },
+  {
+    "id": "16.2.3b",
+    "source": "配套书印刷106页 · 图16.29 分隔符下拉列表",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷106页 · 图16.29 分隔符下拉列表\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷106页 · 图16.29 分隔符下拉列表</figcaption></figure>"
+  },
+  {
+    "id": "16.4a",
+    "source": "配套书印刷120页 · 图16.47—16.48 样式任务窗格及创建样式对话框",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷120页 · 图16.47—16.48 样式任务窗格及创建样式对话框\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷120页 · 图16.47—16.48 样式任务窗格及创建样式对话框</figcaption></figure>"
+  },
+  {
+    "id": "16.4c",
+    "source": "配套书印刷106—107、120—122页",
+    "kind": "补充正文",
+    "html": "<p>通过引用选项卡中的目录命令生成目录，可以设置目录的显示级别；使用自定义目录的“选项”可将其他样式映射为目录级别。修改文档标题后可重新生成目录。</p>"
+  },
+  {
+    "id": "16.4c",
+    "source": "配套书印刷121页 · 图16.50 目录选项对话框",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷121页 · 图16.50 目录选项对话框\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷121页 · 图16.50 目录选项对话框</figcaption></figure>"
+  },
+  {
+    "id": "16.4c",
+    "source": "配套书印刷122页 · 图16.51 实验生成的目录效果",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷122页 · 图16.51 实验生成的目录效果\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷122页 · 图16.51 实验生成的目录效果</figcaption></figure>"
+  },
+  {
+    "id": "16.1.3",
+    "source": "配套书印刷109页 · 图16.33 实验查找和替换对话框",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷109页 · 图16.33 实验查找和替换对话框\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷109页 · 图16.33 实验查找和替换对话框</figcaption></figure>"
+  },
+  {
+    "id": "16.2.2c",
+    "source": "配套书印刷110页 · 图16.34 定义新项目符号",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷110页 · 图16.34 定义新项目符号\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷110页 · 图16.34 定义新项目符号</figcaption></figure>"
+  },
+  {
+    "id": "16.2.2c",
+    "source": "配套书印刷110页 · 图16.35 符号对话框",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷110页 · 图16.35 符号对话框\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷110页 · 图16.35 符号对话框</figcaption></figure>"
+  },
+  {
+    "id": "16.3.1b",
+    "source": "配套书印刷113页 · 图16.38 新建课程表的方法",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷113页 · 图16.38 新建课程表的方法\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷113页 · 图16.38 新建课程表的方法</figcaption></figure>"
+  },
+  {
+    "id": "16.3.2a",
+    "source": "配套书印刷114页 · 图16.40 图片样式",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷114页 · 图16.40 图片样式\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷114页 · 图16.40 图片样式</figcaption></figure>"
+  },
+  {
+    "id": "16.3.2a",
+    "source": "配套书印刷115页 · 图16.41—16.42 裁剪菜单与图片效果",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷115页 · 图16.41—16.42 裁剪菜单与图片效果\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷115页 · 图16.41—16.42 裁剪菜单与图片效果</figcaption></figure>"
+  },
+  {
+    "id": "17.1a",
+    "source": "配套书印刷123页",
+    "kind": "补充正文",
+    "html": "<p>图17.1标示Excel工作窗口中的列标、行号、名称框、编辑栏、工作表标签及活动单元格，可据此识别当前工作簿与工作表的操作对象。</p>"
+  },
+  {
+    "id": "17.1a",
+    "source": "配套书印刷123页 · 图17.1 电子表格界面",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷123页 · 图17.1 电子表格界面\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷123页 · 图17.1 电子表格界面</figcaption></figure>"
+  },
+  {
+    "id": "17.1b",
+    "source": "配套书印刷124页",
+    "kind": "补充正文",
+    "html": "<p>教材例举长数值的科学记数显示；需要看完整数据时可查看编辑栏。文本数据若右侧单元格为空，可以越过本列边界显示。</p>"
+  },
+  {
+    "id": "17.1c",
+    "source": "配套书印刷125页 · 图17.2 自动填充效果",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷125页 · 图17.2 自动填充效果\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷125页 · 图17.2 自动填充效果</figcaption></figure>"
+  },
+  {
+    "id": "17.1d",
+    "source": "配套书印刷126页 · 图17.5 格式化结果",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷126页 · 图17.5 格式化结果\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷126页 · 图17.5 格式化结果</figcaption></figure>"
+  },
+  {
+    "id": "17.1e",
+    "source": "配套书印刷126页 · 图17.6 条件格式下拉列表",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷126页 · 图17.6 条件格式下拉列表\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷126页 · 图17.6 条件格式下拉列表</figcaption></figure>"
+  },
+  {
+    "id": "17.1e",
+    "source": "配套书印刷127页 · 图17.7 条件格式设置对话框",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷127页 · 图17.7 条件格式设置对话框\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷127页 · 图17.7 条件格式设置对话框</figcaption></figure>"
+  },
+  {
+    "id": "17.2a",
+    "source": "配套书印刷128页",
+    "kind": "补充正文",
+    "html": "<p>例17.3的工资计算以单元格地址代替实际数据，利用填充柄将第一行的公式复制到后续行，工资数据变化时重新计算。</p>"
+  },
+  {
+    "id": "17.2a",
+    "source": "配套书印刷128页 · 图17.8 公式输入示例",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷128页 · 图17.8 公式输入示例\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷128页 · 图17.8 公式输入示例</figcaption></figure>"
+  },
+  {
+    "id": "17.2b",
+    "source": "配套书印刷129页",
+    "kind": "知识对照表",
+    "html": "<p class=\"source\">表17.2 常用函数（配套书示例）</p><div style=\"overflow-x:auto;max-width:100%\"><table><thead><tr><th>函数</th><th>作用</th><th>示例</th></tr></thead><tbody><tr><td>AVERAGE</td><td>参数的平均值</td><td>=AVERAGE(B2:B9)</td></tr><tr><td>COUNT</td><td>数值的个数</td><td>=COUNT(B2:B9)</td></tr><tr><td>COUNTIF</td><td>符合条件的数值个数</td><td>=COUNTIF(B2:B9,&quot;&gt;&quot;&amp;B12)</td></tr><tr><td>MAX</td><td>最大数值</td><td>=MAX(B2:B9)</td></tr><tr><td>MIN</td><td>最小数值</td><td>=MIN(B2:B9)</td></tr><tr><td>RANK</td><td>数值排位</td><td>=RANK(B2,$B$2:$B$9)</td></tr><tr><td>SUM</td><td>数值之和</td><td>=SUM(B2:B9)</td></tr><tr><td>SUMIF</td><td>满足条件的数值之和</td><td>=SUMIF(B2:B9,&quot;&gt;80&quot;)</td></tr></tbody></table></div>"
+  },
+  {
+    "id": "17.2c",
+    "source": "配套书印刷129—130页",
+    "kind": "补充正文",
+    "html": "<p>原书例17.4：在C2输入=RANK(B2,$B$2:$B$9)，再向下自动填充；在B14统计高于平均分的人数，使用=COUNTIF(B2:B9,&quot;&gt;&quot;&amp;B12)。教材特意强调使用单元格引用而非固定平均分常数。</p>"
+  },
+  {
+    "id": "17.2c",
+    "source": "配套书印刷129页 · 图17.9 成绩排位与计数结果",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷129页 · 图17.9 成绩排位与计数结果\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷129页 · 图17.9 成绩排位与计数结果</figcaption></figure>"
+  },
+  {
+    "id": "17.2c",
+    "source": "配套书印刷130页 · 图17.10 RANK函数参数",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷130页 · 图17.10 RANK函数参数\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷130页 · 图17.10 RANK函数参数</figcaption></figure>"
+  },
+  {
+    "id": "17.2c",
+    "source": "配套书印刷130页 · 图17.11 COUNTIF编辑栏输入",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷130页 · 图17.11 COUNTIF编辑栏输入\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷130页 · 图17.11 COUNTIF编辑栏输入</figcaption></figure>"
+  },
+  {
+    "id": "17.2d",
+    "source": "配套书印刷131页",
+    "kind": "补充正文",
+    "html": "<p>例17.5：=IF(B2&gt;=60,&quot;通过&quot;,&quot;不通过&quot;)。例17.6：=IF(B2&gt;=90,&quot;优&quot;,IF(B2&gt;=80,&quot;良&quot;,IF(B2&gt;=70,&quot;中&quot;,IF(B2&gt;=60,&quot;及格&quot;,&quot;不及格&quot;))))。书中强调嵌套的括号必须配对。</p>"
+  },
+  {
+    "id": "17.2e",
+    "source": "配套书印刷131页",
+    "kind": "补充正文",
+    "html": "<p>例17.7：职工年龄在18—50岁之间为在职，否则为下岗。AND写法为=IF(AND(D2&gt;=18,D2&lt;=50),&quot;在职&quot;,&quot;下岗&quot;)，OR示例用年龄小于18或大于50作反向判断。</p>"
+  },
+  {
+    "id": "17.2e",
+    "source": "配套书印刷131页 · 图17.12 AND函数示例",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷131页 · 图17.12 AND函数示例\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷131页 · 图17.12 AND函数示例</figcaption></figure>"
+  },
+  {
+    "id": "17.3a",
+    "source": "配套书印刷134页",
+    "kind": "补充正文",
+    "html": "<p>例17.10要求把职工工资表依照指定的主、次关键字排列。排序对话框可添加条件，每一条件分别设置排序依据及次序。</p>"
+  },
+  {
+    "id": "17.3a",
+    "source": "配套书印刷134页 · 图17.15—17.16 排序对话框及结果",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷134页 · 图17.15—17.16 排序对话框及结果\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷134页 · 图17.15—17.16 排序对话框及结果</figcaption></figure>"
+  },
+  {
+    "id": "17.3b",
+    "source": "配套书印刷135页",
+    "kind": "补充正文",
+    "html": "<p>例17.11演示按基本工资字段筛选，在数字筛选的自定义条件中组合两个比较条件，完成后只显示满足条件的记录。</p>"
+  },
+  {
+    "id": "17.3b",
+    "source": "配套书印刷135页 · 图17.17—17.18 筛选设置及结果",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷135页 · 图17.17—17.18 筛选设置及结果\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷135页 · 图17.17—17.18 筛选设置及结果</figcaption></figure>"
+  },
+  {
+    "id": "17.3c",
+    "source": "配套书印刷137页",
+    "kind": "补充正文",
+    "html": "<p>分类汇总结果左侧为分级显示符号，单击数字可查看对应层级的全部结果，单击加号、减号展开或折叠某组明细。</p>"
+  },
+  {
+    "id": "17.3c",
+    "source": "配套书印刷137页 · 图17.20 分类汇总结果与分级显示",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷137页 · 图17.20 分类汇总结果与分级显示\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷137页 · 图17.20 分类汇总结果与分级显示</figcaption></figure>"
+  },
+  {
+    "id": "17.3e",
+    "source": "配套书印刷138页 · 图17.21 数据透视表字段与结果",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷138页 · 图17.21 数据透视表字段与结果\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷138页 · 图17.21 数据透视表字段与结果</figcaption></figure>"
+  },
+  {
+    "id": "17.4b",
+    "source": "配套书印刷140页 · 图17.25 插入图表对话框",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷140页 · 图17.25 插入图表对话框\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷140页 · 图17.25 插入图表对话框</figcaption></figure>"
+  },
+  {
+    "id": "17.4b",
+    "source": "配套书印刷141页 · 图17.26 选择数据源及插入的图表",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷141页 · 图17.26 选择数据源及插入的图表\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷141页 · 图17.26 选择数据源及插入的图表</figcaption></figure>"
+  },
+  {
+    "id": "17.4c",
+    "source": "配套书印刷142页 · 图17.27 选择数据源对话框",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷142页 · 图17.27 选择数据源对话框\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷142页 · 图17.27 选择数据源对话框</figcaption></figure>"
+  },
+  {
+    "id": "17.5a",
+    "source": "配套书印刷144页 · 图17.30 加载分析工具库",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷144页 · 图17.30 加载分析工具库\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷144页 · 图17.30 加载分析工具库</figcaption></figure>"
+  },
+  {
+    "id": "17.5a",
+    "source": "配套书印刷144页 · 图17.31 数据分析工具列表",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷144页 · 图17.31 数据分析工具列表\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷144页 · 图17.31 数据分析工具列表</figcaption></figure>"
+  },
+  {
+    "id": "17.5b",
+    "source": "配套书印刷145页 · 图17.32—17.33 抽样及高级筛选对话框",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷145页 · 图17.32—17.33 抽样及高级筛选对话框\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷145页 · 图17.32—17.33 抽样及高级筛选对话框</figcaption></figure>"
+  },
+  {
+    "id": "17.5c",
+    "source": "配套书印刷146页 · 图17.34 排位与百分比排位对话框",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷146页 · 图17.34 排位与百分比排位对话框\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷146页 · 图17.34 排位与百分比排位对话框</figcaption></figure>"
+  },
+  {
+    "id": "17.5c",
+    "source": "配套书印刷146页 · 图17.35 排位与百分比排位结果",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷146页 · 图17.35 排位与百分比排位结果\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷146页 · 图17.35 排位与百分比排位结果</figcaption></figure>"
+  },
+  {
+    "id": "17.5g",
+    "source": "配套书印刷149页",
+    "kind": "补充正文",
+    "html": "<p>教材例17.19的数据分析结果包括回归统计、方差分析和系数三部分，系数行Intercept及X Variable用于写出回归方程。</p>"
+  },
+  {
+    "id": "17.5g",
+    "source": "配套书印刷150页 · 图17.37 一元线性回归分析设置",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷150页 · 图17.37 一元线性回归分析设置\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷150页 · 图17.37 一元线性回归分析设置</figcaption></figure>"
+  },
+  {
+    "id": "17.5g",
+    "source": "配套书印刷150页 · 图17.38 一元线性回归输出",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷150页 · 图17.38 一元线性回归输出\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷150页 · 图17.38 一元线性回归输出</figcaption></figure>"
+  },
+  {
+    "id": "17.5h",
+    "source": "配套书印刷151页 · 图17.39 相关系数分析设置",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷151页 · 图17.39 相关系数分析设置\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷151页 · 图17.39 相关系数分析设置</figcaption></figure>"
+  },
+  {
+    "id": "17.5h",
+    "source": "配套书印刷152页 · 图17.41 二元线性回归分析设置",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷152页 · 图17.41 二元线性回归分析设置\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷152页 · 图17.41 二元线性回归分析设置</figcaption></figure>"
+  },
+  {
+    "id": "17.5h",
+    "source": "配套书印刷152页 · 图17.42 二元线性回归输出",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷152页 · 图17.42 二元线性回归输出\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷152页 · 图17.42 二元线性回归输出</figcaption></figure>"
+  },
+  {
+    "id": "17.1d",
+    "source": "配套书印刷155—158页",
+    "kind": "补充正文",
+    "html": "<p>实验一要求在原始成绩表基础上按指定样例设置格式，并用条件格式标记符合要求的成绩；书中分别示范新建规则、设定显示格式与最终表格样式。</p>"
+  },
+  {
+    "id": "17.2d",
+    "source": "配套书印刷154页 · 图17.45 IF函数参数设置",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷154页 · 图17.45 IF函数参数设置\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷154页 · 图17.45 IF函数参数设置</figcaption></figure>"
+  },
+  {
+    "id": "17.2c",
+    "source": "配套书印刷155页 · 图17.46 计算各项成绩结果",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷155页 · 图17.46 计算各项成绩结果\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷155页 · 图17.46 计算各项成绩结果</figcaption></figure>"
+  },
+  {
+    "id": "17.2c",
+    "source": "配套书印刷155页 · 图17.47—17.48 计数、排名公式示例",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷155页 · 图17.47—17.48 计数、排名公式示例\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷155页 · 图17.47—17.48 计数、排名公式示例</figcaption></figure>"
+  },
+  {
+    "id": "17.1e",
+    "source": "配套书印刷157页 · 图17.52 设置条件格式对话框",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷157页 · 图17.52 设置条件格式对话框\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷157页 · 图17.52 设置条件格式对话框</figcaption></figure>"
+  },
+  {
+    "id": "17.1d",
+    "source": "配套书印刷158页 · 图17.53 实验一完成效果",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷158页 · 图17.53 实验一完成效果\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷158页 · 图17.53 实验一完成效果</figcaption></figure>"
+  },
+  {
+    "id": "17.3a",
+    "source": "配套书印刷159页 · 图17.55 实验排序对话框",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷159页 · 图17.55 实验排序对话框\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷159页 · 图17.55 实验排序对话框</figcaption></figure>"
+  },
+  {
+    "id": "17.3b",
+    "source": "配套书印刷160页 · 图17.57 自定义筛选对话框",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷160页 · 图17.57 自定义筛选对话框\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷160页 · 图17.57 自定义筛选对话框</figcaption></figure>"
+  },
+  {
+    "id": "17.3c",
+    "source": "配套书印刷160页 · 图17.58 分类汇总设置",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷160页 · 图17.58 分类汇总设置\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷160页 · 图17.58 分类汇总设置</figcaption></figure>"
+  },
+  {
+    "id": "17.3c",
+    "source": "配套书印刷162页 · 图17.61 Sheet3汇总结果",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷162页 · 图17.61 Sheet3汇总结果\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷162页 · 图17.61 Sheet3汇总结果</figcaption></figure>"
+  },
+  {
+    "id": "17.3e",
+    "source": "配套书印刷162页 · 图17.62—17.63 透视表统计结果",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷162页 · 图17.62—17.63 透视表统计结果\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷162页 · 图17.62—17.63 透视表统计结果</figcaption></figure>"
+  },
+  {
+    "id": "17.4c",
+    "source": "配套书印刷164页 · 图17.67 选择数据源",
+    "kind": "配套书局部插图",
+    "html": "<figure style=\"margin:12px 0\"><img loading=\"lazy\" style=\"max-width:100%;height:auto;width:auto;display:block\" alt=\"配套书印刷164页 · 图17.67 选择数据源\" src=\"[内嵌图像见index.html]\"><figcaption class=\"source\">配套书印刷164页 · 图17.67 选择数据源</figcaption></figure>"
+  },
+  {
+    "id": "18.1c",
+    "source": "配套书印刷168页",
+    "kind": "补充正文",
+    "html": "<p>教材普通视图用于编辑，浏览视图用于组织幻灯片，放映视图用于检查动画和超链接，阅读视图用于非全屏浏览效果。选择放映视图后按Esc可退出。</p>"
+  },
+  {
+    "id": "18.2d",
+    "source": "配套书印刷170—171页",
+    "kind": "知识对照表",
+    "html": "<p class=\"source\">教材超链接目标归纳</p><div style=\"overflow-x:auto;max-width:100%\"><table><thead><tr><th>链接对象</th><th>用途</th></tr></thead><tbody><tr><td>原有文件或网页</td><td>打开其他文件、演示文稿或网页</td></tr><tr><td>本文档中的位置</td><td>跳至当前演示文稿内指定幻灯片</td></tr><tr><td>新建文档</td><td>创建链接所指文档</td></tr><tr><td>电子邮件地址</td><td>设置邮件地址</td></tr></tbody></table></div>"
+  },
+  {
+    "id": "18.2e",
+    "source": "配套书印刷170—171页",
+    "kind": "补充正文",
+    "html": "<p>动作按钮可由形状菜单插入，操作设置允许分别指定单击鼠标和鼠标悬停时的动作；设置后的效果需在放映状态观察。</p>"
+  },
+  {
+    "id": "18.3b",
+    "source": "配套书印刷173页",
+    "kind": "补充正文",
+    "html": "<p>例18.1先把每位人物的图片及介绍文字选中，再为它们添加进入动画。每一组对象附近出现动画顺序标记，表示该组对象的播放次序。</p>"
+  },
+  {
+    "id": "18.3c",
+    "source": "配套书印刷174页",
+    "kind": "知识对照表",
+    "html": "<p class=\"source\">动画窗格中的开始方式</p><div style=\"overflow-x:auto;max-width:100%\"><table><thead><tr><th>选项</th><th>教材含义</th></tr></thead><tbody><tr><td>单击时</td><td>单击鼠标时开始</td></tr><tr><td>从上一项开始</td><td>与上一动画同时开始</td></tr><tr><td>从上一项之后开始</td><td>上一动画结束后开始</td></tr></tbody></table></div>"
+  },
+  {
+    "id": "18.3d",
+    "source": "配套书印刷174页",
+    "kind": "补充正文",
+    "html": "<p>教材指出：调整播放顺序可以拖动动画窗格中的项目，或使用重新排序按钮；效果选项中的效果、计时等选项卡分别用于声音、文本和时间控制。</p>"
+  },
+  {
+    "id": "18.3e",
+    "source": "配套书印刷175页",
+    "kind": "知识对照表",
+    "html": "<p class=\"source\">例18.2 神舟飞船发射的动画配置</p><div style=\"overflow-x:auto;max-width:100%\"><table><thead><tr><th>对象</th><th>动画</th><th>开始方式</th></tr></thead><tbody><tr><td>开始发射椭圆形</td><td>消失</td><td>单击时</td></tr><tr><td>火箭图片</td><td>直线动作路径</td><td>从上一项开始</td></tr><tr><td>恭喜发射成功圆角矩形</td><td>进入</td><td>从上一项之后开始</td></tr></tbody></table></div>"
+  },
+  {
+    "id": "18.4b",
+    "source": "配套书印刷177页",
+    "kind": "补充正文",
+    "html": "<p>按实验一任务2先设置自动更新日期、作者姓名页脚和编号，再进入母版视图设置标题字体、校徽及背景；最后关闭母版视图检查所有采用相应版式的幻灯片。</p>"
+  },
+  {
+    "id": "18.4f",
+    "source": "配套书印刷181页",
+    "kind": "知识对照表",
+    "html": "<p class=\"source\">配套实验三种放映方式</p><div style=\"overflow-x:auto;max-width:100%\"><table><thead><tr><th>放映方式</th><th>显示状态</th></tr></thead><tbody><tr><td>演讲者放映</td><td>全屏</td></tr><tr><td>观众自行浏览</td><td>窗口</td></tr><tr><td>在展台浏览</td><td>全屏自动播放</td></tr></tbody></table></div>"
+  }
+]

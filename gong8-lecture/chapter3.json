@@ -1,0 +1,836 @@
+{
+  "version": "C017",
+  "chapter": 3,
+  "provenance": "从C016累计HTML恢复的阅读数据，非早期原始JSON；图像和完整排版以index.html为准",
+  "sections": [
+    {
+      "id": "3.1.1a",
+      "title": "3.1.1a　程序与IPO运行模式",
+      "source": "主教材印刷第102—103页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "3.1.1a"
+      ],
+      "readingText": "程序是为解决特定问题而编写的一组指令序列，描述处理对象、动作和执行次序。教材例3.1以教师节表彰流程说明程序的顺序与规则，例3.2以从教职工档案筛选教龄为例说明程序的数据处理。程序基本运行模式是输入（Input）、处理（Process）、输出（Output），简称IPO。输入可以来自控制台、文件或随机生成；处理的具体方法叫算法；输出可以是控制台、图形界面或文件。",
+      "supplements": [],
+      "labText": [],
+      "testText": [],
+      "examples": [
+        "教材示范 / 重编代码例3.2：读取档案文件，按行分割字段，将教龄转为整数，判断条件，累加计数并输出符合条件的记录。"
+      ],
+      "notes": [
+        "教材口径与辨析原例题意为教龄满35年，代码条件却为>35；若含35年应使用>=35。"
+      ],
+      "code": [],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "b59",
+          "answer": "输入（Input）、处理（Process）、输出（Output）"
+        }
+      ]
+    },
+    {
+      "id": "3.1.1b",
+      "title": "3.1.1b　程序设计语言及翻译方式",
+      "source": "主教材印刷第103—106页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 1,
+      "studyKeys": [
+        "3.1.1b"
+      ],
+      "readingText": "按发展过程可分为机器语言、汇编语言、高级语言。机器语言由二进制指令组成，机器可直接执行；汇编语言用助记符表示指令，需汇编成机器代码；高级语言接近自然语言及数学表达式，减少对硬件指令的依赖。机器语言和汇编语言属于低级语言。高级语言编写的原始代码称源程序。教材将翻译方式分为解释与编译：解释方式边翻译边执行；编译方式先翻译生成目标程序，再由连接程序组合目标代码与所需库，形成可执行程序。教材以Python为解释方式、C/C++为编译方式的典型。从描述系统的角度，面向过程以数据结构和算法组织程序，典型如C；面向对象以对象作为基本单位，涉及类、对象、方法、实例、消息、派生类、继承等，教材举Python、C++、Visual Basic和Java。教材用计算15+10说明语言差别：机器语言为二进制指令，汇编语言用MOV A,15和ADD A,10表示。高级语言翻译程序有解释程序、编译程序两种，教材图3.7给出C语言的源文件.C、目标文件.OBJ和可执行文件.EXE之间的关系。按原书描述，解释方式不生成目标程序，编译方式修改源代码后需重新编译。面向过程语言举BASIC、C，面向对象语言举Python、C++、Visual Basic及Java。教材印刷105页 · 图3.6—3.7 解释与编译工作过程",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试10单选1 A、2 A、3 C、4 B、5 D、6 按教材口径A（速度并不只由语言决定）、7 D、8 C。填空1 机器语言。填空2、3、10涉及语言应用历史，留第4章教材与原卷复核。测试10答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [],
+      "notes": [
+        "教材口径与辨析补充辨析：解释与编译是实现方式，非语言本身的绝对属性。CPython通常将源码编译为字节码再解释执行，Java通常编译为字节码，具体实现还可能有即时编译。"
+      ],
+      "code": [],
+      "figures": [
+        "教材印刷105页 · 图3.6—3.7 解释与编译工作过程"
+      ],
+      "blanks": [
+        {
+          "id": "b60",
+          "answer": "机器语言、汇编语言、高级语言"
+        }
+      ]
+    },
+    {
+      "id": "3.1.2",
+      "title": "3.1.2　Python特点、运行方式及编码规则",
+      "source": "主教材印刷第106—107页",
+      "blankCount": 3,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "3.1.2"
+      ],
+      "readingText": "Python由Guido van Rossum设计，属于高级语言，支持面向对象，教材强调简单易学、简洁、自由开源及丰富的库。支持命令交互和文件执行两种方式。程序通常由一条或多条语句组成。#之后到行末是注释；三引号用于多行字符串。一般一行一条语句，多条简单语句可用分号分隔；显式续行可用反斜杠，括号内也可隐式续行。Python通过缩进区分代码块，推荐4个空格，避免混用Tab。标识符区分大小写。例3.4：一元二次方程（沿用教材输入1、3、2）import math\na, b, c = 1, 3, 2\ndelta = b*b - 4*a*c\nif delta >= 0:\n    x1 = (-b + math.sqrt(delta))/(2*a)\n    x2 = (-b - math.sqrt(delta))/(2*a)\n    print(\"x1 =\", x1, \"\\nx2 =\", x2)\nelse:\n    print(\"方程没有实根。\")依据教材印刷106—107页重编",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试10单选10：教材拟B，但C/C++、Java也有开源实现；将语言与某个实现的软件许可混为一谈不严谨。测试10答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [
+        "例3.4：一元二次方程（沿用教材输入1、3、2）import math\na, b, c = 1, 3, 2\ndelta = b*b - 4*a*c\nif delta >= 0:\n    x1 = (-b + math.sqrt(delta))/(2*a)\n    x2 = (-b - math.sqrt(delta))/(2*a)\n    print(\"x1 =\", x1, \"\\nx2 =\", x2)\nelse:\n    print(\"方程没有实根。\")依据教材印刷106—107页重编",
+        "教材示范 / 重编代码例3.3：在交互控制台输入print(\"Hello World!\")，立即得到输出。print(\"Hello World!\")"
+      ],
+      "notes": [
+        "教材口径与辨析教材将三引号字符串称多行注释；严格说三引号创建字符串，适当位置可作docstring，真正的单行注释以#开始。"
+      ],
+      "code": [
+        "import math\na, b, c = 1, 3, 2\ndelta = b*b - 4*a*c\nif delta >= 0:\n    x1 = (-b + math.sqrt(delta))/(2*a)\n    x2 = (-b - math.sqrt(delta))/(2*a)\n    print(\"x1 =\", x1, \"\\nx2 =\", x2)\nelse:\n    print(\"方程没有实根。\")",
+        "print(\"Hello World!\")"
+      ],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "b61",
+          "answer": "命令交互"
+        },
+        {
+          "id": "b62",
+          "answer": "文件执行"
+        },
+        {
+          "id": "b63",
+          "answer": "缩进"
+        }
+      ]
+    },
+    {
+      "id": "3.1.3",
+      "title": "3.1.3　IDLE、Anaconda与Spyder",
+      "source": "主教材印刷第107—110页",
+      "blankCount": 1,
+      "labCount": 1,
+      "imageCount": 0,
+      "studyKeys": [
+        "3.1.3-lab",
+        "3.1.3"
+      ],
+      "readingText": "IDE是集成开发环境（Integrated Development Environment）。IDLE为Python自带的轻量环境；教材以Python 3.7为演示版本，安装时加入PATH以便命令行调用。Shell中>>>后输入语句立即执行；File菜单创建、保存、打开.py文件，Run Module运行程序。Anaconda是包含科学计算包的Python发行环境，Spyder为其常用IDE。Console控制台可逐条运行命令（In[n]提示符），编辑窗口用于编写并运行文件。教材图3.9—3.13展示安装和运行界面。Shell交互方式适用于单条语句的快速执行，教材指出输入的命令不会自动保存成程序文件。Anaconda开始菜单的程序组包括Navigator、Prompt、Jupyter Notebook、Spyder等；Spyder执行文件的菜单路径为Run → Run。",
+      "supplements": [],
+      "labText": [
+        "配套上机指导配套实验3（15页起）准备：在已有Python环境或Spyder中新建练习文件，运行print，再保存.py并以文件方式执行；不要为复现旧版界面强行降级现有环境。 已完成上机"
+      ],
+      "testText": [
+        "配套自测与讲解（点击展开）测试10单选9 C（IDLE）。测试10答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [
+        "教材示范 / 重编代码例3.5演示在IDLE编辑一元二次方程程序、在Shell输入数据和观察结果。"
+      ],
+      "notes": [],
+      "code": [],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "c017-3.1.3",
+          "answer": "IDE"
+        }
+      ]
+    },
+    {
+      "id": "3.1.4",
+      "title": "3.1.4　拓展：第三方库的安装与导入",
+      "source": "主教材印刷第110—111页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "3.1.4"
+      ],
+      "readingText": "Python具有内置函数、标准库和第三方库。第三方包需安装在实际运行程序的环境中；教材通过Anaconda Prompt运行pip install pystrich，并在Spyder控制台使用import检查。导入语法：import 模块名 [as 别名]，调用时使用模块名.成员名；from 模块名 import 成员名 [as 别名]，直接使用成员名称；from 模块名 import *会导入公开名称。内置函数可直接调用，非内置模块需要先导入。原书用pip install pystrich安装条码库，再在Spyder中输入import pystrich检查安装。导入math的两种写法所对应的调用分别为math.sqrt(delta)与sqrt(delta)。",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试10填空12：from math import sqrt（直接调用sqrt）；若写import math则调用math.sqrt。测试10答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [
+        "教材示范 / 重编代码求平方根：import math后math.sqrt(9)结果3.0；from math import sqrt后sqrt(9)同样为3.0。import math\nprint(math.sqrt(9))\nfrom math import sqrt\nprint(sqrt(9))"
+      ],
+      "notes": [],
+      "code": [
+        "import math\nprint(math.sqrt(9))\nfrom math import sqrt\nprint(sqrt(9))"
+      ],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "c017-3.1.4",
+          "answer": "第三方库"
+        }
+      ]
+    },
+    {
+      "id": "3.2.1",
+      "title": "3.2.1　变量、标识符及常用数据类型",
+      "source": "主教材印刷第111—112页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "3.2.1"
+      ],
+      "readingText": "程序用常量与变量表示数据。变量名通过赋值绑定对象，不必事先声明类型；同一名称可重新绑定不同类型的值，Python是动态类型语言。type(x)查看对象类型。教材表3.1列出bool（True、False）、int（整数）、float（浮点数）、str（字符串）、list（列表）。整数可写十进制、0o八进制、0x十六进制；浮点可使用e/E指数形式；字符串用引号，列表用方括号。标识符由符合规则的字母（含可用Unicode字母）、数字、下划线组成，不得以数字开头；关键字不能作标识符；大小写不同是不同名称。教材将数据类型归为基本数据类型与复合数据类型两大类；变量名、函数名、类名及对象名均属于标识符。教材合法标识符示例：area、score_list、x123、学号；非法示例包括3x、x-y。",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试10单选11 B、12 A和C均合法（int是内置名称而不是关键字，覆盖它不推荐）、13 A。测试10答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [
+        "教材示范 / 重编代码x=123后type(x)为int，再赋值x=\"123\"，type(x)为str。x = 123\nprint(type(x))\nx = \"123\"\nprint(type(x))"
+      ],
+      "notes": [
+        "教材口径与辨析教材列举标识符规则为常用情况，并非完整Unicode标识符规范；bool是布尔值类型，type本身也是内置类型对象，不宜将第11题扩大解释成type不是Python类型。"
+      ],
+      "code": [
+        "x = 123\nprint(type(x))\nx = \"123\"\nprint(type(x))"
+      ],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "b64",
+          "answer": "动态类型"
+        }
+      ]
+    },
+    {
+      "id": "3.2.2a",
+      "title": "3.2.2a　算术、赋值运算符及表达式",
+      "source": "主教材印刷第112—115页",
+      "blankCount": 1,
+      "labCount": 1,
+      "imageCount": 0,
+      "studyKeys": [
+        "3.2.2a-lab",
+        "3.2.2a"
+      ],
+      "readingText": "算术运算包括一元负号、**幂、*乘、/真除、//整除、%取余、+加、-减。/即使两侧均为整数也返回浮点数；//向下取整，%与整除满足a=b*(a//b)+a%b。常见优先级为幂、乘除整除取余、加减；括号可改变结合顺序。赋值=把结果绑定给名称；+=、*=等是复合赋值；链式x=y=z=1；序列解包x,y,z=2,4,6。表达式由常量、变量、运算符、函数及括号构成，不能省略乘号。运算／赋值教材示例结果幂4**216除4/22.0整除10//33取余10%31混合类型4+3.07.0复合赋值a *= b+3a = a*(b+3)链式赋值x=y=z=1三者均为1序列解包x,y,z=2,4,6依次为2、4、6依据教材印刷113—114页整理",
+      "supplements": [],
+      "labText": [
+        "配套上机指导配套实验3-1（15—16页）：求球体体积并保留两位小数；海伦公式计算三角形面积；三位数反序。球体V=4/3×π×r³，三角形半周长p=(a+b+c)/2，面积为sqrt(p*(p-a)*(p-b)*(p-c))。 已完成上机"
+      ],
+      "testText": [
+        "配套自测与讲解（点击展开）测试10单选19 B。填空14：sin(pi/12)+sqrt(x+e**3)/abs(x-y)-log(3*x)（先导入math相应成员；x>0且x≠y）。测试10答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [
+        "教材示范 / 重编代码例3.6：输入200000秒，小时为200000//3600=55，分钟为200000//60%60=33，秒为200000%60=20。x = 200000\nh = x // 3600\nm = x // 60 % 60\ns = x % 60\nprint(h, m, s, sep=\":\")"
+      ],
+      "notes": [
+        "教材口径与辨析教材称不能连续出现两个运算符是简化提示，Python中例如2*-3合法。**优先级与一元负号有特殊关系，-2**2=-4。"
+      ],
+      "code": [
+        "x = 200000\nh = x // 3600\nm = x // 60 % 60\ns = x % 60\nprint(h, m, s, sep=\":\")"
+      ],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "b207",
+          "answer": "2.0"
+        }
+      ]
+    },
+    {
+      "id": "3.2.2b",
+      "title": "3.2.2b　字符串与列表：连接、索引、切片",
+      "source": "主教材印刷第113—114页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "3.2.2b"
+      ],
+      "readingText": "字符串和列表是有序序列。+连接同类型序列，*整数重复序列，in测试成员；对字符串in也可判断子串。索引从0开始，负索引从末尾开始（-1为最后一项）。切片s[m:n:k]从m到n之前，步长k，默认k为1；省略起点或终点可取至序列边界。切片遵循左闭右开的常见正步长规则。运算教材示例结果连接'abc'+'123''abc123'列表连接[123,45]+['abc'][123,45,'abc']复制'abc'*3'abcabcabc'成员测试'大学' in '同济大学'True列表成员44 in [123,45,67,89,77]False索引ls[3]（上列列表）89切片ls[:3][123,45,67]切片ls[3:][89,77]依据教材印刷113—114页整理",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试10单选16 C。填空17（st=\"Tongji University\"）：st[3]为g；st[-1]为y；st[2:7]为\"ngji \"；st[2:-1]为\"ngji Universit\"；st[2:]为\"ngji University\"；st[:7]为\"Tongji \"（末尾空格保留）。填空19：len(C)>=3 and C[2]==\"C\"（补充长度条件）。测试10答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [
+        "教材示范 / 重编代码教材图3.15：s=\"abcdefg\"，s[3]与s[-4]均为d；s[3:]为defg，而s[3:6]为def。"
+      ],
+      "notes": [
+        "教材口径与辨析教材114页将s[3:6]写成defg，与切片终点不包含规则矛盾。按实际Python结果订正为def。"
+      ],
+      "code": [],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "b65",
+          "answer": "左闭右开"
+        }
+      ]
+    },
+    {
+      "id": "3.2.2c",
+      "title": "3.2.2c　关系与逻辑表达式",
+      "source": "主教材印刷第113—115页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "3.2.2c"
+      ],
+      "readingText": "关系运算符==、!=、>、>=、<、<=用于比较，结果通常为布尔值；字符串按字符顺序逐一比较。逻辑not、and、or的常用优先级为not高于and高于or。算术通常高于关系，关系高于逻辑。Python支持链式比较3<=x<10，相当于3<=x and x<10。教材在布尔值语境说明and需两条件均真，or至少一条件真，not取反。教材表3.2以\"ABCDE\">\"ABR\"为False说明字符串从左至右逐字符按编码比较；表达式中不同类别运算符的顺序为算术运算符＞关系运算符＞逻辑运算符。",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试10单选14 D、18 A。填空13：10<=n<=99；15：x%5==0 or x%9==0；16：x*y>0（第一或第三象限，坐标轴不包括）。测试10答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [],
+      "notes": [
+        "教材口径与辨析补充：and/or在非布尔操作数时可返回操作数本身，且采用短路求值；不要理解成总是返回True/False。"
+      ],
+      "code": [],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "b208",
+          "answer": "算术运算符＞关系运算符＞逻辑运算符"
+        }
+      ]
+    },
+    {
+      "id": "3.2.2d",
+      "title": "3.2.2d　常用内置函数与math库",
+      "source": "主教材印刷第115—116页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "3.2.2d"
+      ],
+      "readingText": "调用函数使用函数名(参数)。教材表3.3：int(x)转换为整数（浮点向零截断）；float(x)转换为浮点数；str(x)转换为字符串；eval(s)求字符串表达式值；len(s)返回长度；chr(n)返回对应字符；ord(s)返回字符码点。表3.4：math.pi、math.e为常数；sin、cos、tan以弧度作参数；sqrt(x)求平方根；exp(x)求e的x次幂；log(x)求自然对数；log10(x)求常用对数。另有abs(x)求绝对值。内置函数原书示范结果intint(3.5)3intint(\"23\")23floatfloat(\"23.4\")23.4floatfloat(3)3.0strstr(True)'True'evaleval('3+4')7evaleval('3,4,5')(3,4,5)lenlen(\"abcdefg\")7chrchr(65)'A'ordord('A')65依据教材印刷115—116页整理",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试10单选15 B：random.random()返回[0,1)内的值。测试10答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [
+        "教材示范 / 重编代码int(-3.5)=-3；len(\"abcdefg\")=7；ord(\"A\")=65；chr(65)=\"A\"；math.log10(10)=1.0。"
+      ],
+      "notes": [
+        "教材口径与辨析教材116页表中log(10)的示值疑似误植；实际为2.302585092994046。eval可执行表达式，不应对不可信输入调用；示范多值输入优先split后转换。"
+      ],
+      "code": [],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "c017-3.2.2d",
+          "answer": "len(s)"
+        }
+      ]
+    },
+    {
+      "id": "3.2.3",
+      "title": "3.2.3　输入、输出与格式控制",
+      "source": "主教材印刷第117—118页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "3.2.3"
+      ],
+      "readingText": "input([提示])返回字符串（str），数字需要int或float转换。教材还用eval(input())读取多个逗号分隔的值，但须注意输入可信性。print(输出项,...,sep=\" \",end=\"\\n\")默认用空格分隔、换行结束。\\t为制表符，\\n为换行符。%格式化形如\"格式字符串\"%(数据元组)，%d整数、%f浮点、%e或%E科学计数、%s字符串、%c字符。%m.nf中m是最小字段宽度，n为小数位数；最小宽度不足不会截断数值。教材亦提及format、f-string。教材例3.7用print(i,i*i,sep=\",\",end=\";\")改变数据之间及输出末尾的分隔符。表3.5中的格式控制符用于控制数据类型、字段宽度与小数位数。例3.8：格式控制x = 1233.567\na = \"PythonOk\"\nn = 1234567\nprint(\"x = %6.2f a=%s n = %d\" % (x,a,n))\nprint(\"x=%13.5f a=%13s n=%13d a[1]=%c\" % (x,a,n,a[1]))依据教材印刷118页重编",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试10单选17 B、20 C、21 C是符合格式化目标的选项；A语法上也可执行但会原样输出占位符，因此原题“合法”措辞不严谨。测试10答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [
+        "例3.8：格式控制x = 1233.567\na = \"PythonOk\"\nn = 1234567\nprint(\"x = %6.2f a=%s n = %d\" % (x,a,n))\nprint(\"x=%13.5f a=%13s n=%13d a[1]=%c\" % (x,a,n,a[1]))依据教材印刷118页重编",
+        "教材示范 / 重编代码例3.8：x=1233.567时，\"%6.2f\"%x得到\"1233.57\"。for i in range(3):\n    print(i, i*i, sep=\",\", end=\";\")\nprint()\nprint(\"%.2f\" % 1233.567)"
+      ],
+      "notes": [],
+      "code": [
+        "x = 1233.567\na = \"PythonOk\"\nn = 1234567\nprint(\"x = %6.2f a=%s n = %d\" % (x,a,n))\nprint(\"x=%13.5f a=%13s n=%13d a[1]=%c\" % (x,a,n,a[1]))",
+        "for i in range(3):\n    print(i, i*i, sep=\",\", end=\";\")\nprint()\nprint(\"%.2f\" % 1233.567)"
+      ],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "b66",
+          "answer": "字符串（str）"
+        }
+      ]
+    },
+    {
+      "id": "3.2.4",
+      "title": "3.2.4　拓展：设计字符贺卡",
+      "source": "主教材印刷第118—119页",
+      "blankCount": 0,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "3.2.4"
+      ],
+      "readingText": "教材例3.9利用字符串乘法输出重复符号，输入姓名后通过循环控制每行空格及图案字符数量，形成贺卡。把不变的边框与循环中变化的字符数分开考虑，是将图形规律转换成程序的思路。教材贺卡图案用27个重复字符构成边框，用循环中的(2*i-1)控制图案字符的个数；使用字符串乘法控制两侧空格，使图形排列整齐。",
+      "supplements": [],
+      "labText": [],
+      "testText": [],
+      "examples": [
+        "教材示范 / 重编代码例3.9的核心思路：第i行输出(2*i-1)个图案字符，结合前后空格形成对称布局。for i in range(1, 5):\n    print(\" \" * (4-i) + \"▲\" * (2*i-1))"
+      ],
+      "notes": [],
+      "code": [
+        "for i in range(1, 5):\n    print(\" \" * (4-i) + \"▲\" * (2*i-1))"
+      ],
+      "figures": [],
+      "blanks": []
+    },
+    {
+      "id": "3.3.1",
+      "title": "3.3.1　结构化程序设计：顺序结构",
+      "source": "主教材印刷第119页",
+      "blankCount": 1,
+      "labCount": 1,
+      "imageCount": 1,
+      "studyKeys": [
+        "3.3.1-lab",
+        "3.3.1"
+      ],
+      "readingText": "结构化程序设计的三种基本控制结构：顺序结构、选择结构、循环结构。顺序结构按代码的先后次序执行；语句块可以是简单语句，也可以包含其他控制结构。教材以输入、处理、输出构成最简单的程序。教材印刷119页 · 图3.17—3.18 顺序结构与简单程序",
+      "supplements": [],
+      "labText": [
+        "配套上机指导配套实验3-1（15—16页）：先读入半径，计算球体体积，再格式化输出；输入半径3验证结果约113.10。三位数反序可用百位、十位、个位分别取出后重新组合。 已完成上机"
+      ],
+      "testText": [
+        "配套自测与讲解（点击展开）测试10单选22 D，23 D（按单入口单出口的教材表述）；填空4 循环结构，11 结构化程序设计。测试10答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [
+        "教材示范 / 重编代码import math\nr = 3\nv = 4/3 * math.pi * r**3\nprint(f\"{v:.2f}\")"
+      ],
+      "notes": [],
+      "code": [
+        "import math\nr = 3\nv = 4/3 * math.pi * r**3\nprint(f\"{v:.2f}\")"
+      ],
+      "figures": [
+        "教材印刷119页 · 图3.17—3.18 顺序结构与简单程序"
+      ],
+      "blanks": [
+        {
+          "id": "b67",
+          "answer": "顺序结构、选择结构、循环结构"
+        }
+      ]
+    },
+    {
+      "id": "3.3.2",
+      "title": "3.3.2　选择结构：if、elif、else",
+      "source": "主教材印刷第120—122页",
+      "blankCount": 1,
+      "labCount": 1,
+      "imageCount": 2,
+      "studyKeys": [
+        "3.3.2-lab",
+        "3.3.2"
+      ],
+      "readingText": "单分支if在条件为真时执行对应语句块，否则跳过；双分支if…else只选择其中一个；多分支if…elif…else按顺序测试条件，执行第一个成立的分支，之后退出该结构。每个分支头末尾写冒号，同级语句缩进一致。教材例3.10根据字符范围分类，例3.11按百分制转五级制：≥90优，80—89良，70—79中，60—69及格，其余不及格（分数区间用真实边界表示）。使用从高到低的阈值判断或明确互斥区间均可；若先判断≥60而不设上界，会吞掉更高分。教材图3.19—3.21分别给出单、双、多分支结构。例3.11提供三种不同的分数判断写法：按高分到低分判断、按低分到高分判断、明确区间判断。每种写法均只执行一个满足条件的分支。例3.10：字符类别判断ch = \"B\"\nif \"A\" <= ch.upper() <= \"Z\":\n    print(ch + \"是字母字符\")\nelif \"0\" <= ch <= \"9\":\n    print(ch + \"是数字字符\")\nelse:\n    print(ch + \"是其他字符\")依据教材印刷121—122页重编教材印刷120页 · 图3.19—3.20 单分支与双分支教材印刷121页 · 图3.21 多分支结构",
+      "supplements": [],
+      "labText": [
+        "配套上机指导配套实验3-2（16—18页）：判断闰年（能被400整除，或能被4整除且不能被100整除）；分段折扣、上网收费（超过50小时后每小时2元、上限150元）、鸡兔同笼。鸡兔同笼先检验脚数为偶数及计算结果非负。 已完成上机"
+      ],
+      "testText": [
+        "配套自测与讲解（点击展开）测试10单选24：C、D原版排版/语句异常，暂隔离；25 D；26 B与D均不正确，B同时要求两个互斥职称，D的index在不存在时抛错且“教授”位置0不满足>0。填空20：elif 10<=x<=20；y=1/x+abs(x)，x=0需额外处理，不可无条件输出未定义y。测试10答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [
+        "例3.10：字符类别判断ch = \"B\"\nif \"A\" <= ch.upper() <= \"Z\":\n    print(ch + \"是字母字符\")\nelif \"0\" <= ch <= \"9\":\n    print(ch + \"是数字字符\")\nelse:\n    print(ch + \"是其他字符\")依据教材印刷121—122页重编",
+        "教材示范 / 重编代码教材例3.11：mark=85，应得到“良”。mark = 85\nif mark >= 90:\n    grade = \"优\"\nelif mark >= 80:\n    grade = \"良\"\nelif mark >= 70:\n    grade = \"中\"\nelif mark >= 60:\n    grade = \"及格\"\nelse:\n    grade = \"不及格\"\nprint(grade)"
+      ],
+      "notes": [],
+      "code": [
+        "ch = \"B\"\nif \"A\" <= ch.upper() <= \"Z\":\n    print(ch + \"是字母字符\")\nelif \"0\" <= ch <= \"9\":\n    print(ch + \"是数字字符\")\nelse:\n    print(ch + \"是其他字符\")",
+        "mark = 85\nif mark >= 90:\n    grade = \"优\"\nelif mark >= 80:\n    grade = \"良\"\nelif mark >= 70:\n    grade = \"中\"\nelif mark >= 60:\n    grade = \"及格\"\nelse:\n    grade = \"不及格\"\nprint(grade)"
+      ],
+      "figures": [
+        "教材印刷120页 · 图3.19—3.20 单分支与双分支",
+        "教材印刷121页 · 图3.21 多分支结构"
+      ],
+      "blanks": [
+        {
+          "id": "c017-3.3.2",
+          "answer": "第一个成立的分支"
+        }
+      ]
+    },
+    {
+      "id": "3.3.3a",
+      "title": "3.3.3a　for循环与range序列",
+      "source": "主教材印刷第122—124页",
+      "blankCount": 1,
+      "labCount": 1,
+      "imageCount": 0,
+      "studyKeys": [
+        "3.3.3a-lab",
+        "3.3.3a"
+      ],
+      "readingText": "for 变量 in 可迭代对象: 依次取出元素，执行循环体。教材列举range整数序列、字符串、列表、元组、集合和字典。通常遍历次数由元素数决定；break会提前结束。range(start,end,step)默认start=0、step=1，不包含end；步长可为负，不能为0。遍历字符串可直接取字符，也可借助range(len(s))访问索引。教材例3.12用标志变量判断是否全部为数字字符。教材例3.12展示两种遍历方式：for c in s直接取得字符，for i in range(len(s))按索引s[i]取得字符。初始标志为True，发现非数字字符后改为False，最后根据标志输出。例3.12：数字字符串判断s = \"123s567\"\nisnumeric = True\nfor c in s:\n    if c not in \"0123456789\":\n        isnumeric = False\nif isnumeric:\n    print(s, \"是数字字符串\")\nelse:\n    print(s, \"含有非数字字符\")依据教材印刷123—124页重编",
+      "supplements": [],
+      "labText": [
+        "配套上机指导配套实验3-3（18—19页）：按行输出字母图案，利用chr(65+i)得到字母；统计100以内3或7的倍数；检查左右括号计数是否相等。 已完成上机"
+      ],
+      "testText": [
+        "配套自测与讲解（点击展开）测试10单选27 C（9次，i最后为9）；填空18：9、7。测试10答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [
+        "例3.12：数字字符串判断s = \"123s567\"\nisnumeric = True\nfor c in s:\n    if c not in \"0123456789\":\n        isnumeric = False\nif isnumeric:\n    print(s, \"是数字字符串\")\nelse:\n    print(s, \"含有非数字字符\")依据教材印刷123—124页重编",
+        "教材示范 / 重编代码例3.13：list(range(10))得到0至9；range(1,10,3)依次为1、4、7。n = 0\nfor i in range(1, 101):\n    if i % 3 == 0 or i % 7 == 0:\n        n += 1\nprint(n)"
+      ],
+      "notes": [
+        "教材口径与辨析配套括号实验按左右括号数判断仅是初步检查，不能保证嵌套次序正确；例如\")(\"数量相等但不匹配。"
+      ],
+      "code": [
+        "s = \"123s567\"\nisnumeric = True\nfor c in s:\n    if c not in \"0123456789\":\n        isnumeric = False\nif isnumeric:\n    print(s, \"是数字字符串\")\nelse:\n    print(s, \"含有非数字字符\")",
+        "n = 0\nfor i in range(1, 101):\n    if i % 3 == 0 or i % 7 == 0:\n        n += 1\nprint(n)"
+      ],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "c017-3.3.3a",
+          "answer": "不包含end"
+        }
+      ]
+    },
+    {
+      "id": "3.3.3b",
+      "title": "3.3.3b　while循环与循环条件",
+      "source": "主教材印刷第124—126页",
+      "blankCount": 1,
+      "labCount": 1,
+      "imageCount": 0,
+      "studyKeys": [
+        "3.3.3b-lab",
+        "3.3.3b"
+      ],
+      "readingText": "while先判断条件，成立则执行循环体，再判断条件；条件不成立则退出，适合次数不预先确定的循环。必须设计状态更新或退出条件，避免无意死循环。例3.14以逐年更新人口值说明循环与直接对数求解的区别；例3.15使用random.randint(1,100)生成随机整数，比较猜测值，猜中退出、否则提示大小并继续，统计次数。例3.15猜数游戏的控制变量是guess，计数变量n从1开始。每次未猜中时输出“大了”或“小了”，再令n加1并重新取得guess；猜中后输出总次数。",
+      "supplements": [],
+      "labText": [
+        "配套上机指导配套实验3-3（20页）：按分母递推计算级数，逐项累加，当项小于10⁻⁴时停止；先确认临界项是否计入，按原题条件记录。 已完成上机"
+      ],
+      "testText": [
+        "配套自测与讲解（点击展开）测试10单选28 A（9次，i=10）。测试10答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [
+        "教材示范 / 重编代码教材例3.14按题设的负增长率−0.0014735，循环结果55年；代码应乘0.9985265。x, n = 14.0967, 0\nwhile x > 13:\n    x *= 0.9985265\n    n += 1\nprint(n, round(x, 6))"
+      ],
+      "notes": [
+        "教材口径与辨析原书125页循环代码印作x=x*(1+0.00381)，会使人口持续增加，与题设及输出矛盾。这里按题设修正为x*=0.9985265。"
+      ],
+      "code": [
+        "x, n = 14.0967, 0\nwhile x > 13:\n    x *= 0.9985265\n    n += 1\nprint(n, round(x, 6))"
+      ],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "c017-3.3.3b",
+          "answer": "先判断条件"
+        }
+      ]
+    },
+    {
+      "id": "3.3.3c",
+      "title": "3.3.3c　break、continue、pass及循环else",
+      "source": "主教材印刷第126—127页",
+      "blankCount": 2,
+      "labCount": 0,
+      "imageCount": 1,
+      "studyKeys": [
+        "3.3.3c"
+      ],
+      "readingText": "break用于结束当前所在循环；continue用于结束本次迭代、进入下一次迭代，不会退出整个循环；pass为空操作，占据需要语句的位置。循环else在循环正常耗尽或条件变假且未被break退出时执行。表3.6循环操作原书输出结果for i in range(20,0,-1)，遇到6的倍数break20 19同样循环，遇到6的倍数continue20 19 17 16 15 14 13 11 10 9 8 7 5 4 3 2 1依据教材印刷126页整理教材印刷126页 · 图3.24 break与continue流程图",
+      "supplements": [],
+      "labText": [],
+      "testText": [
+        "配套自测与讲解（点击展开）测试10单选29 C。测试10答案为独立判断，官方二维码答案未获取。"
+      ],
+      "examples": [
+        "教材示范 / 重编代码教材表3.6：从20倒数到1，遇6的倍数break只输出20、19；用continue则跳过18、12、6，其他数仍输出。for i in range(20, 0, -1):\n    if i % 6 == 0:\n        continue\n    print(i, end=\" \")"
+      ],
+      "notes": [],
+      "code": [
+        "for i in range(20, 0, -1):\n    if i % 6 == 0:\n        continue\n    print(i, end=\" \")"
+      ],
+      "figures": [
+        "教材印刷126页 · 图3.24 break与continue流程图"
+      ],
+      "blanks": [
+        {
+          "id": "b68",
+          "answer": "结束当前所在循环"
+        },
+        {
+          "id": "b69",
+          "answer": "结束本次迭代、进入下一次迭代"
+        }
+      ]
+    },
+    {
+      "id": "3.3.4",
+      "title": "3.3.4　拓展：计算机破案与枚举",
+      "source": "主教材印刷第127页",
+      "blankCount": 0,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "3.3.4"
+      ],
+      "readingText": "教材例3.16将已知车牌27XX3且为67倍数的问题转化为两个未知数字的嵌套循环。枚举每种候选，使用条件检验，保留符合要求的解。此思路同样用于百钱买百鸡、水仙花数等问题，后续第4章系统讲解算法。",
+      "supplements": [],
+      "labText": [],
+      "testText": [],
+      "examples": [
+        "教材示范 / 重编代码例3.16：令两个未知数字分别从0到9，候选数=27003+100*i+10*j；能整除67的结果为27403。for i in range(10):\n    for j in range(10):\n        x = 27003 + 100*i + 10*j\n        if x % 67 == 0:\n            print(x)"
+      ],
+      "notes": [],
+      "code": [
+        "for i in range(10):\n    for j in range(10):\n        x = 27003 + 100*i + 10*j\n        if x % 67 == 0:\n            print(x)"
+      ],
+      "figures": [],
+      "blanks": []
+    },
+    {
+      "id": "3.4.1a",
+      "title": "3.4.1a　函数定义：参数、函数体、返回值",
+      "source": "主教材印刷第127—130页",
+      "blankCount": 1,
+      "labCount": 1,
+      "imageCount": 1,
+      "studyKeys": [
+        "3.4.1a-lab",
+        "3.4.1a"
+      ],
+      "readingText": "函数封装实现单一功能的语句集合，可一次定义、多次调用，提高重用性、独立性及可维护性。教材分内置函数、标准库函数、第三方库函数、用户自定义函数。自定义函数以def关键字开始，函数名符合标识符规则，形参写在括号内，末尾冒号，函数体缩进。return返回结果；多项返回值常组成元组，无return或空return时返回None。教材例3.17以多个三角形面积求五边形面积，先定义area，再多次调用；例3.18以辗转相除法求最大公约数，比较完整程序与函数定义的输入、处理、输出。例3.17把五边形沿两条对角线分成三个三角形，用同一个area函数分别求面积并求和。图3.29将完整程序的数据输入、处理、输出分别与函数的形参列表、函数体、return结果对应。教材印刷130页 · 图3.29 完整程序与函数流程对比",
+      "supplements": [],
+      "labText": [
+        "配套上机指导配套实验3-4（20—21页）：定义阶乘函数计算组合数，定义fib(n)返回前n个斐波那契数，定义gcd(m,n)求最大公约数。教材fib示例从[1,1]开始，n为0或1时需单独处理长度。 已完成上机"
+      ],
+      "testText": [],
+      "examples": [
+        "教材示范 / 重编代码例3.17：三角形面积由半周长和海伦公式求得，可将函数area用于多个三角形。import math\ndef area(x, y, z):\n    p = (x+y+z)/2\n    return math.sqrt(p*(p-x)*(p-y)*(p-z))\nprint(area(3,4,5))"
+      ],
+      "notes": [],
+      "code": [
+        "import math\ndef area(x, y, z):\n    p = (x+y+z)/2\n    return math.sqrt(p*(p-x)*(p-y)*(p-z))\nprint(area(3,4,5))"
+      ],
+      "figures": [
+        "教材印刷130页 · 图3.29 完整程序与函数流程对比"
+      ],
+      "blanks": [
+        {
+          "id": "b70",
+          "answer": "def"
+        }
+      ]
+    },
+    {
+      "id": "3.4.1b",
+      "title": "3.4.1b　函数调用及位置、关键字参数",
+      "source": "主教材印刷第130—133页",
+      "blankCount": 1,
+      "labCount": 1,
+      "imageCount": 0,
+      "studyKeys": [
+        "3.4.1b-lab",
+        "3.4.1b"
+      ],
+      "readingText": "调用形式为函数名(实参列表)。执行调用时，将实参传递给形参并进入函数体，返回时继续主调程序；有结果可参与表达式，无显式结果通常独立调用。教材例3.19定义charmap(c,n)绘制字符树。位置参数按实参位置绑定，关键字参数写成形参名=值，可不按原声明次序；传入数量或名称不符可能引发TypeError。教材提示数据类型应与处理操作匹配。教材例3.19的charmap(c,n)使用字符c与行数n作为两个参数；调用charmap(\"▲\",4)、charmap(\"▲\",5)显示两层树形图。错误调用charmap(4,\"▲\")示范了位置参数次序出错；关键字调用charmap(c=\"▲\",n=5)通过名称明确对应关系。",
+      "supplements": [],
+      "labText": [
+        "配套上机指导配套实验3-4（21页）：主调程序重复随机生成两位整数，并调用gcd函数，输出各组结果；用12与18验证最大公约数6。 已完成上机"
+      ],
+      "testText": [],
+      "examples": [
+        "教材示范 / 重编代码例3.18：辗转相除法反复更新m,n为n,m%n，直到n=0；例3.19：charmap(c=\"▲\", n=5)。def gcd(m, n):\n    while n != 0:\n        m, n = n, m % n\n    return m\nprint(gcd(12, 18))"
+      ],
+      "notes": [
+        "教材口径与辨析此示范对教材先计算余数的版本作等价重编，避免n=0时直接取模。Python不要求位置参数有固定静态类型，错误取决于函数体的实际操作。"
+      ],
+      "code": [
+        "def gcd(m, n):\n    while n != 0:\n        m, n = n, m % n\n    return m\nprint(gcd(12, 18))"
+      ],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "c017-3.4.1b",
+          "answer": "实参传递给形参"
+        }
+      ]
+    },
+    {
+      "id": "3.4.2",
+      "title": "3.4.2　拓展：字母移位加密与解密",
+      "source": "主教材印刷第133—134页",
+      "blankCount": 0,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "3.4.2"
+      ],
+      "readingText": "教材例3.20用密钥对英文字母循环移位：大写与小写分别处理，非字母保留。加密后超过字母范围则回到起点；解密反向移位。通过ord得到码点、chr转回字符；用模26统一处理循环边界。此为凯撒式移位教学示例，不能用于现代信息安全。例3.20采用密钥5，教材输出样例：Welcome you to study Python3. x!!! 加密为Bjqhtrj dtz yt xyzid Udymts3. c!!!；数字、空格和标点保持原样。",
+      "supplements": [],
+      "labText": [],
+      "testText": [],
+      "examples": [
+        "教材示范 / 重编代码密钥5时，A→F、W→B、z→e，解密用−5。def encode(s, key):\n    result = \"\"\n    for c in s:\n        if \"A\" <= c <= \"Z\":\n            result += chr((ord(c)-65+key)%26+65)\n        elif \"a\" <= c <= \"z\":\n            result += chr((ord(c)-97+key)%26+97)\n        else:\n            result += c\n    return result\nprint(encode(encode(\"Python\", 5), -5))"
+      ],
+      "notes": [
+        "教材口径与辨析代码为基于教材算法的重编；原书示范仅一次加减26，模运算可覆盖任意整数移位。"
+      ],
+      "code": [
+        "def encode(s, key):\n    result = \"\"\n    for c in s:\n        if \"A\" <= c <= \"Z\":\n            result += chr((ord(c)-65+key)%26+65)\n        elif \"a\" <= c <= \"z\":\n            result += chr((ord(c)-97+key)%26+97)\n        else:\n            result += c\n    return result\nprint(encode(encode(\"Python\", 5), -5))"
+      ],
+      "figures": [],
+      "blanks": []
+    },
+    {
+      "id": "3.5.1a",
+      "title": "3.5.1a　可视化流程及NumPy数组",
+      "source": "主教材印刷第134—137页",
+      "blankCount": 0,
+      "labCount": 1,
+      "imageCount": 0,
+      "studyKeys": [
+        "3.5.1a-lab",
+        "3.5.1a"
+      ],
+      "readingText": "数据可视化通过图形与图表展示数据。教材以NumPy组织数据，用Matplotlib的pyplot绘图。主要流程为导入库、生成坐标数据、绘制并设置标记、显示图形。np.arange(start,end,step)通常生成不包含end的等差数组，支持小数步长；np.linspace(start,end,n,endpoint=True)生成n个等间距点，默认包含终点。数组表达式可逐元素计算，如y=3*x。数组生成教材示例结果np.arange(1,10,1.5)[1., 2.5, 4., 5.5, 7., 8.5]np.linspace(10,60,6)[10., 20., 30., 40., 50., 60.]x=np.arange(1,20,3)[1,4,7,10,13,16,19]y=3*x[3,12,21,30,39,48,57]依据教材印刷136页整理",
+      "supplements": [],
+      "labText": [
+        "配套上机指导配套实验3-5（21—23页）：使用NumPy与Matplotlib，设置角度区间和步长绘制玫瑰线、螺旋线以及分割面积图。观察步长对曲线平滑程度的影响。 已完成上机"
+      ],
+      "testText": [],
+      "examples": [
+        "教材示范 / 重编代码例3.21：生成x数组并计算sin(x)，用plot绘制函数图。import numpy as np\nimport matplotlib.pyplot as plt\nx = np.arange(0, 4*np.pi, 0.01)\nplt.plot(x, np.sin(x), color=\"g\", linewidth=2)\nplt.title(\"sin\")\nplt.grid(True)\nplt.show()"
+      ],
+      "notes": [
+        "教材口径与辨析浮点arange受舍入影响，不能保证严格的端点行为；需要明确点数或端点时可使用linspace。"
+      ],
+      "code": [
+        "import numpy as np\nimport matplotlib.pyplot as plt\nx = np.arange(0, 4*np.pi, 0.01)\nplt.plot(x, np.sin(x), color=\"g\", linewidth=2)\nplt.title(\"sin\")\nplt.grid(True)\nplt.show()"
+      ],
+      "figures": [],
+      "blanks": []
+    },
+    {
+      "id": "3.5.1b",
+      "title": "3.5.1b　Matplotlib绘图区域、图形与修饰参数",
+      "source": "主教材印刷第137—139页",
+      "blankCount": 1,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "3.5.1b"
+      ],
+      "readingText": "教材表3.7：figure(num,figsize,dpi)建立图形窗口；axes([left,bottom,width,height],facecolor=...)建立指定坐标轴区域；subplot(nrows,ncols,index)在网格中选定子图，233表示2行3列第3个子图。plot绘折线，bar绘条形图，pie绘饼图（explode指定突出偏移），scatter绘散点图；show显示、savefig保存。color指定颜色、linestyle指定线型（-实线、--虚线、-.点划线、:点线）、marker指定点样式（o、^、s、*等）、linewidth指定线宽、label设置图例名称，legend显示图例。不调用figure和axes时系统自动建立默认绘图窗口及坐标轴。subplot三个参数均小于10时可写成一个三位整数，subplot(323)等价于subplot(3,2,3)。例3.23将红色、虚线、五角星简写为r--*，再以label和legend显示图例。例3.22：六个子图区中的两个图import matplotlib.pyplot as plt\nplt.figure(num=12, figsize=(9,6), dpi=100)\nplt.subplot(233)\nplt.plot([1,2,3,4],[1,4,9,16])\nplt.subplot(234)\nplt.bar([1,3,5,7,9],[5,4,8,12,7])\nplt.show()依据教材印刷138—139页重编",
+      "supplements": [],
+      "labText": [],
+      "testText": [],
+      "examples": [
+        "例3.22：六个子图区中的两个图import matplotlib.pyplot as plt\nplt.figure(num=12, figsize=(9,6), dpi=100)\nplt.subplot(233)\nplt.plot([1,2,3,4],[1,4,9,16])\nplt.subplot(234)\nplt.bar([1,3,5,7,9],[5,4,8,12,7])\nplt.show()依据教材印刷138—139页重编",
+        "教材示范 / 重编代码例3.22：subplot(233)为第一行第三列，subplot(234)为第二行第一列，分别绘折线与条形图。"
+      ],
+      "notes": [
+        "教材口径与辨析教材表3.7将axes的四个位置参数写成分离形式；实际常用形式为plt.axes([left,bottom,width,height],facecolor=\"y\")。"
+      ],
+      "code": [
+        "import matplotlib.pyplot as plt\nplt.figure(num=12, figsize=(9,6), dpi=100)\nplt.subplot(233)\nplt.plot([1,2,3,4],[1,4,9,16])\nplt.subplot(234)\nplt.bar([1,3,5,7,9],[5,4,8,12,7])\nplt.show()"
+      ],
+      "figures": [],
+      "blanks": [
+        {
+          "id": "c017-3.5.1b",
+          "answer": "subplot(nrows,ncols,index)"
+        }
+      ]
+    },
+    {
+      "id": "3.5.1c",
+      "title": "3.5.1c　图形标签及中文字体",
+      "source": "主教材印刷第139—141页",
+      "blankCount": 0,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "3.5.1c"
+      ],
+      "readingText": "教材表3.8：title设图标题；text(x,y,s)在数据坐标位置标记文字；xlabel、ylabel设轴标题；legend显示图例。rcParams[\"font.sans-serif\"]指定字体列表，axes.unicode_minus=False可避免部分字体显示负号异常。教材列出SimSun宋体、SimHei黑体、KaiTi楷体、LiSu隶书、STHupo华文琥珀、Microsoft YaHei微软雅黑。可用fontproperties和fontsize单独设置文字属性。例3.24用zip同时遍历学号与成绩，在条形图上标注数值，避免分别按索引访问。教材区分全局字体配置与单个标签的字体属性。例3.24的学生成绩依次为78、80、85、65、90，通过zip配对学号及成绩，在每根条形上方使用text标记成绩。",
+      "supplements": [],
+      "labText": [],
+      "testText": [],
+      "examples": [
+        "教材示范 / 重编代码例3.24的核心：for name,mark in zip(names,marks): plt.text(name,mark,str(mark))。"
+      ],
+      "notes": [
+        "教材口径与辨析运行时实际字体取决于本机安装。教材示例color=\"rbg\"应改为颜色序列，如[\"r\",\"b\",\"g\"]，避免把多颜色误当作一个颜色字符串。"
+      ],
+      "code": [],
+      "figures": [],
+      "blanks": []
+    },
+    {
+      "id": "3.5.2",
+      "title": "3.5.2　统计图、函数图与艺术图",
+      "source": "主教材印刷第141—144页",
+      "blankCount": 0,
+      "labCount": 1,
+      "imageCount": 1,
+      "studyKeys": [
+        "3.5.2-lab",
+        "3.5.2"
+      ],
+      "readingText": "统计图可显示分布、比较与趋势，教材例3.25用四个子图展示折线、饼图、条形和散点。饼图autopct设置百分比显示格式，axis(\"off\")隐藏坐标轴。函数图通过NumPy生成x坐标、代入公式得到y，再plot连接相邻点。例3.26绘衰减振荡y=e^(−0.1x)cos(x)，标题可用MathText数学排版。艺术图利用数学公式生成图形；例3.27取极坐标形式x=r cos(a)、y=r sin(a)，其中r=5i+20|cos(3a)|+2i sin(12a)，a从0到2π，i为层数。例3.25：四种统计图（采用书中代码数据）import matplotlib.pyplot as plt\nbook = [\"计算机\",\"数学\",\"英语\",\"物理\"]\ndata = [78,193,265,227]\nplt.subplot(221); plt.plot(book,data,\"g-*\")\nplt.subplot(222); plt.pie(data,explode=(0,0,.1,0),labels=book,autopct=\"%1.2f%%\")\nplt.subplot(223); plt.bar(book,data)\nplt.subplot(224); plt.scatter(book,data,c=\"g\",marker=\"*\")\nplt.show()依据教材印刷141—142页重编教材印刷141页 · 图3.37 各类统计图运行效果",
+      "supplements": [],
+      "labText": [
+        "配套上机指导配套实验3-5（22—25页）：画玫瑰线与阿基米德螺旋线、近似定积分面积，比较步长；用课程成绩78、98、80、82绘折线、饼图、柱形图并标注数值。 已完成上机"
+      ],
+      "testText": [],
+      "examples": [
+        "例3.25：四种统计图（采用书中代码数据）import matplotlib.pyplot as plt\nbook = [\"计算机\",\"数学\",\"英语\",\"物理\"]\ndata = [78,193,265,227]\nplt.subplot(221); plt.plot(book,data,\"g-*\")\nplt.subplot(222); plt.pie(data,explode=(0,0,.1,0),labels=book,autopct=\"%1.2f%%\")\nplt.subplot(223); plt.bar(book,data)\nplt.subplot(224); plt.scatter(book,data,c=\"g\",marker=\"*\")\nplt.show()依据教材印刷141—142页重编",
+        "教材示范 / 重编代码例3.27的七层正弦团花，每层按i=1至7计算r并分别plot。import numpy as np\nimport matplotlib.pyplot as plt\na = np.arange(0, 2*np.pi, 0.02)\nfor i in range(1,8):\n    r = 5*i + 20*np.abs(np.cos(3*a)) + 2*i*np.sin(12*a)\n    plt.plot(r*np.cos(a), r*np.sin(a))\nplt.axis(\"equal\")\nplt.show()"
+      ],
+      "notes": [
+        "教材口径与辨析例3.25题干英语发行量295与代码和图中265不一致；按图与代码采用265。例3.26文字写角度，NumPy cos直接按弧度计算；若题意指定角度应转换为弧度。"
+      ],
+      "code": [
+        "import matplotlib.pyplot as plt\nbook = [\"计算机\",\"数学\",\"英语\",\"物理\"]\ndata = [78,193,265,227]\nplt.subplot(221); plt.plot(book,data,\"g-*\")\nplt.subplot(222); plt.pie(data,explode=(0,0,.1,0),labels=book,autopct=\"%1.2f%%\")\nplt.subplot(223); plt.bar(book,data)\nplt.subplot(224); plt.scatter(book,data,c=\"g\",marker=\"*\")\nplt.show()",
+        "import numpy as np\nimport matplotlib.pyplot as plt\na = np.arange(0, 2*np.pi, 0.02)\nfor i in range(1,8):\n    r = 5*i + 20*np.abs(np.cos(3*a)) + 2*i*np.sin(12*a)\n    plt.plot(r*np.cos(a), r*np.sin(a))\nplt.axis(\"equal\")\nplt.show()"
+      ],
+      "figures": [
+        "教材印刷141页 · 图3.37 各类统计图运行效果"
+      ],
+      "blanks": []
+    },
+    {
+      "id": "3.5.3",
+      "title": "3.5.3　拓展：图解方程组",
+      "source": "主教材印刷第144—146页",
+      "blankCount": 0,
+      "labCount": 0,
+      "imageCount": 0,
+      "studyKeys": [
+        "3.5.3"
+      ],
+      "readingText": "教材例3.28绘制y1=x²与y2=0.5x+0.2两条曲线，并用离散取样寻找近似交点。取x从−1到1，步长0.01，检验abs(y1-y2)<0.005，利用scatter和text标出近似坐标。图上得到约(−0.26,0.068)、(0.76,0.578)。教材例3.28用两种线条绘出函数曲线，利用grid(True)显示网格、legend显示函数图例，再在近似相交处用scatter标记，并用text输出坐标。",
+      "supplements": [],
+      "labText": [],
+      "testText": [],
+      "examples": [
+        "教材示范 / 重编代码令x²=0.5x+0.2，精确根为(0.5±sqrt(1.05))/2，约−0.26235和0.76235；图解为数值近似。"
+      ],
+      "notes": [
+        "教材口径与辨析教材称误差值应不小于步长并不普遍成立（本例阈值0.005小于步长0.01）。是否捕获交点取决于局部函数变化、采样网格及容差。"
+      ],
+      "code": [],
+      "figures": [],
+      "blanks": []
+    }
+  ]
+}

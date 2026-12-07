@@ -1,0 +1,191 @@
+{
+  "1280": [
+    {
+      "points": 25,
+      "blanks": 20,
+      "examples": 1,
+      "figures": 3,
+      "svg": 74,
+      "errors": 0,
+      "width": 1280,
+      "viewport": 1280
+    },
+    {
+      "points": 21,
+      "blanks": 20,
+      "examples": 8,
+      "figures": 1,
+      "svg": 139,
+      "errors": 0,
+      "width": 1280,
+      "viewport": 1280
+    },
+    {
+      "points": 21,
+      "blanks": 20,
+      "examples": 8,
+      "figures": 4,
+      "svg": 124,
+      "errors": 0,
+      "width": 1280,
+      "viewport": 1280
+    },
+    {
+      "points": 14,
+      "blanks": 13,
+      "examples": 6,
+      "figures": 1,
+      "svg": 44,
+      "errors": 0,
+      "width": 1280,
+      "viewport": 1280
+    },
+    {
+      "points": 12,
+      "blanks": 9,
+      "examples": 8,
+      "figures": 0,
+      "svg": 60,
+      "errors": 0,
+      "width": 1280,
+      "viewport": 1280
+    },
+    {
+      "points": 19,
+      "blanks": 12,
+      "examples": 2,
+      "figures": 0,
+      "svg": 30,
+      "errors": 0,
+      "width": 1280,
+      "viewport": 1280
+    },
+    {
+      "points": 26,
+      "blanks": 20,
+      "examples": 4,
+      "figures": 0,
+      "svg": 61,
+      "errors": 0,
+      "width": 1280,
+      "viewport": 1280
+    },
+    {
+      "points": 14,
+      "blanks": 11,
+      "examples": 1,
+      "figures": 0,
+      "svg": 28,
+      "errors": 0,
+      "width": 1280,
+      "viewport": 1280
+    },
+    {
+      "points": 19,
+      "blanks": 17,
+      "examples": 9,
+      "figures": 0,
+      "svg": 56,
+      "errors": 0,
+      "width": 1280,
+      "viewport": 1280
+    }
+  ],
+  "390": [
+    {
+      "points": 25,
+      "blanks": 20,
+      "examples": 1,
+      "figures": 3,
+      "svg": 74,
+      "errors": 0,
+      "width": 390,
+      "viewport": 390
+    },
+    {
+      "points": 21,
+      "blanks": 20,
+      "examples": 8,
+      "figures": 1,
+      "svg": 139,
+      "errors": 0,
+      "width": 390,
+      "viewport": 390
+    },
+    {
+      "points": 21,
+      "blanks": 20,
+      "examples": 8,
+      "figures": 4,
+      "svg": 124,
+      "errors": 0,
+      "width": 390,
+      "viewport": 390
+    },
+    {
+      "points": 14,
+      "blanks": 13,
+      "examples": 6,
+      "figures": 1,
+      "svg": 44,
+      "errors": 0,
+      "width": 390,
+      "viewport": 390
+    },
+    {
+      "points": 12,
+      "blanks": 9,
+      "examples": 8,
+      "figures": 0,
+      "svg": 60,
+      "errors": 0,
+      "width": 390,
+      "viewport": 390
+    },
+    {
+      "points": 19,
+      "blanks": 12,
+      "examples": 2,
+      "figures": 0,
+      "svg": 30,
+      "errors": 0,
+      "width": 390,
+      "viewport": 390
+    },
+    {
+      "points": 26,
+      "blanks": 20,
+      "examples": 4,
+      "figures": 0,
+      "svg": 61,
+      "errors": 0,
+      "width": 390,
+      "viewport": 390
+    },
+    {
+      "points": 14,
+      "blanks": 11,
+      "examples": 1,
+      "figures": 0,
+      "svg": 28,
+      "errors": 0,
+      "width": 390,
+      "viewport": 390
+    },
+    {
+      "points": 19,
+      "blanks": 17,
+      "examples": 9,
+      "figures": 0,
+      "svg": 56,
+      "errors": 0,
+      "width": 390,
+      "viewport": 390
+    }
+  ],
+  "pageErrors": [],
+  "interaction": "pass",
+  "validationScope": "Chromium 加载最终独立 HTML 内容，逐章测试 1280px/390px；文件 URL 和本机 URL 被环境策略禁止，未验证真实浏览器关闭重开后的持久化及原学习册集成。",
+  "mathParserErrors": [],
+  "contentBasis": "M115主稿，非全620页复刻；不含原题库及验收报告。"
+}

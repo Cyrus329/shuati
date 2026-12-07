@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>英语 PDF 导图 · 个人学习册</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;display:flex;flex-direction:column;height:100vh;height:100dvh;background:#e5eee3;color:#18382c;font:16px system-ui,sans-serif}
+header{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;padding:.75rem 1rem}
+a{color:#165b46}a[download]{padding:.45rem .7rem;background:#22634d;color:#fff;border-radius:.45rem}
+select,button{font:inherit;background:#f3f8f1;color:inherit;border:1px solid #aac5b4;border-radius:.4rem;padding:.4rem}
+button:disabled{opacity:.5}
+p{margin:0;padding:0 1rem .55rem;font-size:.88rem}
+main{min-height:0;flex:1}
+iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+</style>
+</head>
+<body>
+<header>
+<a href="../index.html">返回学习册</a>
+<label for="topic">知识点</label><select id="topic"><optgroup label="1.1"><option value="03-1">英语的句型</option><option value="06-1">句子成分</option></optgroup><optgroup label="1.2"><option value="08-1">名词</option><option value="09-1">代词</option></optgroup><optgroup label="1.3"><option value="15-1">冠词</option><option value="18-1">数词</option></optgroup><optgroup label="1.4"><option value="12-1">形容词与副词</option></optgroup><optgroup label="1.6"><option value="35-1">情态动词表推测</option></optgroup><optgroup label="2.1"><option value="27-1">一般时</option><option value="28-1">进行时</option><option value="29-1">完成时</option><option value="30-1">完成进行时</option><option value="30-2">过去将来时</option><option value="31-1">被动语态</option></optgroup><optgroup label="2.2"><option value="38-1">不定式</option><option value="39-1">现在分词</option><option value="40-1">动名词</option><option value="41-1">过去分词</option></optgroup><optgroup label="2.3"><option value="48-1">定语从句</option></optgroup><optgroup label="2.4"><option value="45-1">名词性从句</option></optgroup><optgroup label="2.5"><option value="52-1">状语从句</option></optgroup><optgroup label="2.6"><option value="34-1">虚拟语气</option></optgroup><optgroup label="2.7"><option value="55-1">倒装句</option><option value="56-1">强调句</option><option value="59-1">感叹句</option><option value="61-1">反义疑问句</option></optgroup><optgroup label="2.8"><option value="22-1">第三人称单数</option><option value="23-1">主谓一致</option></optgroup></select>
+<button id="prev" type="button">上一点</button><button id="next" type="button">下一点</button>
+<a id="open" target="_blank" rel="noopener">单独打开本页 PDF</a>
+<button id="practiceMode" type="button" aria-pressed="false">切换挖空</button><a id="original" target="_blank" rel="noopener">打开原图</a>
+</header>
+<p>原书导图 · 每次显示一个知识点</p>
+<main id="viewer"></main>
+<script>
+const topic=document.getElementById("topic");
+const viewer=document.getElementById("viewer");
+const openLink=document.getElementById("open");
+const mode=document.getElementById("practiceMode");
+const original=document.getElementById("original");
+let practice=false;
+const previous=document.getElementById("prev");
+const next=document.getElementById("next");
+function show(){
+  const value=location.hash.slice(1);
+  topic.selectedIndex=Math.max(0,Array.from(topic.options).findIndex(option=>option.value===value));
+  const file=topic.value+".pdf";
+  const address=(practice?"practice/":"topics/")+file;
+  original.href="topics/"+file;
+  mode.setAttribute("aria-pressed",String(practice));
+  mode.textContent=practice?"显示原图":"切换挖空";
+  openLink.href=address;
+  previous.disabled=topic.selectedIndex===0;
+  next.disabled=topic.selectedIndex===topic.options.length-1;
+  const preview=document.createElement("iframe");
+  preview.title=topic.selectedOptions[0].text+" PDF 导图";
+  preview.src=address+"#pagemode=none&view=FitH";
+  viewer.replaceChildren(preview);
+}
+topic.addEventListener("change",()=>{location.hash=topic.value;});
+previous.addEventListener("click",()=>{if(!previous.disabled)location.hash=topic.options[topic.selectedIndex-1].value;});
+next.addEventListener("click",()=>{if(!next.disabled)location.hash=topic.options[topic.selectedIndex+1].value;});
+mode.addEventListener("click",()=>{practice=!practice;show();});
+window.addEventListener("hashchange",show);
+show();
+</script>
+</body></html>
