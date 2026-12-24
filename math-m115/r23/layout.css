@@ -1,0 +1,80 @@
+/* R23: preview and integration, scoped to the math reader root */
+.math-r23 .worked-solution{padding:20px 26px;min-width:0;max-width:100%;box-sizing:border-box}
+.math-r23 .worked-solution .math-line{padding:8px 2px;box-sizing:border-box;overflow-x:auto;overflow-y:hidden}
+.math-r23 .worked-solution .math-line math[display=block]{font-size:1.2em;math-style:normal}
+.math-r23 math .r23-aligned,.math-r23 math .r23-aligned>mtr>mtd{math-style:normal;math-depth:0}
+.math-r23 math .r23-aligned>mtr>mtd{padding-block:3px}
+.math-r23 math menclose[notation="box"]{border:1px solid currentColor;padding:2px 3px}
+.math-r23 .r23-display-scroll{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;box-sizing:border-box;padding-block:4px;text-align:center}
+.math-r23 .r23-display-scroll>math[display=block]{width:max-content;max-width:none;margin:0 auto}
+.math-r23 .r23-inline-scroll{display:inline}
+.math-r23 figure{max-width:100%;margin-inline:0;box-sizing:border-box}
+@media(max-width:600px){
+ .math-r23 section.knowledge,.math-r23 article,.math-r23 details,.math-r23 p{min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+ .math-r23 .worked-solution{padding:12px 10px}
+ .math-r23 .worked-solution .math-line math[display=block]{font-size:1.08em}
+ .math-r23 .r23-inline-scroll{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;line-height:1.35;box-sizing:border-box}
+ .math-r23 .r23-inline-scroll>math{width:max-content;max-width:none;white-space:nowrap}
+ .math-r23 table:not(math table){display:block;max-width:100%;overflow-x:auto;box-sizing:border-box}
+ .math-r23 .overview a{max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;min-width:0}
+}
+
+.math-r23 figure img{max-width:100%;height:auto}
+
+/* Chapter one and two reading cards. Keep long formulas and tables scrollable locally. */
+#mathM115View .math-knowledge-card {
+  min-width: 0;
+  margin: 1.15rem 0;
+  padding: clamp(.8rem, 2vw, 1.35rem);
+  border: 1px solid #cddacd;
+  border-radius: .65rem;
+  background: #f3f7ef;
+}
+#mathM115View .math-knowledge-card > h5 {
+  margin: 0 0 .65rem;
+  font-size: 1.1em;
+  line-height: 1.4;
+  color: #244a39;
+}
+#mathM115View .math-knowledge-card .r33-knowledge {
+  min-width: 0;
+  font-size: .94em;
+  line-height: 1.6;
+}
+#mathM115View .math-knowledge-card .r33-knowledge > p {
+  margin: .4rem 0;
+}
+#mathM115View .math-knowledge-card .r33-knowledge > :is(p,div):has(> math[display="block"]),
+#mathM115View .math-knowledge-card .r23-display-scroll {
+  padding: .35rem .55rem;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-align: start;
+  border-inline-start: 2px solid #bad2c3;
+  background: #e8f1e7;
+}
+#mathM115View .math-knowledge-card .r33-knowledge math[display="block"] {
+  width: max-content;
+  max-width: none;
+  margin: 0;
+}
+#mathM115View .math-knowledge-card .r33-knowledge > table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  margin-block: .65rem;
+}
+#mathM115View .math-example-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .7rem;
+  margin-top: .7rem;
+  padding-top: .6rem;
+  border-top: 1px solid #d3dfd2;
+  font-size: .9em;
+}
+#mathM115View .math-example-footer > .btn { padding: .35rem .65rem; }
+#mathM115View .math-example-footer .example-group-progress { margin: 0; }

@@ -1,0 +1,818 @@
+[
+  {
+    "figure": "1.1",
+    "caption": "图1.1 与（and）、或（or）、非（not）的运算规则",
+    "printedPage": 3,
+    "readerAnchor": "01.html#p13",
+    "sourceReference": "source_references/figure-1-01.png",
+    "finalImage": "final_images/figure-1-01.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-01.png",
+    "method": "矢量/结构图重绘",
+    "status": "输出文件已生成",
+    "dimensions": [
+      3600,
+      1000
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-01.png"
+  },
+  {
+    "figure": "1.2",
+    "caption": "图1.2 图灵",
+    "printedPage": 3,
+    "readerAnchor": "01.html#p13",
+    "sourceReference": "source_references/figure-1-02.png",
+    "finalImage": "final_images/figure-1-02.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-02.png",
+    "method": "档案照片增强",
+    "status": "输出文件已生成",
+    "dimensions": [
+      1809,
+      2400
+    ],
+    "notes": "保留黑白肖像；外部高分辨率候选未确认同源。",
+    "installed": "chapter1-final-20261209/figure-1-02.png"
+  },
+  {
+    "figure": "1.3",
+    "caption": "图1.3 图灵机 M 计算 X + 1",
+    "printedPage": 4,
+    "readerAnchor": "01.html#p14",
+    "sourceReference": "source_references/figure-1-03.png",
+    "finalImage": "final_images/figure-1-03.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-03.png",
+    "method": "矢量/结构图重绘",
+    "status": "输出文件已生成",
+    "dimensions": [
+      2800,
+      900
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-03.png"
+  },
+  {
+    "figure": "1.4",
+    "caption": "图1.4 ENIAC",
+    "printedPage": 5,
+    "readerAnchor": "01.html#p15",
+    "sourceReference": "source_references/figure-1-04.png",
+    "finalImage": "final_images/figure-1-04.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-04.png",
+    "method": "档案照片增强",
+    "status": "输出文件已生成",
+    "dimensions": [
+      2185,
+      2400
+    ],
+    "notes": "保留黑白ENIAC历史照片；外部高清候选构图不同，未替换。",
+    "installed": "chapter1-final-20261209/figure-1-04.png"
+  },
+  {
+    "figure": "1.5",
+    "caption": "图1.5 约翰·冯·诺依曼",
+    "printedPage": 5,
+    "readerAnchor": "01.html#p15",
+    "sourceReference": "source_references/figure-1-05.png",
+    "finalImage": "final_images/figure-1-05.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-05.png",
+    "method": "档案照片增强",
+    "status": "输出文件已生成",
+    "dimensions": [
+      1838,
+      2400
+    ],
+    "notes": "保留黑白肖像；外部档案候选未确认同源。",
+    "installed": "chapter1-final-20261209/figure-1-05.png"
+  },
+  {
+    "figure": "1.6",
+    "caption": "图1.6 计算机系统的组成",
+    "printedPage": 11,
+    "readerAnchor": "01.html#p21",
+    "sourceReference": "source_references/figure-1-06.png",
+    "finalImage": "final_images/figure-1-06.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-06.png",
+    "method": "矢量/结构图重绘",
+    "status": "输出文件已生成",
+    "dimensions": [
+      3200,
+      1750
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-06.png"
+  },
+  {
+    "figure": "1.7",
+    "caption": "图1.7 冯·诺依曼型计算机的工作原理",
+    "printedPage": 12,
+    "readerAnchor": "01.html#p22",
+    "sourceReference": "source_references/figure-1-07.png",
+    "finalImage": "final_images/figure-1-07.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-07.png",
+    "method": "矢量/结构图重绘",
+    "status": "输出文件已生成",
+    "dimensions": [
+      2600,
+      1760
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-07.png"
+  },
+  {
+    "figure": "1.8",
+    "caption": "图1.8 Windows 管理工具",
+    "printedPage": 15,
+    "readerAnchor": "01.html#p25",
+    "sourceReference": "source_references/figure-1-08.png",
+    "finalImage": "final_images/figure-1-08.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-08.png",
+    "method": "软件界面截图颜色恢复/增强",
+    "status": "输出文件已生成",
+    "dimensions": [
+      1194,
+      2400
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-08.png"
+  },
+  {
+    "figure": "1.9",
+    "caption": "图1.9 机器指令的格式",
+    "printedPage": 17,
+    "readerAnchor": "01.html#p27",
+    "sourceReference": "source_references/figure-1-09.png",
+    "finalImage": "final_images/figure-1-09.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-09.png",
+    "method": "矢量/结构图重绘",
+    "status": "输出文件已生成",
+    "dimensions": [
+      2400,
+      445
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-09.png"
+  },
+  {
+    "figure": "1.10",
+    "caption": "图1.10 16 位指令示例",
+    "printedPage": 18,
+    "readerAnchor": "01.html#p28",
+    "sourceReference": "source_references/figure-1-10.png",
+    "finalImage": "final_images/figure-1-10.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-10.png",
+    "method": "矢量/结构图重绘",
+    "status": "输出文件已生成",
+    "dimensions": [
+      2400,
+      367
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-10.png"
+  },
+  {
+    "figure": "1.11",
+    "caption": "图1.11 算法描述",
+    "printedPage": 18,
+    "readerAnchor": "01.html#p28",
+    "sourceReference": "source_references/figure-1-11.png",
+    "finalImage": "final_images/figure-1-11.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-11.png",
+    "method": "矢量/结构图重绘",
+    "status": "输出文件已生成",
+    "dimensions": [
+      1500,
+      2615
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-11.png"
+  },
+  {
+    "figure": "1.12",
+    "caption": "图1.12 指令和数据存储结构",
+    "printedPage": 18,
+    "readerAnchor": "01.html#p28",
+    "sourceReference": "source_references/figure-1-12.png",
+    "finalImage": "final_images/figure-1-12.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-12.png",
+    "method": "矢量/结构图重绘",
+    "status": "输出文件已生成",
+    "dimensions": [
+      3200,
+      2050
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-12.png"
+  },
+  {
+    "figure": "1.13",
+    "caption": "图1.13 程序的执行过程",
+    "printedPage": 19,
+    "readerAnchor": "01.html#p29",
+    "sourceReference": "source_references/figure-1-13.png",
+    "finalImage": "final_images/figure-1-13.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-13.png",
+    "method": "矢量/结构图重绘",
+    "status": "输出文件已生成",
+    "dimensions": [
+      3200,
+      620
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-13.png"
+  },
+  {
+    "figure": "1.14",
+    "caption": "图1.14 指令的执行过程",
+    "printedPage": 19,
+    "readerAnchor": "01.html#p29",
+    "sourceReference": "source_references/figure-1-14.png",
+    "finalImage": "final_images/figure-1-14.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-14.png",
+    "method": "矢量/结构图重绘",
+    "status": "输出文件已生成",
+    "dimensions": [
+      3000,
+      1800
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-14.png"
+  },
+  {
+    "figure": "1.15",
+    "caption": "图1.15 流水线技术指令执行示意图",
+    "printedPage": 20,
+    "readerAnchor": "01.html#p30",
+    "sourceReference": "source_references/figure-1-15.png",
+    "finalImage": "final_images/figure-1-15.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-15.png",
+    "method": "矢量/结构图重绘",
+    "status": "输出文件已生成",
+    "dimensions": [
+      3000,
+      520
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-15.png"
+  },
+  {
+    "figure": "1.16",
+    "caption": "图1.16 AI 生成的建筑示例",
+    "printedPage": 24,
+    "readerAnchor": "01.html#p34",
+    "sourceReference": "source_references/figure-1-16.png",
+    "finalImage": "final_images/figure-1-16.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-16.png",
+    "method": "AI重新生成",
+    "status": "输出文件已生成",
+    "dimensions": [
+      2229,
+      2400
+    ],
+    "notes": "按教材提示语重新生成彩色四宫格武康大楼图；不是原豆包输出，也不是历史档案照片。",
+    "installed": "chapter1-final-20261209/figure-1-16.png"
+  },
+  {
+    "figure": "1.17",
+    "caption": "图1.17 AI 生成的机器人示例",
+    "printedPage": 25,
+    "readerAnchor": "01.html#p35",
+    "sourceReference": "source_references/figure-1-17.png",
+    "finalImage": "final_images/figure-1-17.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-17.png",
+    "method": "原图增强",
+    "status": "输出文件已生成",
+    "dimensions": [
+      2286,
+      2400
+    ],
+    "notes": "教材说明该图由AI生成；保留四宫格扫描图并增强清晰度，原彩色生成文件未提供。",
+    "installed": "chapter1-final-20261209/figure-1-17.png"
+  },
+  {
+    "figure": "1.18",
+    "caption": "图1.18 主板",
+    "printedPage": 26,
+    "readerAnchor": "01.html#p36",
+    "sourceReference": "source_references/figure-1-18.png",
+    "finalImage": "final_images/figure-1-18.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-18.png",
+    "method": "原图增强",
+    "status": "输出文件已生成",
+    "dimensions": [
+      3200,
+      2135
+    ],
+    "notes": "主板型号未确认；保留原图和所有标注，不用其他型号替换。",
+    "installed": "chapter1-final-20261209/figure-1-18.png"
+  },
+  {
+    "figure": "1.19",
+    "caption": "图1.19 CPU、Cache 与主存",
+    "printedPage": 27,
+    "readerAnchor": "01.html#p37",
+    "sourceReference": "source_references/figure-1-19.png",
+    "finalImage": "final_images/figure-1-19.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-19.png",
+    "method": "矢量/结构图重绘",
+    "status": "输出文件已生成",
+    "dimensions": [
+      3000,
+      530
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-19.png"
+  },
+  {
+    "figure": "1.20",
+    "caption": "图1.20 CPU 三级 Cache",
+    "printedPage": 28,
+    "readerAnchor": "01.html#p38",
+    "sourceReference": "source_references/figure-1-20.png",
+    "finalImage": "final_images/figure-1-20.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-20.png",
+    "method": "矢量/结构图重绘",
+    "status": "输出文件已生成",
+    "dimensions": [
+      3800,
+      1300
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-20.png"
+  },
+  {
+    "figure": "1.21",
+    "caption": "图1.21 内存条",
+    "printedPage": 29,
+    "readerAnchor": "01.html#p39",
+    "sourceReference": "source_references/figure-1-21.png",
+    "finalImage": "final_images/figure-1-21.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-21.png",
+    "method": "产品图示意着色",
+    "status": "输出文件已生成",
+    "dimensions": [
+      3200,
+      935
+    ],
+    "notes": "按Kingston FURY Beast DDR5外观作保守着色；不是原始彩色底片的色值恢复。",
+    "installed": "chapter1-final-20261209/figure-1-21.png"
+  },
+  {
+    "figure": "1.22",
+    "caption": "图1.22 ROM 芯片",
+    "printedPage": 29,
+    "readerAnchor": "01.html#p39",
+    "sourceReference": "source_references/figure-1-22.png",
+    "finalImage": "final_images/figure-1-22.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-22.png",
+    "method": "矢量/结构图重绘",
+    "status": "输出文件已生成",
+    "dimensions": [
+      2200,
+      1400
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-22.png"
+  },
+  {
+    "figure": "1.23",
+    "caption": "图1.23 计算机的启动过程",
+    "printedPage": 29,
+    "readerAnchor": "01.html#p39",
+    "sourceReference": "source_references/figure-1-23.png",
+    "finalImage": "final_images/figure-1-23.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-23.png",
+    "method": "矢量/结构图重绘",
+    "status": "输出文件已生成",
+    "dimensions": [
+      1800,
+      1900
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-23.png"
+  },
+  {
+    "figure": "1.24",
+    "caption": "图1.24 固态硬盘",
+    "printedPage": 30,
+    "readerAnchor": "01.html#p40",
+    "sourceReference": "source_references/figure-1-24.png",
+    "finalImage": "final_images/figure-1-24.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-24.png",
+    "method": "产品图示意着色",
+    "status": "输出文件已生成",
+    "dimensions": [
+      3200,
+      1074
+    ],
+    "notes": "按Samsung 970 EVO Plus 1TB外观作保守着色；不是原始彩色底片的色值恢复。",
+    "installed": "chapter1-final-20261209/figure-1-24.png"
+  },
+  {
+    "figure": "1.25",
+    "caption": "图1.25 总线和点到点连接",
+    "printedPage": 31,
+    "readerAnchor": "01.html#p41",
+    "sourceReference": "source_references/figure-1-25.png",
+    "finalImage": "final_images/figure-1-25.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-25.png",
+    "method": "矢量/结构图重绘",
+    "status": "输出文件已生成",
+    "dimensions": [
+      3600,
+      1040
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-25.png"
+  },
+  {
+    "figure": "1.26",
+    "caption": "图1.26 串行总线工作方式",
+    "printedPage": 31,
+    "readerAnchor": "01.html#p41",
+    "sourceReference": "source_references/figure-1-26.png",
+    "finalImage": "final_images/figure-1-26.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-26.png",
+    "method": "矢量/结构图重绘",
+    "status": "输出文件已生成",
+    "dimensions": [
+      2600,
+      1500
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-26.png"
+  },
+  {
+    "figure": "1.27",
+    "caption": "图1.27 并行总线工作方式",
+    "printedPage": 31,
+    "readerAnchor": "01.html#p41",
+    "sourceReference": "source_references/figure-1-27.png",
+    "finalImage": "final_images/figure-1-27.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-27.png",
+    "method": "矢量/结构图重绘",
+    "status": "输出文件已生成",
+    "dimensions": [
+      2600,
+      1500
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-27.png"
+  },
+  {
+    "figure": "1.28",
+    "caption": "图1.28 激光打印机",
+    "printedPage": 34,
+    "readerAnchor": "01.html#p44",
+    "sourceReference": "source_references/figure-1-28.png",
+    "finalImage": "final_images/figure-1-28.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-28.png",
+    "method": "原图增强",
+    "status": "输出文件已生成",
+    "dimensions": [
+      2400,
+      2102
+    ],
+    "notes": "教材未注明打印机型号；只增强原图，不擅自标注具体型号。",
+    "installed": "chapter1-final-20261209/figure-1-28.png"
+  },
+  {
+    "figure": "1.29",
+    "caption": "图1.29 操作系统与用户、应用系统及裸机的关系",
+    "printedPage": 36,
+    "readerAnchor": "01.html#p46",
+    "sourceReference": "source_references/figure-1-29.png",
+    "finalImage": "final_images/figure-1-29.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-29.png",
+    "method": "矢量/结构图重绘",
+    "status": "输出文件已生成",
+    "dimensions": [
+      2000,
+      1350
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-29.png"
+  },
+  {
+    "figure": "1.30",
+    "caption": "图1.30 文件名的组成",
+    "printedPage": 39,
+    "readerAnchor": "01.html#p49",
+    "sourceReference": "source_references/figure-1-30.png",
+    "finalImage": "final_images/figure-1-30.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-30.png",
+    "method": "矢量/结构图重绘",
+    "status": "输出文件已生成",
+    "dimensions": [
+      2200,
+      760
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-30.png"
+  },
+  {
+    "figure": "1.31",
+    "caption": "图1.31 Word 快捷方式",
+    "printedPage": 40,
+    "readerAnchor": "01.html#p50",
+    "sourceReference": "source_references/figure-1-31.png",
+    "finalImage": "final_images/figure-1-31.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-31.png",
+    "method": "矢量/结构图重绘",
+    "status": "输出文件已生成",
+    "dimensions": [
+      1400,
+      1600
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-31.png"
+  },
+  {
+    "figure": "1.32",
+    "caption": "图1.32 多道程序系统中 3 个程序交替执行",
+    "printedPage": 41,
+    "readerAnchor": "01.html#p51",
+    "sourceReference": "source_references/figure-1-32.png",
+    "finalImage": "final_images/figure-1-32.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-32.png",
+    "method": "矢量/结构图重绘",
+    "status": "输出文件已生成",
+    "dimensions": [
+      3000,
+      1450
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-32.png"
+  },
+  {
+    "figure": "1.33",
+    "caption": "图1.33 任务管理器中的进程",
+    "printedPage": 41,
+    "readerAnchor": "01.html#p51",
+    "sourceReference": "source_references/figure-1-33.png",
+    "finalImage": "final_images/figure-1-33.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-33.png",
+    "method": "软件界面截图颜色恢复/增强",
+    "status": "输出文件已生成",
+    "dimensions": [
+      2400,
+      1930
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-33.png"
+  },
+  {
+    "figure": "1.34",
+    "caption": "图1.34 程序与进程的关系",
+    "printedPage": 42,
+    "readerAnchor": "01.html#p52",
+    "sourceReference": "source_references/figure-1-34.png",
+    "finalImage": "final_images/figure-1-34.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-34.png",
+    "method": "矢量/结构图重绘",
+    "status": "输出文件已生成",
+    "dimensions": [
+      2400,
+      1150
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-34.png"
+  },
+  {
+    "figure": "1.35",
+    "caption": "图1.35 查看当前进程的 PID、名称、状态与 CPU 占用率",
+    "printedPage": 42,
+    "readerAnchor": "01.html#p52",
+    "sourceReference": "source_references/figure-1-35.png",
+    "finalImage": "final_images/figure-1-35.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-35.png",
+    "method": "软件界面截图颜色恢复/增强",
+    "status": "输出文件已生成",
+    "dimensions": [
+      2400,
+      640
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-35.png"
+  },
+  {
+    "figure": "1.36",
+    "caption": "图1.36 树形目录结构",
+    "printedPage": 43,
+    "readerAnchor": "01.html#p53",
+    "sourceReference": "source_references/figure-1-36.png",
+    "finalImage": "final_images/figure-1-36.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-36.png",
+    "method": "矢量/结构图重绘",
+    "status": "输出文件已生成",
+    "dimensions": [
+      2800,
+      1450
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-36.png"
+  },
+  {
+    "figure": "1.37",
+    "caption": "图1.37 主分区与逻辑驱动器",
+    "printedPage": 45,
+    "readerAnchor": "01.html#p55",
+    "sourceReference": "source_references/figure-1-37.png",
+    "finalImage": "final_images/figure-1-37.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-37.png",
+    "method": "矢量/结构图重绘",
+    "status": "输出文件已生成",
+    "dimensions": [
+      1900,
+      1450
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-37.png"
+  },
+  {
+    "figure": "1.38",
+    "caption": "图1.38 磁盘管理",
+    "printedPage": 45,
+    "readerAnchor": "01.html#p55",
+    "sourceReference": "source_references/figure-1-38.png",
+    "finalImage": "final_images/figure-1-38.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-38.png",
+    "method": "软件界面截图颜色恢复/增强",
+    "status": "输出文件已生成",
+    "dimensions": [
+      2400,
+      1240
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-38.png"
+  },
+  {
+    "figure": "1.39",
+    "caption": "图1.39 创建磁盘分区",
+    "printedPage": 46,
+    "readerAnchor": "01.html#p56",
+    "sourceReference": "source_references/figure-1-39.png",
+    "finalImage": "final_images/figure-1-39.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-39.png",
+    "method": "软件界面截图颜色恢复/增强",
+    "status": "输出文件已生成",
+    "dimensions": [
+      2400,
+      951
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-39.png"
+  },
+  {
+    "figure": "1.40",
+    "caption": "图1.40 格式化磁盘",
+    "printedPage": 46,
+    "readerAnchor": "01.html#p56",
+    "sourceReference": "source_references/figure-1-40.png",
+    "finalImage": "final_images/figure-1-40.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-40.png",
+    "method": "软件界面截图颜色恢复/增强",
+    "status": "输出文件已生成",
+    "dimensions": [
+      1528,
+      2400
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-40.png"
+  },
+  {
+    "figure": "1.41",
+    "caption": "图1.41 控制面板",
+    "printedPage": 47,
+    "readerAnchor": "01.html#p57",
+    "sourceReference": "source_references/figure-1-41.png",
+    "finalImage": "final_images/figure-1-41.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-41.png",
+    "method": "软件界面截图颜色恢复/增强",
+    "status": "输出文件已生成",
+    "dimensions": [
+      2400,
+      1354
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-41.png"
+  },
+  {
+    "figure": "1.42",
+    "caption": "图1.42 控制面板中的「程序」",
+    "printedPage": 48,
+    "readerAnchor": "01.html#p58",
+    "sourceReference": "source_references/figure-1-42.png",
+    "finalImage": "final_images/figure-1-42.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-42.png",
+    "method": "软件界面截图颜色恢复/增强",
+    "status": "输出文件已生成",
+    "dimensions": [
+      2400,
+      1113
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-42.png"
+  },
+  {
+    "figure": "1.43",
+    "caption": "图1.43 设备管理器",
+    "printedPage": 48,
+    "readerAnchor": "01.html#p58",
+    "sourceReference": "source_references/figure-1-43.png",
+    "finalImage": "final_images/figure-1-43.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-43.png",
+    "method": "软件界面截图颜色恢复/增强",
+    "status": "输出文件已生成",
+    "dimensions": [
+      1292,
+      2400
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-43.png"
+  },
+  {
+    "figure": "1.44",
+    "caption": "图1.44 剪贴板的使用",
+    "printedPage": 49,
+    "readerAnchor": "01.html#p59",
+    "sourceReference": "source_references/figure-1-44.png",
+    "finalImage": "final_images/figure-1-44.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-44.png",
+    "method": "矢量/结构图重绘",
+    "status": "输出文件已生成",
+    "dimensions": [
+      3200,
+      1200
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-44.png"
+  },
+  {
+    "figure": "1.45",
+    "caption": "图1.45 任务管理器",
+    "printedPage": 49,
+    "readerAnchor": "01.html#p59",
+    "sourceReference": "source_references/figure-1-45.png",
+    "finalImage": "final_images/figure-1-45.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-45.png",
+    "method": "软件界面截图颜色恢复/增强",
+    "status": "输出文件已生成",
+    "dimensions": [
+      2400,
+      2100
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-45.png"
+  },
+  {
+    "figure": "1.46",
+    "caption": "图1.46 智能手机的个人云",
+    "printedPage": 50,
+    "readerAnchor": "01.html#p60",
+    "sourceReference": "source_references/figure-1-46.png",
+    "finalImage": "final_images/figure-1-46.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-46.png",
+    "method": "矢量/结构图重绘",
+    "status": "输出文件已生成",
+    "dimensions": [
+      3000,
+      1250
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-46.png"
+  },
+  {
+    "figure": "1.47",
+    "caption": "图1.47 网盘与云存储",
+    "printedPage": 51,
+    "readerAnchor": "01.html#p61",
+    "sourceReference": "source_references/figure-1-47.png",
+    "finalImage": "final_images/figure-1-47.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-47.png",
+    "method": "软件界面截图颜色恢复/增强",
+    "status": "输出文件已生成",
+    "dimensions": [
+      2400,
+      1201
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-47.png"
+  },
+  {
+    "figure": "1.48",
+    "caption": "图1.48 申请云服务器",
+    "printedPage": 52,
+    "readerAnchor": "01.html#p62",
+    "sourceReference": "source_references/figure-1-48.png",
+    "finalImage": "final_images/figure-1-48.png",
+    "replacementPath": "gong8-lecture/book-text/chapter1-original-hd/figure-1-48.png",
+    "method": "软件界面截图颜色恢复/增强",
+    "status": "输出文件已生成",
+    "dimensions": [
+      2400,
+      1771
+    ],
+    "notes": "",
+    "installed": "chapter1-final-20261209/figure-1-48.png"
+  }
+]

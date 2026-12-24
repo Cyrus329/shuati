@@ -17,7 +17,8 @@
     return {added,corrected};
   }
   function category(events){const last=events.at(-1);return !last?'未完成':last.result==='会了'?'已会':last.result==='不会'?'未掌握':'不确定';}
-  function choiceKey(q){
+  function choiceKey(q){if(q.e27Key||q.q15Key)return q.e27Key||q.q15Key;if(q.e27Directory&&q.autoGradeDisabled)return '';
+    if(q.mayR29GradeHold)return '';
     if(q.contentRestored&&(q.autoGradeDisabled||q.sourceGradingDispute))return ''; 
     const checked=typeof window!=='undefined'&&window.IndividualAudit?.choices(q);if(checked)return checked.join('');
     if(q.autoGradeDisabled||q.sourceGradingDispute)return '';

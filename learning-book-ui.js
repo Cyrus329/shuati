@@ -1,5 +1,6 @@
 'use strict';
 (()=>{const C=window.LearningBookCore,K=window.KnowledgeCore,$=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let api,subject='计算机',search='',mode='all',selected='',recordMode='',preparedDate='',loading=false,prepareError='',draftNotes={},sectionCode='',rememberedSection='';
+let pointMode=false,pointSection='1.k01';
 let groupSource=null,groupCache=new Map();
 const today=()=>window.StudyCore.dayKey(),groups=(subjectFilter='')=>{const source=api.questions();if(source!==groupSource){groupSource=source;groupCache=new Map();}if(!groupCache.has(subjectFilter)){const rows=subjectFilter&&groupCache.has('')?groupCache.get('').filter(g=>g.subject===subjectFilter):C.groups(subjectFilter?source.filter(q=>q.subject===subjectFilter):source);groupCache.set(subjectFilter,rows);}return groupCache.get(subjectFilter);},dateLabel=()=>new Date().toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'}),short=(s,n=60)=>String(s||'').replace(/\s+/g,' ').slice(0,n);
 function status(g){return g.pending?'需巩固':g.practiced?'已练过':'先读方法';}
@@ -30,7 +31,20 @@ function renderBook(){
    host.querySelector('.learn-book-toolbar').append(toggle);
  }
  host.querySelector('[data-light-extras]').onclick=async e=>{e.currentTarget.disabled=true;try{await window.FeatureLoader.ensure('maps');extrasOpen=true;renderBook();}catch(error){api.navigate('notebook');}};
- window.BookDirectory.mount(host,questions,id=>api.openQuestion(id),subject,(code,source)=>{rememberedSection=code;window.StudyUI.startSection(subject,code,source);},rememberedSection|| (subject==='计算机'?'2.1':''),code=>window.StudyUI.sectionProgress(subject,code));
+ const byPoint=subject==='计算机'&&pointMode;
+ if(subject==='计算机'){
+   const modes=document.createElement('div');
+   modes.className='learn-subjects';
+   for(const [i,label] of ['按教材章节刷题','按98知识点刷题'].entries()){
+     const b=document.createElement('button');
+     b.type='button';b.textContent=label;b.dataset.computerMode=String(i);
+     b.setAttribute('aria-pressed',String(byPoint===!!i));
+     b.onclick=()=>{pointMode=!!i;renderBook();};
+     modes.append(b);
+   }
+   host.querySelector('.learn-book-toolbar').append(modes);
+ }
+ window.BookDirectory.mount(host,questions,id=>api.openQuestion(id),subject,(code,source)=>{if(byPoint)pointSection=code;else rememberedSection=code;window.StudyUI.startSection(subject,code,source);},byPoint?pointSection:rememberedSection|| (subject==='计算机'?'2.1':''),code=>window.StudyUI.sectionProgress(subject,code),byPoint);
 }
 function renderFullDashboard(){const shouldPrepare=preparedDate!==today()&&!loading;if(shouldPrepare){preparedDate=today();loading=true;}const host=$('learningHomeView'),qs=api.questions(),plan=api.getPlan(),day=window.DailyNewUI.currentPlan(plan).days?.[today()],tasks=C.tasks(day,qs),stats=window.StudyCore.today(qs),session=api.getSession(),active=C.activeSession(session,today()),focus=groups().filter(g=>g.pending).sort((a,b)=>b.priority-a.priority).slice(0,3),done=tasks.reduce((n,t)=>n+t.done,0),total=tasks.reduce((n,t)=>n+t.total,0);
 host.innerHTML=`<div class="learn-section-title"><h2>今天练什么</h2><span>${esc(dateLabel())}</span></div>

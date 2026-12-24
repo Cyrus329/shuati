@@ -330,29 +330,368 @@
     if(!point)return '';
     const template=document.createElement('template');
     template.innerHTML=point.bodyHtml;
-    const original=template.content.querySelector('.ml-example');
-    const exercise=practice.get(n);
-    if(!original&&!exercise)return '';
-    if(original){
-      original.querySelector('h5')?.remove();
-      for(const button of original.querySelectorAll('[data-cloze]')){
-        const answer=button.querySelector('.ml-answer');
-        if(answer)button.replaceWith(...answer.childNodes);
-      }
+    const original=template.content.querySelector('.ml-example:not(.r03-group):not(.r03-example)');
+    if(!original)return '';
+    original.querySelector('h5')?.remove();
+    for(const button of original.querySelectorAll('[data-cloze]')){
+      const answer=button.querySelector('.ml-answer');
+      if(answer)button.replaceWith(...answer.childNodes);
     }
-    const content=original?original.outerHTML:
-      '<p><strong>自编例题</strong></p><p>'+decodePractice(exercise[0])+'</p><details><summary>看解法</summary><p>'+decodePractice(exercise[1])+'</p></details>';
-    return '<div class="math-practice-example"><h5>'+h(point.title)+'</h5>'+content+'</div>';
+    return '<div class="math-practice-example"><h5>'+h(point.title)+'</h5>'+original.outerHTML+'</div>';
   }
   const combinedPractice = new Map([
     [10,[10,11]], [14,[14,13,15]], [16,[16,17,28]], [21,[21,22]], [25,[25,26]],
     [30,[30,32]], [31,[31,35]], [33,[33,34]]
   ]);
-  function supplement(n){
-    const content=(combinedPractice.get(n)||[n]).map(practiceExample).join('');
-    return content?'<details class="lecture-supplement ml-root" data-supplement-for="'+n+'"><summary>对应例题</summary>'+content+'</details>':'';
+  const r03Pages = {"10": [["M01-01-01", "函数概念与定义域"], ["M01-01-02", "函数值"]], "12": [["M01-01-03", "奇偶性"]], "16": [["M01-01-08", "反函数"], ["M01-01-07", "复合函数"]], "19": [["M01-02-01", "极限概念与性质"]], "20": [["M01-02-02", "极限四则运算"]], "25": [["M01-02-08", "求极限方法选择"], ["M01-02-07", "极限存在准则"]], "24": [["M01-02-06", "两个重要极限"]], "21": [["M01-02-03", "无穷小与无穷大"], ["M01-02-04", "无穷小比较"]], "23": [["M01-02-05", "常用等价无穷小"]], "30": [["M01-03-01", "连续的定义与判定"]], "31": [["M01-03-02", "间断点分类"]], "33": [["M01-03-05", "介值定理与零点存在定理"]]};
+  const r03Points = new Map(window.MathLecture2027Data.chapters[0].sections.flatMap(s=>s.points).map(p=>[p.id,p]));
+  function exampleRecordKey(group,kind,source){
+    if(group.startsWith('r23:')){
+      const id=source.trim().split(' · ').at(-1);
+      const prior=formerKeys.get(id);
+      return prior?'example:'+prior.group+':'+kind+':'+prior.source:'example:r23:'+kind+':'+id;
+    }
+    return 'example:'+group+':'+kind+':'+source;
   }
-  const decodePractice=text=>h(text).replaceAll('&amp;lt;','&lt;').replaceAll('&amp;gt;','&gt;');
+  function exampleProgress(group,sources,records){
+    const mastered=sources.filter(source=>records[exampleRecordKey(group,'mastered',source)]?.read).length;
+    return {mastered,total:sources.length,complete:mastered===sources.length,text:(mastered===sources.length?'✓ 全部掌握 ':'已掌握 ')+mastered+' / '+sources.length};
+  }
+  function exampleProgressMarkup(group,sources,records){
+    const progress=exampleProgress(group,sources,records);
+    return '<span class="example-group-progress" data-example-progress data-total="'+progress.total+'" data-mastered="'+progress.mastered+'" data-complete="'+progress.complete+'" aria-live="polite">'+progress.text+'</span>';
+  }
+  function refreshLessonProgress(){
+    const host=document.getElementById('mathM115View');
+    for(const row of host.querySelectorAll('[data-math-action="lesson"]')){
+      const section=document.getElementById('math-lesson-'+row.dataset.value.replace('/','-'));
+      let total=0,mastered=0;
+      for(const badge of section?.querySelectorAll('[data-example-progress]')||[]){
+        total+=Number(badge.dataset.total);
+        mastered+=Number(badge.dataset.mastered);
+      }
+      const progress=row.querySelector('[data-lesson-example-progress]');
+      progress.textContent=total?'例题 '+total+' / '+mastered+' · '+(mastered===total?'全部掌握':'剩 '+(total-mastered)+' 道'):'';
+      progress.title=total?'例题总数 / 已掌握数':'';
+    }
+  }
+  function openExamples(trigger, allExamples, title) {
+    if (!allExamples.length) return;
+    let examples=allExamples;
+    const dialog=document.createElement('dialog');
+    dialog.className='m115-example-dialog'+(trigger.dataset.exampleR23?' math-r23':'');
+    dialog.setAttribute('aria-label',title);
+    dialog.innerHTML='<header><div><p class="example-topic"></p><p class="example-source"></p></div><button type="button" data-linked-question hidden>查看题库同题</button><button type="button" data-example-unmastered aria-pressed="false">只看未掌握</button><button type="button" data-example-overview aria-expanded="false">例题总览</button><button type="button" data-close>返回正文</button></header><article></article><footer><button type="button" class="btn neutral" data-example-mark="read">标记看完</button><button type="button" class="btn neutral" data-example-mark="mastered">标记掌握</button><button type="button" data-prev>上一题</button><label>选择例题 <select></select></label><button type="button" data-next>下一题</button></footer>';
+    const article=dialog.querySelector('article');
+    const select=dialog.querySelector('select');
+    const previous=dialog.querySelector('[data-prev]');
+    const next=dialog.querySelector('[data-next]');
+    let index=0;
+    dialog.querySelector('.example-topic').textContent=title;
+    const filterButton=dialog.querySelector('[data-example-unmastered]');
+    const marks=[...dialog.querySelectorAll('[data-example-mark]')];
+    const group=trigger.dataset.exampleGroup;
+    const recordKey=(item,kind)=>exampleRecordKey(group,kind,item.source);
+    function refreshGroupProgress(){
+      const badge=trigger.parentElement?.querySelector('[data-example-progress]');
+      if(!badge)return;
+      const progress=exampleProgress(group,allExamples.map(item=>item.source),merge(api.get()).records);
+      badge.textContent=progress.text;
+      badge.dataset.complete=String(progress.complete);
+      badge.dataset.mastered=String(progress.mastered);
+      refreshLessonProgress();
+    }
+    const overview=dialog.querySelector('[data-example-overview]');
+    let saving=false;
+    function status(item, records){
+      if(records[recordKey(item,'mastered')]?.read)return ['mastered','已掌握'];
+      if(records[recordKey(item,'read')]?.read)return ['read','已看完'];
+      return ['new','未看'];
+    }
+    function refreshQueue(){
+      const current=examples[index];
+      const records=merge(api.get()).records;
+      examples=filterButton.getAttribute('aria-pressed')==='true'
+        ?allExamples.filter(item=>status(item,records)[0]!=='mastered'):allExamples;
+      const retained=examples.indexOf(current);
+      show(retained>=0?retained:Math.min(index,Math.max(0,examples.length-1)));
+    }
+    filterButton.onclick=()=>{
+      if(saving)return;
+      const filtered=filterButton.getAttribute('aria-pressed')!=='true';
+      filterButton.setAttribute('aria-pressed',String(filtered));
+      filterButton.textContent=filtered?'显示全部例题':'只看未掌握';
+      refreshQueue();
+    };
+    function refreshMarks(){
+      const records=merge(api.get()).records;
+      for(const button of marks){
+        const kind=button.dataset.exampleMark;
+        const state=status(examples[index],records)[0];
+        const marked=kind==='mastered'?state==='mastered':state!=='new';
+        button.setAttribute('aria-pressed',String(marked));
+        button.textContent=(marked?'已':'标记')+(kind==='read'?'看完':'掌握');
+        button.classList.toggle('primary',marked);
+        button.classList.toggle('neutral',!marked);
+        button.dataset.state=marked?kind:'new';
+        button.disabled=saving||(kind==='read'&&state==='mastered');
+      }
+      select.replaceChildren(...examples.map((item,i)=>new Option((i+1)+' / '+examples.length+' · '+status(item,records)[1]+' · '+item.source,i)));
+      select.value=String(index);
+    }
+    for(const button of marks)button.onclick=async()=>{
+      if(saving)return;
+      const before=merge(api.get());
+      const latest=merge(before);
+      const key=recordKey(examples[index],button.dataset.exampleMark);
+      const read=!latest.records[key]?.read;
+      const at=new Date().toISOString();
+      latest.records[key]={read,at};
+      if(read&&button.dataset.exampleMark==='mastered'){
+        latest.records[recordKey(examples[index],'read')]={read:true,at};
+      }
+      saving=true;
+      marks.forEach(item=>item.disabled=true);
+      try{
+        if(await api.save(latest)===false)throw new Error('保存失败');
+        refreshGroupProgress();
+        button.removeAttribute('title');
+      }catch{
+        await api.save(before);
+        button.title='保存失败，请重试';
+      }finally{
+        saving=false;
+        if(filterButton.getAttribute('aria-pressed')==='true')refreshQueue();
+        else refreshMarks();
+      }
+    };
+    overview.onclick=()=>{
+      if(overview.getAttribute('aria-expanded')==='true'){show(index);return;}
+      const records=merge(api.get()).records;
+      const list=document.createElement('ol');
+      list.className='example-overview-list';
+      examples.forEach((item,i)=>{
+        const [state,label]=status(item,records);
+        const row=document.createElement('li');
+        const link=document.createElement('button');
+        link.type='button';
+        link.dataset.state=state;
+        if(i===index)link.setAttribute('aria-current','true');
+        link.textContent=label+' · '+item.source;
+        link.onclick=()=>{show(i);overview.focus();};
+        row.append(link);
+        list.append(row);
+      });
+      overview.setAttribute('aria-expanded','true');
+      overview.textContent='返回当前例题';
+      dialog.querySelector('footer').classList.add('example-overview-open');
+      article.replaceChildren(list);
+      article.scrollTop=0;
+    };
+    // Measure the rendered math, preserving the same note column across a solution.
+    function fitWorkedSteps(){
+      if(!dialog.open)return;
+      const rows=Array.from(article.querySelectorAll('.worked-row'));
+      if(!rows.length)return;
+      const width=rows[0].clientWidth;
+      if(!width)return;
+      const share=width<480 ? .67 : .60;
+      for(const r of rows){
+        r.style.gridTemplateColumns='minmax(0,'+(share*100)+'%) minmax(0,1fr)';
+        r.firstElementChild.style.gridColumn='';
+        r.firstElementChild.style.fontSize='';
+        r.lastElementChild.style.gridColumn='';
+        r.lastElementChild.style.textAlign='';
+      }
+      const sizes=rows.map(r=>r.firstElementChild.scrollWidth);
+      rows.forEach((r,i)=>{
+        if(sizes[i]<=share*width+1)return;
+        const formula=r.firstElementChild,note=r.lastElementChild;
+        if(sizes[i]<share*width*1.10){
+          formula.style.fontSize='90%';
+          return;
+        }
+        formula.style.gridColumn='1 / -1';
+        note.style.gridColumn='1 / -1';
+        note.style.textAlign='right';
+        if(sizes[i]>width)formula.style.fontSize='90%';
+      });
+    }
+    const stepSizeObserver=new ResizeObserver(fitWorkedSteps);
+    stepSizeObserver.observe(article);
+    dialog.addEventListener('close',()=>stepSizeObserver.disconnect(),{once:true});
+    function show(i){
+      overview.setAttribute('aria-expanded','false');
+      overview.textContent='例题总览';
+      dialog.querySelector('footer').classList.remove('example-overview-open');
+      index=i;
+      const item=examples[i];
+      const linkedButton=dialog.querySelector('[data-linked-question]');
+      const linkedId=item&&api.linkedQuestion?.(item.source.split(' · ').at(-1).trim());
+      linkedButton.hidden=!linkedId;
+      linkedButton.onclick=linkedId?()=>api.openQuestion(linkedId):null;
+      overview.disabled=!item;
+      select.disabled=!item;
+      if(!item){
+        marks.forEach(button=>button.disabled=true);
+        previous.disabled=next.disabled=true;
+        select.replaceChildren();
+        dialog.querySelector('.example-source').textContent='';
+        article.textContent='本组例题已全部掌握。';
+        return;
+      }
+      previous.disabled=i===0;
+      next.disabled=i===examples.length-1;
+      dialog.querySelector('.example-source').textContent=item.source;
+      article.replaceChildren(item.content.cloneNode(true));
+      // Break prose steps only on the displayed copy. Keep MathML and figures intact.
+      for (const line of article.querySelectorAll('.example-solution, .example-solution p')) {
+        if (line.closest('figure,table,svg,math,pre')) continue;
+        for (const node of Array.from(line.childNodes)) {
+          if (node.nodeType !== Node.TEXT_NODE) continue;
+          const parts = node.data.split(/(?<=[。；;])(?![”’）】])|(?<=，)(?=(?:所以|因此|从而|故定义域|取交集|取并集|反正切定义域|对数要求|分母要求|根式要求))/u);
+          const next = node.nextSibling;
+          if (/[。；;]\s*$/u.test(node.data) && next?.matches?.('math[display="inline"],span,em,b')) parts.push('');
+          if (parts.length < 2) continue;
+          const fragment = document.createDocumentFragment();
+          parts.forEach((part, index) => {
+            if (index && (part.trim() || next?.matches?.('math[display="inline"],span,em,b'))) {
+              const br = document.createElement('br');
+              br.className = 'example-step-break';
+              fragment.append(br);
+            }
+            fragment.append(part);
+          });
+          node.replaceWith(fragment);
+        }
+      }
+
+      fitWorkedSteps();
+      if(item.typeset)window.FeatureLoader.ensure('mathRender').then(async()=>{
+        await window.MathJax?.startup?.promise;
+        if(dialog.open&&examples[index]===item)await window.MathJax?.typesetPromise?.([article]);
+      }).catch(console.error);
+      article.scrollTop=0;
+      refreshMarks();
+    }
+    select.onchange=()=>show(Number(select.value));
+    previous.onclick=()=>show(index-1);
+    next.onclick=()=>show(index+1);
+    dialog.querySelector('[data-close]').onclick=()=>dialog.close();
+    dialog.addEventListener('close',()=>{dialog.remove();trigger.focus({preventScroll:true});},{once:true});
+    document.body.append(dialog);
+    show(0);
+    dialog.showModal();
+  }
+  const r23=window.MathChapterOneR23;
+  function formulaBody(html){
+    const template=document.createElement('template');
+    template.innerHTML=html;
+    const explanatory=/^(?:易错(?:判断|点|提醒|辨析)|常见误区|反例|例[：:]|教材勘误|原教材印刷|先求.+再写|证明题方法归纳|使用原则|构造辅助函数|差商变形（本节例题归纳）)/;
+    for(const node of template.content.querySelectorAll('p,li')){
+      const text=node.textContent.trim();
+      if(explanatory.test(text)||/^(?:先判断未定式|证明不等式[：:]|根的个数[：:]|在闭区间连续、开区间可导条件下可由罗尔定理证明)/.test(text)){
+        node.remove();
+        continue;
+      }
+      const notes=/（(?:原教材|讲义)第[^）]*）|（(?:本节|本题)?例题(?:补充|归纳)）|采用蓝色森林讲义的凹凸术语。/g;
+      const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
+      while(walker.nextNode()){
+        const leaf=walker.currentNode;
+        if(!leaf.parentElement.closest('math'))leaf.data=leaf.data.replace(notes,'');
+      }
+    }
+    return template.innerHTML;
+  }
+  const c2=r23.chapterTwoR33;
+  const c2Source=r=>[r.source,r.loc,r.id].join(' · ');
+  const chapterTwoStudySections=sections.find(section=>section.id==='C02').lessons.map(lesson=>({...lesson,blocks:[]}));
+  for(const [index,[id,point]] of Object.entries(c2.knowledge).entries()){
+    const sectionIndex=id.startsWith('2.1.')?0:id==='2.2.4'?1:id.startsWith('2.2.')?2:3;
+    chapterTwoStudySections[sectionIndex].blocks.push({
+      n:-3300-index,
+      title:point.title.replaceAll('$x_0$','x₀'),
+      r33Topic:id,
+      rows:[{html:'<div class="r33-knowledge math-r23">'+formulaBody(point.bodyHtml)+'</div>'}]
+    });
+  }
+  function c2Examples(id,records){
+    const examples=c2.records.filter(r=>r.topic===id);
+    return '<section class="math-example-footer"><button type="button" class="btn neutral" data-example-c2="'+id+'" data-example-group="C2:'+id+'">查看 '+examples.length+' 道对应例题 ↗</button>'+exampleProgressMarkup('C2:'+id,examples.map(c2Source),records)+'</section>';
+  }
+  const r23Pages={10:['1.1.1','1.1.2','1.1.3','1.2.1'],12:['1.4.1','1.4.2'],16:['1.2.2','1.2.3','1.3.1'],19:['2.1.1','2.1.2','2.2.10'],20:['2.2.1','2.2.2'],21:['2.2.6','2.2.7'],23:['2.2.8'],24:['2.2.3','2.2.4'],25:['2.2.5','2.2.9'],27:['1.5.1'],30:['3.1.1'],31:['3.1.2'],33:['3.2.1']};
+  const formerKeys=new Map();
+  for(const group of new Set(Object.values(r03Pages).flat().map(([id])=>id))){
+    const t=document.createElement('template');
+    t.innerHTML=r03Points.get(group).bodyHtml;
+    for(const entry of t.content.querySelectorAll('.r03-example > summary')){
+      const source=entry.textContent;
+      formerKeys.set(source.trim().split(' · ').at(-1),{group,source});
+    }
+  }
+  const r23Source=r=>formerKeys.get(r.id)?.source||[r.source,r.loc,r.id].join(' · ');
+  const lingyunChapterOne=window.LINGYUN_PAPERS.find(p=>p.id==='math1').entries;
+  const r23Records=id=>[
+    ...r23.records.filter(r=>r.topic===id),
+    ...lingyunChapterOne.filter(q=>q.exampleTopic===id&&q.workedAnalysis).map(q=>({
+      id:'LINGYUN-M1-'+q.n,source:'凌云卷例题',loc:'数学第一章第 '+q.n+' 题',lingyun:q
+    }))
+  ];
+  function lingyunContent(q,paperId){
+    const content=document.createElement('div');
+    content.className='example-text ml-root';
+    content.innerHTML='<p>'+h(q.stem)+'</p>'+Object.entries(q.options||{}).map(([letter,option])=>'<p>'+letter+'. '+h(option)+'</p>').join('')+
+      '<section class="example-solution"><strong>完整解题步骤</strong>'+(q.workedAnalysis||q.analysis).split('\n').map(step=>'<p>'+h(step)+'</p>').join('')+
+      (paperId==='math1' && r23.chapterOneWorkedNotes?.[q.n] ? r23.chapterOneWorkedNotes[q.n] : q.workedDerivation?'<div class="r23-display-scroll">'+h(q.workedDerivation)+'</div>':'')+
+      (q.workedFigure?'<figure><img style="width:100%;max-width:750px" src="'+h(q.workedFigure)+'" alt="定义域的三个条件及其交集"></figure>':'')+
+      '<p><strong>答案</strong> '+h(q.answer)+'</p><p><a href="lingyun/index.html#'+paperId+'/'+q.n+'">查看凌云原卷 ↗</a></p></section>';
+    const textbookMethod=paperId==='math1'&&r23.lingyunChapterOneTextbookMethods?.[q.n];
+    // 保留一份完整解答，不重复追加同题教材方法。
+    return content;
+  }
+  function chapterOneFormulaBody(id,html){
+    const body=formulaBody(html);
+    if(id!=='1.1.1')return body;
+    const template=document.createElement('template');
+    template.innerHTML=body;
+    for(const annotation of template.content.querySelectorAll('annotation')){
+      const rule=annotation.textContent;
+      const paragraph=annotation.closest('p');
+      if(!paragraph)continue;
+      if(rule.includes('（同时限制）'))paragraph.textContent='有多个限制时，只保留同时满足所有条件的 x。';
+      if(rule.includes('（分段）'))paragraph.textContent='分段函数先在每段指定的范围内找出有定义的 x，再把各段的结果合在一起。';
+    }
+    return template.innerHTML;
+  }
+  function r03Examples(n,records){
+    return (r23Pages[n]||[]).map(id=>{
+      const point=r23.knowledge[id], examples=r23Records(id);
+      return '<section class="lecture-supplement ml-root math-knowledge-card"><h5>'+h(point.title)+'</h5>'+
+        '<div class="r33-knowledge math-r23">'+chapterOneFormulaBody(id,point.bodyHtml)+'</div>'+
+        '<section class="math-example-footer"><button type="button" class="btn neutral" data-example-r23="'+id+'" data-example-group="r23:'+id+'">查看 '+examples.length+' 道对应例题 ↗</button>'+
+        exampleProgressMarkup('r23:'+id,examples.map(r23Source),records)+'</section></section>';
+    }).join('');
+  }
+  const lingyunExamples={85:[1,'二元函数定义域'],86:[2,'二元函数连续性']};
+  const lingyunSource=n=>'凌云卷例题 · 数学第四章 · 第 '+n+' 题';
+  function lingyunCard(page,records){
+    const [n,title]=lingyunExamples[page]||[];
+    if(!n)return '';
+    return '<section class="lecture-supplement ml-root"><h5>'+h(title)+' · 凌云卷例题</h5>'+
+      '<button type="button" class="btn neutral" data-example-lingyun="'+n+'" data-example-group="lingyun-math4">查看 1 道对应例题 ↗</button>'+
+      exampleProgressMarkup('lingyun-math4',[lingyunSource(n)],records)+'</section>';
+  }
+  function supplement(n,records){
+    const content=(combinedPractice.get(n)||[n]).map(practiceExample).join('');
+    if(!content)return '';
+    const template=document.createElement('template');
+    template.innerHTML=content;
+    const sources=[...template.content.children].map(item=>item.querySelector('h5').textContent);
+    const count=sources.length;
+    if(count<2&&selected!=='C01')return '';
+    const group='page-'+n;
+    return '<section class="lecture-supplement ml-root"><button type="button" class="btn neutral" data-example-legacy data-example-group="page-'+h(n)+'">查看 '+count+' 道对应例题 ↗</button>'+exampleProgressMarkup(group,sources,records)+'<template>'+content+'</template></section>';
+  }
   function paper(lesson,numbers,weak,filter,showHeading,records){
     const out=[];
     for(const block of lesson.blocks){
@@ -366,7 +705,16 @@
         const unit=blank(r,numbers.get(r.id),weak(r.id));
         return r.left!==undefined?`<p class="cloze-paragraph">${h(r.left)}${unit}${h(r.right)}</p>`:`<div class="math-formula-gap"><span>${h(r.label||block.title)}</span>${unit}</div>`;
       }).join('');
-      out.push(`<div data-m115-page="${block.n}">${block.title===lesson.title?'':`<h5 class="math-point-title">${h(block.title)}</h5>`}${html}${!filter&&!references.includes(mode)?supplement(block.n):''}</div>`);
+      if(!filter&&mode==='C'&&selected==='C01'){
+        const knowledge=r03Examples(block.n,records);
+        if(knowledge)out.push(`<div data-m115-page="${block.n}">${knowledge}</div>`);
+        continue;
+      }
+      if(block.r33Topic){
+        out.push(`<section class="lecture-supplement ml-root math-knowledge-card" data-m115-page="${block.n}"><h5>${h(block.title)}</h5>${html}${c2Examples(block.r33Topic,records)}</section>`);
+        continue;
+      }
+      out.push(`<div data-m115-page="${block.n}">${block.title===lesson.title?'':`<h5 class="math-point-title">${h(block.title)}</h5>`}${html}${!filter&&!references.includes(mode)?((mode==='C'&&selected==='C01'?r03Examples(block.n,records)+(block.n===27?supplement(block.n,records):''):'')||supplement(block.n,records))+(mode==='C'&&selected==='C04'?lingyunCard(block.n,records):''):''}</div>`);
     }
     return out.length?`<section id="math-lesson-${lesson.id.replace('/','-')}">${showHeading?`<h4 class="cloze-case">${h(lesson.title)}</h4>`:''}${out.join('')}${!filter&&!references.includes(mode)?stamp(lesson.id,'本节',records):''}</section>`:'';
   }
@@ -376,13 +724,16 @@
     const section=sections.find(s=>s.id===selected)||sections.find(s=>s.id===state.selected);
     selected=section.id;
     if(!mode)mode=moduleOf(selected);
-    const lesson=section.lessons.find(l=>l.id===activeLesson)||section.lessons[0];
+    const lessonChoices=mode==='C'&&selected==='C02'&&!onlyWeak?chapterTwoStudySections:section.lessons;
+    const lesson=lessonChoices.find(l=>l.id===activeLesson)||lessonChoices[0];
     activeLesson=lesson.id;
     const pilot=new Map(rowList(sections.flatMap(s=>s.lessons)).filter(r=>r.pilotKey!==undefined).map(r=>[r.id,r.pilotKey]));
     const weak=id=>Boolean(state.weak[id]?.value??pilotFlags[pilot.get(id)]);
     const weakCount=lessons=>rowList(lessons).filter(r=>weak(r.id)).length;
     const related=mode==='weak'?sections.filter(s=>weakCount(s.lessons)):sections.filter(s=>moduleOf(s.id)===mode);
-    const all=mode==='weak'?[...related.flatMap(s=>s.lessons),...oldChapterOne.lessons.filter(l=>weakCount([l]))]:section.lessons;
+    const compactChapterTwo=mode==='C'&&selected==='C02'&&!onlyWeak;
+    const compactKnowledge=mode==='C'&&['C01','C02'].includes(selected)&&!onlyWeak;
+    const all=compactChapterTwo?chapterTwoStudySections:mode==='weak'?[...related.flatMap(s=>s.lessons),...oldChapterOne.lessons.filter(l=>weakCount([l]))]:section.lessons;
     const chapterOne=mode==='C'||mode==='S';
     const visible=mode==='weak'||whole||chapterOne?all:[lesson];
     const filter=mode==='weak'||onlyWeak;
@@ -394,13 +745,77 @@
     <nav class="computer-chapters" aria-label="数学学习模块">${modules.map(([id,label])=>button(label,'module',id,mode===id)).join('')}</nav>
     ${related.length>1&&mode!=='weak'?`<nav class="computer-chapters" aria-label="切换章节与专项">${related.map(s=>button((mode==='C'?'第 '+Number(s.id.slice(1))+' 章 · ':'专项 '+s.id.slice(1)+' · ')+s.title+(state.records[s.id]?.read?' ✓':''),'section',s.id,s.id===selected)).join('')}</nav>`:''}
     <div class="computer-layout"><aside class="computer-index"><p>${mode==='weak'?'错题小节':'本章目录'}</p>
-    ${all.filter(l=>!filter||weakCount([l])).map((l,i)=>`<button type="button" class="computer-section ${l===lesson?'selected':''}" data-math-action="lesson" data-value="${l.id}"><span>${String(i+1).padStart(2,'0')}</span><strong>${h(l.title)}</strong><small>${weakCount([l])?'不会 '+weakCount([l])+' 空':state.records[l.id]?.read?'✓ 已复习':''}</small></button>`).join('')}</aside>
+    ${all.filter(l=>!filter||weakCount([l])).map((l,i)=>`<button type="button" class="computer-section ${l===lesson?'selected':''}" data-math-action="lesson" data-value="${l.id}"><span>${String(i+1).padStart(2,'0')}</span><strong>${h(l.title)}</strong><small>${weakCount([l])?'不会 '+weakCount([l])+' 空':state.records[l.id]?.read?'✓ 已复习':''}</small><small data-lesson-example-progress style="grid-column:2/-1;text-align:start" aria-live="polite"></small></button>`).join('')}</aside>
     <article class="computer-paper ${chapterOne?'math-chapter-one':''}"><div class="computer-section-title">${!chapterOne&&mode!=='weak'&&!whole&&section.title!==lesson.title?`<span>${h(section.title)}</span>`:''}<h3>${h(mode==='weak'?'集中复习错题':chapterOne?(mode==='C'?'第'+Number(section.id.slice(1))+'章　':'专项 '+section.id.slice(1)+'　')+section.title:whole?section.title:lesson.title)}</h3></div>
     ${chapterOne?`<div class="computer-cloze-toolbar chapter-one-toolbar"><div>${button('显示全部答案','show')}${button('重新挖空','hide')}</div><span data-math-pilot-count aria-live="polite">已显示 ${rows.filter(r=>shown.has(r.id)).length} / ${rows.length} 处重点</span><div><label class="computer-weak-filter"><input type="checkbox" data-math-weak ${onlyWeak?'checked':''}>只看本章错题</label>${stamp(selected,mode==='C'?'本章':'本专题',state.records)}</div></div>`:references.includes(mode)?'':`<div class="computer-cloze-toolbar"><div><strong>当前 ${rows.length} 个空</strong><span>已看 ${rows.filter(r=>shown.has(r.id)).length} 个 · 不太会 ${rows.filter(r=>weak(r.id)).length} 个</span></div><div>${mode!=='weak'?`<label class="computer-weak-filter"><input type="checkbox" data-math-weak ${onlyWeak?'checked':''}>只看本章错题</label>`:''}${button('显示全部答案','show')}${button('全部遮住','hide')}${mode==='C'||mode==='S'?`${button(whole?'切换单节精练':'查看整章知识点','whole')}`:''}${mode==='C'||mode==='S'?`<button type="button" class="btn neutral math-review-toggle" data-math-action="stamp" aria-pressed="${!!read}"><span><strong>${read?'已复习完':'标记已复习完'}</strong></span></button>`:''}</div></div>`}
     ${mode==='evidence'?`<p><a href="${refs}#page=549" target="_blank" rel="noopener">查看疑问与原文证据 ↗</a></p>`:''}
-    <div class="computer-text computer-reading-flow">${!filter&&mode==='C'?chapterTable(selected):''}${visible.map(l=>paper(l,numbers,weak,filter,mode==='weak'||whole||chapterOne,state.records)).join('')||'<p class="computer-weak-empty">这里还没有标记错题。</p>'}</div>${chapterOne&&selected!=='C01'?`<label class="math-source-switch"><input type="checkbox" data-math-source ${showSource?'checked':''}> 查看主稿参考公式（待与教材核对）</label>`:''}</article></div>`;
+    <div class="computer-text computer-reading-flow">${!filter&&mode==='C'&&!compactKnowledge?chapterTable(selected):''}${visible.map(l=>paper(l,numbers,weak,filter,mode==='weak'||whole||chapterOne,state.records)).join('')||'<p class="computer-weak-empty">这里还没有标记错题。</p>'}</div>${chapterOne&&selected!=='C01'&&!compactChapterTwo?`<label class="math-source-switch"><input type="checkbox" data-math-source ${showSource?'checked':''}> 查看主稿参考公式（待与教材核对）</label>`:''}</article></div>`;
     host.classList.toggle('has-math-chapter-one',chapterOne);
+    host.classList.toggle('math-r23',mode==='C'&&selected==='C01');
+    refreshLessonProgress();
     host.onclick=async event=>{
+      const exampleTrigger=event.target.closest('[data-example-c2],[data-example-r23],[data-example-legacy],[data-example-lingyun]');
+      if(exampleTrigger){
+        if(exampleTrigger.dataset.exampleC2){
+          const topic=exampleTrigger.dataset.exampleC2;
+          const examples=c2.records.filter(r=>r.topic===topic).map(record=>{
+            const content=document.createElement('div');content.className='example-text ml-root math-r23';
+            content.innerHTML=record.questionHtml.replace(/src="figures\//g,'src="math-m115/r33/figures/')+'<section class="example-solution"><strong>解：</strong>'+record.solutionHtml.replace(/^(\s*<p>)?\s*解[：:]\s*/, '$1')+'</section>';
+            for(const f of [...(record.questionFigures||[]),...(['JY-C2-79-第二节计算7','JC-C2-76-第二节例36','QFW-C2-125-例23'].includes(record.id)?record.figures||[]:[])]){
+              if([...content.querySelectorAll('img')].some(img=>img.getAttribute('src')==='math-m115/r33/'+f.file))continue;
+              const figure=document.createElement('figure');const image=new Image();image.src='math-m115/r33/'+f.file;image.alt=f.caption||record.id;image.style.maxWidth='100%';figure.append(image);
+              if(f.caption){const cap=document.createElement('figcaption');cap.textContent=f.caption;figure.append(cap);}
+              if((record.questionFigures||[]).includes(f))content.insertBefore(figure,content.querySelector('.example-solution'));else content.querySelector('.example-solution').append(figure);
+            }
+            const groups=c2.duplicateRelations.groups.filter(g=>g.ids.includes(record.id));
+            if(groups.length){const note=document.createElement('p');note.textContent='同题关联（作答记录独立）：'+groups.flatMap(g=>g.ids.filter(id=>id!==record.id)).join('、');content.append(note);}
+            return {source:c2Source(record),content};
+          });
+          openExamples(exampleTrigger,examples,c2.knowledge[topic].title);return;
+        }
+        const id=exampleTrigger.dataset.exampleR23;
+        const number=Number(exampleTrigger.dataset.exampleLingyun);
+        if(number){
+          const q=window.LINGYUN_PAPERS.find(p=>p.id==='math4').entries.find(q=>q.n===number&&q.workedExample);
+          if(!q)return;
+          openExamples(exampleTrigger,[{source:lingyunSource(number),content:lingyunContent(q,'math4'),typeset:true}],'凌云卷例题');
+        }else if(id){
+          const examples=r23Records(id).map(record=>{
+            if(record.lingyun)return {source:r23Source(record),content:lingyunContent(record.lingyun,'math1'),typeset:true};
+            const content=document.createElement('div');
+            content.className='example-text ml-root';
+            content.innerHTML=record.questionHtml+'<section class="example-solution"><strong>解：</strong>'+record.solutionDisplayHtml.replace(/^(\s*<p>)?\s*解[：:]\s*/, '$1')+'</section>';
+            // 仅画图题展示额外解答示意图；原题图与资料仍保留。
+            for(const f of (['LSX-1-计算5','LSX-1-计算9'].includes(record.id)?record.figures:[])){
+              const figure=document.createElement('figure');
+              const image=new Image();
+              image.src='math-m115/r23/'+f.path;
+              image.alt=f.anchor||f.kind;
+              figure.append(image);
+              if(f.noteHtml){
+                const caption=document.createElement('figcaption');
+                caption.innerHTML=f.noteHtml;
+                figure.append(caption);
+              }
+              content.lastElementChild.append(figure);
+            }
+            // 同一题只显示一份解答，历史补充保留在原数据和备份中。
+            return {source:r23Source(record),content,typeset:!!record.textbookMethodHtml};
+          });
+          openExamples(exampleTrigger,examples,r23.knowledge[id].title);
+        }else{
+          const content=exampleTrigger.parentElement.querySelector('template').content;
+          const examples=[...content.children].map(item=>{
+            const copy=item.cloneNode(true);
+            copy.classList.add('ml-root','example-text');
+            copy.querySelectorAll('details').forEach(child=>child.open=true);
+            return {source:item.querySelector('h5').textContent,content:copy};
+          });
+          openExamples(exampleTrigger,examples,'对应例题');
+        }
+        return;
+      }
+
       const b=event.target.closest('[data-math-action]');
       if(!b)return;
       const {mathAction:action,value}=b.dataset;
@@ -445,4 +860,5 @@
   }
   window.MathM115Reader={init:adapter=>{api=adapter;},render,merge};
 })();
+
 

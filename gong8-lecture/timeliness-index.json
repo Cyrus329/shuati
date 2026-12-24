@@ -1,0 +1,50 @@
+{
+  "indexTitle": "龚8时效性更新索引",
+  "generatedDate": "2026-12-09",
+  "entries": [
+    {
+      "indexKey": "2026-11 灵晟（LineShine）蝉联全球TOP500第一",
+      "effectiveDate": "2026-11-18",
+      "category": "超级计算机排名时效性更新",
+      "questionIds": [
+        "CQZSB-GONG8-SPEED-R1-01-053"
+      ],
+      "questionSourceNo": "第1组第53题",
+      "verifiedAnswer": "C",
+      "verifiedEntity": {
+        "chineseName": "灵晟",
+        "englishName": "LineShine",
+        "institution": "国家超级计算深圳中心"
+      },
+      "evidence": [
+        {
+          "publisher": "国家超级计算深圳中心",
+          "title": "“灵晟”蝉联全球超算第一！TOP500、HPCG双榜卫冕",
+          "publishedDate": "2026-11-18",
+          "url": "https://www.nsccsz.cn/nsccsz2024/zxdt2024/202611/7757ef8b-aeb1-41a1-8fc7-31fd30339bf3.shtml",
+          "supports": "2026年11月最新TOP500中灵晟蝉联全球第一；持续双精度性能约2.198 EFlops。"
+        },
+        {
+          "publisher": "TOP500",
+          "title": "TOP500 List - November 2026",
+          "publishedDate": "2026-11",
+          "url": "https://www.top500.org/lists/top500/list/2026/11/?page=1",
+          "supports": "官方榜单第1名LineShine，Rmax 2,198.40 PFlop/s。"
+        },
+        {
+          "publisher": "国家超级计算深圳中心",
+          "title": "登顶全球TOP500！国家超级计算深圳中心“灵晟”E级超算亮相ISC2026德国汉堡大会",
+          "publishedDate": "2026-07-04",
+          "url": "https://www.nsccsz.cn/nsccsz2024/zxdt2024/202607/62596f1c-27e8-49c6-9f77-6943b1327b82.shtml",
+          "supports": "确认中文名“灵晟”与英文系统名LineShine对应。"
+        }
+      ],
+      "bookTextBoundary": {
+        "bookPage": 7,
+        "historicalExcerpt": "“神威·太湖之光”曾在2016年11月进行的TOP500测试中排名第一。",
+        "instruction": "该教材段落只支持2016年历史排名，不得作为2026年当前最快答案的直接依据。"
+      },
+      "maintenanceRule": "下一期TOP500榜单发布后复核本条时效性；更新时保留旧版本和发布日期，不覆盖历史记录。"
+    }
+  ]
+}

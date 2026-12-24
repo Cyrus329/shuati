@@ -30,7 +30,7 @@
   function restore(value,questions){
     if(!object(value)||!Array.isArray(value.ids))return null;
     const aliases=new Map(),optionRemaps=new Map();
-    for(const q of questions.filter(q=>!q.unusableSource&&(value.bookSection||value.sourceSection||q.mistake!==false||q.dailyNew))){
+    for(const q of questions.filter(q=>!q.unusableSource&&(value.bookSection||value.sourceSection||q.mistake!==false||q.review||q.dailyNew))){
       for(const id of q.aliases||[q.id])aliases.set(id,q.id);
       aliases.set(q.id,q.id);
       for(const [id,letters] of Object.entries(q.optionRemaps||{}))optionRemaps.set(id,letters);

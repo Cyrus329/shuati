@@ -72,3 +72,116 @@
 #mathM115View .math-formula-gap .computer-blank-unit{flex:0 1 auto}
 #mathM115View .computer-text img.math-compact-scan {width:auto;height:auto;max-height:2.5em;max-width:100%;object-fit:contain;filter:grayscale(1)}
 #mathM115View .computer-text .math-native-row > img {max-height:2.5em}
+
+.m115-example-dialog{width:min(1100px,calc(100vw - 2rem));height:min(900px,calc(100dvh - 2rem));max-height:none;max-width:none;padding:0;border:1px solid #c9d4c5;border-radius:14px;background:#fcfdfb;color:#20372d;box-shadow:0 18px 72px #132d2940}
+.m115-example-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.m115-example-dialog::backdrop{background:#17372c70}
+.m115-example-dialog header,.m115-example-dialog footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.7rem;padding:1rem clamp(1rem,4vw,3rem);border-bottom:1px solid #dce5d9}
+.m115-example-dialog footer{border-bottom:0;border-top:1px solid #dce5d9;justify-content:center}
+.m115-example-dialog header p{margin:0}
+.m115-example-dialog .example-topic{font-size:clamp(18px,2.1vw,25px);font-weight:700}
+.m115-example-dialog .example-source{font-size:14px;color:#50675b;margin-top:.3em}
+.m115-example-dialog article{overflow:auto;padding:1.25rem clamp(1.1rem,5vw,4.5rem) 2.5rem}
+.m115-example-dialog .example-text{font-size:clamp(18px,2vw,23px);line-height:1.85}
+.m115-example-dialog .example-text p{margin:0 0 1.3em}
+.m115-example-dialog .example-text .example-solution{border-top:1px solid #dce5d9;margin-top:1.7em;padding-top:1.4em}
+.m115-example-dialog .example-text svg{max-width:100%}
+.m115-example-dialog :is(button,select){font:inherit;color:inherit;background:#eef5eb;border:1px solid #b9cbb9;border-radius:7px;padding:.45rem .65rem}
+.m115-example-dialog button:disabled{opacity:.45}
+.m115-example-dialog select{max-width:min(48vw,26rem)}
+
+.m115-example-dialog .example-text .ml-equation{display:block;text-align:center;background:transparent;border:0;margin:1.35em 0;padding:.35em .2em;color:inherit;overflow-x:auto}
+.m115-example-dialog .example-text .ml-equation svg{width:auto}
+.m115-example-dialog .example-text .ml-figure img{max-width:100%;height:auto}
+
+.m115-example-dialog .example-overview-open { display: none; }
+.example-overview-list { margin: 0; padding-inline-start: 2.5rem; }
+.example-overview-list li { padding: .25rem 0; }
+.m115-example-dialog .example-overview-list button { width: 100%; text-align: start; }
+.m115-example-dialog button[data-state="read"] { color: #154966; background: #d9edf8; border-color: #79acce; opacity: 1; }
+.m115-example-dialog button[data-state="mastered"] { color: #134a30; background: #d9efdf; border-color: #77ac85; }
+.m115-example-dialog [aria-current="true"] { outline: 2px solid currentColor; outline-offset: -3px; }
+.example-number-line { display: block; width: 100%; max-width: 42rem; margin: 1rem auto; }
+
+.example-group-progress { display: inline-block; margin-inline-start: .75rem; padding: .25rem .65rem; border-radius: .6rem; color: #46564b; font-size: .9em; }
+.example-group-progress[data-complete="true"] { color: #134a30; background: #d9efdf; font-weight: 700; }
+
+/* Mathematics example reader */
+dialog.m115-example-dialog {
+  --pine:#215942;
+  background:white;color:#20342d;border:0;border-radius:18px;
+  font-family:"Microsoft YaHei UI","PingFang SC",sans-serif;
+}
+dialog.m115-example-dialog::backdrop{background:#102e2666;backdrop-filter:blur(5px)}
+dialog.m115-example-dialog :is(header,footer){
+  background:#f3f8f4;padding:16px clamp(16px,3vw,36px);gap:9px;font-size:14px;border-color:#dbe8df;
+}
+dialog.m115-example-dialog header>div{flex:1 1 350px;min-width:0;border-left:4px solid #368060;padding-left:15px}
+dialog.m115-example-dialog .example-topic{font-size:clamp(18px,1.7vw,23px);line-height:1.4;color:#183f30}
+dialog.m115-example-dialog .example-source{font-size:13px;line-height:1.5;color:#526e62;overflow-wrap:anywhere}
+dialog.m115-example-dialog :is(button,select){background:white;border:1px solid #c9dcd1;color:var(--pine);border-radius:9px;padding:8px 12px;min-height:38px;font:inherit}
+dialog.m115-example-dialog :is([data-next],[aria-pressed=true]):enabled{background:var(--pine);color:white;border-color:var(--pine)}
+dialog.m115-example-dialog button:enabled:hover{box-shadow:0 2px 6px #2048301a;border-color:#448467}
+dialog.m115-example-dialog footer label{min-width:0;display:flex;align-items:center;gap:8px;white-space:nowrap}
+dialog.m115-example-dialog footer select{min-width:0;max-width:min(34vw,365px);text-overflow:ellipsis}
+dialog.m115-example-dialog article{background:white;padding:clamp(16px,3vw,36px);scrollbar-color:#b3cbbc transparent}
+dialog.m115-example-dialog article .example-text{max-width:910px;margin:auto;font-size:clamp(17px,1.6vw,21px);line-height:1.75;color:#1e302b;overflow-wrap:anywhere}
+dialog.m115-example-dialog article .example-text p{margin:0 0 .65em}
+dialog.m115-example-dialog article .example-text .example-solution{margin-top:1em;padding:0;border:0}
+dialog.m115-example-dialog article .example-solution>strong:first-child{display:flex;align-items:center;gap:12px;color:var(--pine);font-size:.9em;margin-bottom:.55em}
+dialog.m115-example-dialog article .example-solution>strong:first-child::after{content:"";height:1px;background:#d5e5db;flex:1}
+dialog.m115-example-dialog article .example-text :is(.ml-equation,p:has(>math[display=block])){overflow-x:auto;padding:.24em .1em;margin:.45em 0}
+dialog.m115-example-dialog article .example-text math[display=block]{margin:.15em auto;font-size:1.12em;width:fit-content;min-width:min-content;color:#172e26}
+dialog.m115-example-dialog article .example-text math[display=block]>mtable>mtr>mtd{padding-block:.3em}
+@media(max-width:760px){
+  dialog.m115-example-dialog{width:calc(100vw - 12px);height:calc(100dvh - 12px);border-radius:13px}
+  dialog.m115-example-dialog :is(header,footer){padding:10px;gap:6px;font-size:13px}
+  dialog.m115-example-dialog header>div{flex-basis:100%;padding-left:10px}
+  dialog.m115-example-dialog .example-source{font-size:12px}
+  dialog.m115-example-dialog :is(button,select){padding:6px 8px;min-height:34px}
+  dialog.m115-example-dialog footer label{order:-1;width:100%}
+  dialog.m115-example-dialog footer select{flex:1;max-width:100%;width:0}
+  dialog.m115-example-dialog article{padding:16px 12px}
+}
+
+/* Honor the alignment specified in each derivation. */
+.m115-example-dialog article math mtd[columnalign="left"]{text-align:left}
+.m115-example-dialog article math mtd[columnalign="right"]{text-align:right}
+
+/* Inflection and concavity diagrams */
+.m115-example-dialog .example-solution .curvature-sheet{
+  margin:1em 0 1.2em;overflow:auto;border:1px solid #c4d9ce;border-radius:13px;
+  background:#fff;box-shadow:0 3px 10px #19432d09;line-height:1.38;
+}
+dialog.m115-example-dialog article .curvature-sheet table{
+  margin:0;width:100%;min-width:0;border:0;border-spacing:0;border-collapse:separate;
+  font-size:clamp(15px,1.4vw,19px);color:#19392f;table-layout:auto;
+}
+dialog.m115-example-dialog article .curvature-sheet :is(th,td){
+  text-align:center;vertical-align:middle;white-space:nowrap;
+  background:#fff;border:0;box-shadow:inset -1px -1px #dae6df;
+  padding:.65em .46em;font-weight:500;line-height:1.4;
+}
+dialog.m115-example-dialog article .curvature-sheet tr:first-child th.interval{background:#eff6f1}
+dialog.m115-example-dialog article .curvature-sheet th.axis{background:#255742;color:#fff;font-weight:600}
+dialog.m115-example-dialog article .curvature-sheet :is(th,td).turn{background:#fff4d9;color:#824b12;font-weight:650}
+dialog.m115-example-dialog article .curvature-sheet :is(th,td).station{background:#e7f3ee;color:#21553f;font-weight:600}
+dialog.m115-example-dialog article .curvature-sheet :is(th,td).gap{background:#f0f2f2;color:#515e60}
+.curvature-sheet .bend{display:inline-flex;align-items:center;gap:6px;font-weight:600;vertical-align:middle}
+.curvature-sheet .bend svg{width:1.75em;height:1em}
+.curvature-sheet :is(.pos,.cup){color:#14694a}
+.curvature-sheet :is(.neg,.cap){color:#285e96}
+.curvature-sheet :is(.pos,.neg){font-size:1.25em;line-height:1}
+.curvature-sheet .flow{display:block;font-size:.9em;margin-bottom:.18em}
+
+.curvature-sheet .bend svg{display:none}
+.curvature-sheet .cup::before{content:"∪"}
+.curvature-sheet .cap::before{content:"∩"}
+.curvature-sheet .bend::before{font:1.12em "Cambria Math",serif}
+dialog.m115-example-dialog article .curvature-sheet th.axis{position:sticky;left:0;z-index:1}
+@media(max-width:800px){
+ dialog.m115-example-dialog article .curvature-sheet{scrollbar-width:thin;scrollbar-color:#90b5a1 #eff6f1}
+ dialog.m115-example-dialog article .curvature-sheet table{font-size:clamp(14px,3.8vw,17px)}
+ dialog.m115-example-dialog article .curvature-sheet :is(th,td){padding:.55em .28em}
+ .curvature-sheet .bend{gap:2px}
+}

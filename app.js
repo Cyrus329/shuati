@@ -13,7 +13,7 @@
     const prior=foundationEnglish.get(key);
     if(!prior){base.push(imported);foundationEnglish.set(key,imported);continue;}
     const answer=foundationKey(prior.options?.[prior.verifiedAnswer||prior.sourceAnswer]);
-    if(answer&&answer!==foundationKey(imported.options[imported.verifiedAnswer]))continue;
+    if(answer&&answer!==foundationKey(imported.options?.[imported.verifiedAnswer]))continue;
     prior.foundationSource=imported.foundationSource;
     prior.source=[prior.source,imported.source].filter(Boolean).join(' / ');
     if(!prior.analysis&&answer)prior.analysis=imported.analysis;
@@ -28,8 +28,22 @@
     box.classList.toggle('storage-warning',warn);
     text.textContent=info.message|| (info.pending?'正在保存学习记录…':info.lastSavedAt?'学习记录已保存'+(info.mode==='indexedDB'?' · 浏览器数据库':' · 兼容存储'):info.mode==='indexedDB'?'学习记录存储已就绪':'兼容存储已就绪；保存时会检查写入结果');
   }});
+  await window.JournalAccount?.ready;
   let state={...defaults(),...await persistence.load()};
+  if(window.JournalAccount?.isSignedIn()){try{state=window.JournalAccount.merge(state,await window.JournalAccount.load());await persistence.save(state);}catch(error){console.warn("云端同步未完成",error);}}
   await window.WordLink?.ready;
+  {const before=await new Promise((resolve,reject)=>{
+  const r=indexedDB.open('gong8-cloze-shared',1);r.onupgradeneeded=()=>r.result.createObjectStore('blanks');
+  r.onerror=()=>reject(r.error);r.onsuccess=()=>{let out={},db=r.result,t=db.transaction('blanks'),c=t.objectStore('blanks').openCursor();c.onsuccess=()=>{if(c.result){out[c.result.key]=c.result.value;c.result.continue()}};t.oncomplete=()=>{db.close();resolve({blanks:out,local:Object.fromEntries(Object.keys(localStorage).filter(k=>k.startsWith('gong8-')).map(k=>[k,localStorage[k]]))})};t.onabort=()=>reject(t.error)}});await new Promise((resolve,reject)=>{
+   const req=indexedDB.open('journal-before-four-1215',1);
+   req.onupgradeneeded=()=>req.result.createObjectStore('backup');
+   req.onerror=()=>reject(req.error);
+   req.onsuccess=()=>{
+    const db=req.result,tx=db.transaction('backup','readwrite'),store=tx.objectStore('backup'),check=store.count('before');
+    check.onsuccess=()=>{if(!check.result)store.add({state,shared:before,at:Date.now()},'before')};
+    tx.oncomplete=()=>{db.close();resolve()};tx.onabort=()=>reject(tx.error);
+   };
+  });}
   function refreshChapterQuestions(){
     if(Array.isArray(state.custom))state.custom=state.custom.map(q=>
       q && !state.attempts?.[q.id]?.length ? window.ChapterPractice.refreshUnanswered(q) : q);
@@ -59,13 +73,13 @@
   const nowISO = () => new Date().toISOString();
   const removedIds = new Set(window.REMOVED_QUESTION_IDS||[]);
   const sourceFixes=window.QuestionBankSourceFixes;
-  const restoredSources={...sourceFixes.restoredMathAttempts,...sourceFixes.restoredComputerAttempts};
+  const restoredSources={...sourceFixes.restoredMathAttempts,...sourceFixes.restoredComputerAttempts,...window.PrepConjImport?.restoredAttempts};
   const originalSources=new Map([...base,...sourceFixes.additions].map(q=>[q.id,q]));
   const applyBankSource=q=>{
     const patch=sourceFixes.patches[q.id],key=q.canonicalId||q.id;
     return {...q,...patch,...(patch?.verifiedAnswer?{contentRestored:true}:{}),canonicalId:sourceFixes.canonical[key]||key};
   };
-  const raw = () => [...base,...sourceFixes.additions,...(Array.isArray(state.custom)?state.custom:[])].filter(q=>(!q.dailyNew||q.coverageOriginal)&&!removedIds.has(q.id)&&!removedIds.has(q.canonicalId)).map(q=>q.dailyNew&&q.coverageOriginal?{...q,dailyNew:false}:q).map(q=>applyBankSource(window.IndividualAudit.applyReview(window.MathChapter1Nov4.apply(window.QuestionContentFixes.apply(window.PersonalHistory.question(window.IndividualAudit.applySource(q)))))));
+  const raw = () => [...base,...sourceFixes.additions,...(window.PrepConjImport?.additions||[]),...(Array.isArray(state.custom)?state.custom:[])].filter(q=>(!q.dailyNew||q.coverageOriginal)&&!removedIds.has(q.id)&&!removedIds.has(q.canonicalId)).map(q=>q.dailyNew&&q.coverageOriginal?{...q,dailyNew:false}:q).map(q=>applyBankSource(window.IndividualAudit.applyReview(window.MathChapter1Nov4.apply(window.QuestionContentFixes.apply(window.PersonalHistory.question(window.IndividualAudit.applySource(q)))))));
   // 一个数学题一个档案，各来源和重做痕迹留在 occurrences。
   function excludedMathSource(q){
     if(q.subject!=='高等数学')return false;
@@ -75,6 +89,837 @@
   }
   const attemptEventsCache=new Map(),directoryQuestionsCache=new Map();
   let renderQuestionsCache=null,renderQuestionsDepth=0,practiceQuestionsCache=null,dailyQuestionsCache=null,learningBookQuestionsCache=null;
+  const englishReviewedDuplicateGroups = {
+  "CQZSB-ENG-20261016-127": [
+    "CQZSB-ENG-20261016-127",
+    "ENGLISH-EXAM-vocab-380-test-15-1"
+  ],
+  "CQZSB-ENG-20261016-129": [
+    "CQZSB-ENG-20261016-129",
+    "ENGLISH-EXAM-vocab-380-test-14-20"
+  ],
+  "CQZSB-ENG-20261016-131": [
+    "CQZSB-ENG-20261016-131",
+    "ENG-WU-MUST-3-15",
+    "ENGLISH-EXAM-vocab-380-test-17-10"
+  ],
+  "CQZSB-ENG-20261016-140": [
+    "CQZSB-ENG-20261016-140",
+    "ENG-WU-BOOK-900-08-042",
+    "ENGLISH-EXAM-vocab-380-test-6-8"
+  ],
+  "CQZSB-ENG-20261017-027": [
+    "CQZSB-ENG-20261017-027",
+    "ENG-WU-BOOK-900-08-041",
+    "ENGLISH-EXAM-vocab-380-test-14-17"
+  ],
+  "CQZSB-ENG-20261017-034": [
+    "CQZSB-ENG-20261017-034",
+    "ENG-WU-BOOK-900-23-082",
+    "ENGLISH-EXAM-vocab-380-test-7-14"
+  ],
+  "CQZSB-ENG-20261017-051": [
+    "CQZSB-ENG-20261017-051",
+    "ENG-WU-BOOK-1000-29-019"
+  ],
+  "CQZSB-ENG-20261017-052": [
+    "CQZSB-ENG-20261017-052",
+    "ENG-WU-BOOK-1000-29-023"
+  ],
+  "ENGLISH-EXAM-vocab-380-test-1-4": [
+    "ENGLISH-EXAM-vocab-380-test-1-4",
+    "ENGLISH-EXAM-vocab-380-test-6-11"
+  ],
+  "ENG-WU-BOOK-900-23-089": [
+    "ENG-WU-BOOK-900-23-089",
+    "ENGLISH-EXAM-vocab-380-test-1-5"
+  ],
+  "ENG-WU-BOOK-900-09-060": [
+    "ENG-WU-BOOK-900-09-060",
+    "ENGLISH-EXAM-vocab-380-test-1-6"
+  ],
+  "ENG-WU-BOOK-900-06-062": [
+    "ENG-WU-BOOK-900-06-062",
+    "ENGLISH-EXAM-vocab-380-test-1-7"
+  ],
+  "ENG-WU-BOOK-900-05-042": [
+    "ENG-WU-BOOK-900-05-042",
+    "ENGLISH-EXAM-vocab-380-test-1-20"
+  ],
+  "ENG-WU-BOOK-900-23-086": [
+    "ENG-WU-BOOK-900-23-086",
+    "ENGLISH-EXAM-vocab-380-test-2-5"
+  ],
+  "ENGLISH-EXAM-vocab-380-test-2-7": [
+    "ENGLISH-EXAM-vocab-380-test-2-7",
+    "ENGLISH-EXAM-vocab-380-test-6-15"
+  ],
+  "ENG-WU-BOOK-900-23-088": [
+    "ENG-WU-BOOK-900-23-088",
+    "ENGLISH-EXAM-vocab-380-test-2-15"
+  ],
+  "ENG-WU-BOOK-900-05-043": [
+    "ENG-WU-BOOK-900-05-043",
+    "ENGLISH-EXAM-vocab-380-test-3-20"
+  ],
+  "ENG-WU-BOOK-900-08-009": [
+    "ENG-WU-BOOK-900-08-009",
+    "ENGLISH-EXAM-vocab-380-test-4-2"
+  ],
+  "ENG-WU-BOOK-900-23-046": [
+    "ENG-WU-BOOK-900-23-046",
+    "ENGLISH-EXAM-vocab-380-test-4-10"
+  ],
+  "ENGLISH-EXAM-vocab-380-test-10-1": [
+    "ENGLISH-EXAM-vocab-380-test-10-1",
+    "ENGLISH-EXAM-vocab-380-test-4-18"
+  ],
+  "ENG-WU-MUST-3-03": [
+    "ENG-WU-MUST-3-03",
+    "ENGLISH-EXAM-vocab-380-test-5-2"
+  ],
+  "ENG-WU-MUST-3-02": [
+    "ENG-WU-MUST-3-02",
+    "ENGLISH-EXAM-vocab-380-test-5-7"
+  ],
+  "ENG-WU-BOOK-900-08-048": [
+    "ENG-WU-BOOK-900-08-048",
+    "ENGLISH-EXAM-vocab-380-test-6-14"
+  ],
+  "ENG-WU-BOOK-900-23-061": [
+    "ENG-WU-BOOK-900-23-061",
+    "ENGLISH-EXAM-vocab-380-test-8-3"
+  ],
+  "ENG-WU-BOOK-900-09-064": [
+    "ENG-WU-BOOK-900-09-064",
+    "ENGLISH-EXAM-vocab-380-test-8-14"
+  ],
+  "ENG-WU-MUST-3-07": [
+    "ENG-WU-MUST-3-07",
+    "ENGLISH-EXAM-vocab-380-test-8-20"
+  ],
+  "ENG-WU-BOOK-900-23-100": [
+    "ENG-WU-BOOK-900-23-100",
+    "ENGLISH-EXAM-vocab-380-test-9-10"
+  ],
+  "ENG-WU-BOOK-900-23-099": [
+    "ENG-WU-BOOK-900-23-099",
+    "ENGLISH-EXAM-vocab-380-test-9-18"
+  ],
+  "ENG-WU-BOOK-900-07-017": [
+    "ENG-WU-BOOK-900-07-017",
+    "ENGLISH-EXAM-vocab-380-test-10-14"
+  ],
+  "ENG-WU-BOOK-900-09-005": [
+    "ENG-WU-BOOK-900-09-005",
+    "ENGLISH-EXAM-vocab-380-test-10-16"
+  ],
+  "ENG-WU-BOOK-900-09-011": [
+    "ENG-WU-BOOK-900-09-011",
+    "ENGLISH-EXAM-vocab-380-test-10-17"
+  ],
+  "ENG-WU-BOOK-900-23-004": [
+    "ENG-WU-BOOK-900-23-004",
+    "ENGLISH-EXAM-vocab-380-test-10-18"
+  ],
+  "ENG-WU-BOOK-900-08-007": [
+    "ENG-WU-BOOK-900-08-007",
+    "ENGLISH-EXAM-vocab-380-test-10-20"
+  ],
+  "ENG-WU-BOOK-900-09-007": [
+    "ENG-WU-BOOK-900-09-007",
+    "ENGLISH-EXAM-vocab-380-test-11-2"
+  ],
+  "ENG-WU-BOOK-900-09-008": [
+    "ENG-WU-BOOK-900-09-008",
+    "ENGLISH-EXAM-vocab-380-test-11-3"
+  ],
+  "ENG-WU-BOOK-900-07-018": [
+    "ENG-WU-BOOK-900-07-018",
+    "ENGLISH-EXAM-vocab-380-test-11-6"
+  ],
+  "ENG-WU-BOOK-900-09-010": [
+    "ENG-WU-BOOK-900-09-010",
+    "ENGLISH-EXAM-vocab-380-test-11-10"
+  ],
+  "ENG-WU-BOOK-900-08-053": [
+    "ENG-WU-BOOK-900-08-053",
+    "ENGLISH-EXAM-vocab-380-test-11-16"
+  ],
+  "ENG-WU-BOOK-900-05-041": [
+    "ENG-WU-BOOK-900-05-041",
+    "ENGLISH-EXAM-vocab-380-test-14-1"
+  ],
+  "ENG-WU-BOOK-900-05-040": [
+    "ENG-WU-BOOK-900-05-040",
+    "ENGLISH-EXAM-vocab-380-test-14-6"
+  ],
+  "ENG-WU-MUST-3-09": [
+    "ENG-WU-MUST-3-09",
+    "ENGLISH-EXAM-vocab-380-test-14-13"
+  ],
+  "ENG-WU-BOOK-900-09-061": [
+    "ENG-WU-BOOK-900-09-061",
+    "ENGLISH-EXAM-vocab-380-test-14-15"
+  ],
+  "ENG-WU-BOOK-900-23-080": [
+    "ENG-WU-BOOK-900-23-080",
+    "ENGLISH-EXAM-vocab-380-test-14-18"
+  ],
+  "ENG-WU-BOOK-900-08-043": [
+    "ENG-WU-BOOK-900-08-043",
+    "ENGLISH-EXAM-vocab-380-test-15-4"
+  ],
+  "ENG-WU-BOOK-900-23-075": [
+    "ENG-WU-BOOK-900-23-075",
+    "ENGLISH-EXAM-vocab-380-test-15-6"
+  ],
+  "ENG-WU-BOOK-900-08-044": [
+    "ENG-WU-BOOK-900-08-044",
+    "ENGLISH-EXAM-vocab-380-test-15-9"
+  ],
+  "ENG-WU-BOOK-900-23-076": [
+    "ENG-WU-BOOK-900-23-076",
+    "ENGLISH-EXAM-vocab-380-test-15-12"
+  ],
+  "ENG-WU-BOOK-900-08-046": [
+    "ENG-WU-BOOK-900-08-046",
+    "ENGLISH-EXAM-vocab-380-test-15-20"
+  ],
+  "CQZSB-ADJ-AUDIT-20261110-116": [
+    "CQZSB-ADJ-AUDIT-20261110-116",
+    "ENGLISH-EXAM-vocab-380-test-16-10"
+  ],
+  "ENG-WU-BOOK-900-23-078": [
+    "ENG-WU-BOOK-900-23-078",
+    "ENGLISH-EXAM-vocab-380-test-16-15"
+  ],
+  "CQZSB-ADJ-AUDIT-20261110-142": [
+    "CQZSB-ADJ-AUDIT-20261110-142",
+    "ENGLISH-EXAM-vocab-380-test-16-16"
+  ],
+  "ENG-WU-BOOK-900-23-095": [
+    "ENG-WU-BOOK-900-23-095",
+    "ENGLISH-EXAM-vocab-380-test-16-20"
+  ],
+  "ENG-WU-BOOK-900-23-079": [
+    "ENG-WU-BOOK-900-23-079",
+    "ENGLISH-EXAM-vocab-380-test-17-1"
+  ],
+  "ENG-WU-MUST-3-08": [
+    "ENG-WU-MUST-3-08",
+    "ENGLISH-EXAM-vocab-380-test-17-6"
+  ],
+  "ENG-WU-MUST-3-10": [
+    "ENG-WU-MUST-3-10",
+    "ENGLISH-EXAM-vocab-380-test-17-7"
+  ],
+  "ENG-WU-MUST-3-13": [
+    "ENG-WU-MUST-3-13",
+    "ENGLISH-EXAM-vocab-380-test-17-8"
+  ],
+  "ENG-WU-MUST-3-14": [
+    "ENG-WU-MUST-3-14",
+    "ENGLISH-EXAM-vocab-380-test-17-9"
+  ],
+  "ENG-WU-MUST-3-01": [
+    "ENG-WU-MUST-3-01",
+    "ENGLISH-EXAM-vocab-380-test-17-11"
+  ],
+  "ENG-WU-BOOK-900-09-003": [
+    "ENG-WU-BOOK-900-09-003",
+    "ENGLISH-EXAM-vocab-380-test-18-11"
+  ],
+  "ENG-WU-BOOK-1000-17-051": [
+    "ENG-WU-BOOK-1000-17-051",
+    "ENGLISH-EXAM-vocab-380-test-18-12"
+  ],
+  "ENG-WU-BOOK-1000-17-015": [
+    "ENG-WU-BOOK-1000-17-015",
+    "ENGLISH-EXAM-vocab-380-test-18-15"
+  ],
+  "ENG-WU-BOOK-1000-01-003": [
+    "ENG-WU-BOOK-1000-01-003",
+    "ENG-WU-MUST-1-36"
+  ],
+  "DOCX-NOV15-097-01": [
+    "DOCX-NOV15-097-01",
+    "ENG-WU-BOOK-1000-01-017"
+  ],
+  "DOCX-NOV15-097-02": [
+    "DOCX-NOV15-097-02",
+    "ENG-WU-BOOK-1000-02-011"
+  ],
+  "CQZSB-ADJ-PAPER-20261110-real-05": [
+    "CQZSB-ADJ-PAPER-20261110-real-05",
+    "ENG-WU-BOOK-1000-04-016"
+  ],
+  "ENG-WU-BOOK-1000-04-018": [
+    "ENG-WU-BOOK-1000-04-018",
+    "ENG-WU-BOOK-900-09-013"
+  ],
+  "ENG-WU-BOOK-1000-05-001": [
+    "ENG-WU-BOOK-1000-05-001",
+    "ENG-WU-BOOK-900-02-001"
+  ],
+  "ENG-WU-BOOK-1000-05-013": [
+    "ENG-WU-BOOK-1000-05-013",
+    "ENG-WU-BOOK-900-04-001"
+  ],
+  "ENG-WU-BOOK-1000-06-001": [
+    "ENG-WU-BOOK-1000-06-001",
+    "ENG-WU-BOOK-900-02-002"
+  ],
+  "ENG-WU-BOOK-1000-06-009": [
+    "ENG-WU-BOOK-1000-06-009",
+    "ENG-WU-BOOK-900-18-003"
+  ],
+  "ENG-WU-BOOK-1000-06-013": [
+    "ENG-WU-BOOK-1000-06-013",
+    "ENG-WU-BOOK-900-08-015"
+  ],
+  "ENG-WU-BOOK-1000-06-016": [
+    "ENG-WU-BOOK-1000-06-016",
+    "ENG-WU-BOOK-900-12-003"
+  ],
+  "ENG-WU-BOOK-1000-07-001": [
+    "ENG-WU-BOOK-1000-07-001",
+    "ENG-WU-BOOK-900-02-003"
+  ],
+  "DOCX-NOV15-096-07": [
+    "DOCX-NOV15-096-07",
+    "ENG-WU-BOOK-1000-07-003"
+  ],
+  "ENG-WU-BOOK-1000-07-004": [
+    "ENG-WU-BOOK-1000-07-004",
+    "ENG-WU-BOOK-900-07-010"
+  ],
+  "ENG-WU-BOOK-1000-07-005": [
+    "ENG-WU-BOOK-1000-07-005",
+    "ENG-WU-BOOK-900-18-006"
+  ],
+  "ENG-WU-BOOK-1000-07-022": [
+    "ENG-WU-BOOK-1000-07-022",
+    "ENG-WU-BOOK-900-15-004"
+  ],
+  "ENG-WU-BOOK-1000-07-023": [
+    "ENG-WU-BOOK-1000-07-023",
+    "ENG-WU-BOOK-900-16-003"
+  ],
+  "ENG-WU-BOOK-1000-09-005": [
+    "ENG-WU-BOOK-1000-09-005",
+    "ENG-WU-BOOK-900-19-004"
+  ],
+  "ENG-WU-BOOK-1000-10-008": [
+    "ENG-WU-BOOK-1000-10-008",
+    "ENG-WU-BOOK-900-12-008"
+  ],
+  "ENG-WU-BOOK-1000-11-008": [
+    "ENG-WU-BOOK-1000-11-008",
+    "ENG-WU-BOOK-900-18-009"
+  ],
+  "ENG-WU-BOOK-1000-11-012": [
+    "ENG-WU-BOOK-1000-11-012",
+    "ENG-WU-BOOK-900-11-005"
+  ],
+  "ENG-WU-BOOK-1000-12-008": [
+    "ENG-WU-BOOK-1000-12-008",
+    "ENG-WU-BOOK-900-07-006"
+  ],
+  "ENG-WU-BOOK-1000-12-011": [
+    "ENG-WU-BOOK-1000-12-011",
+    "ENG-WU-BOOK-900-18-010"
+  ],
+  "ENG-WU-BOOK-1000-13-014": [
+    "ENG-WU-BOOK-1000-13-014",
+    "ENG-WU-BOOK-900-07-011"
+  ],
+  "ENG-WU-BOOK-1000-13-041": [
+    "ENG-WU-BOOK-1000-13-041",
+    "ENG-WU-BOOK-900-14-006"
+  ],
+  "ENG-WU-BOOK-1000-13-054": [
+    "ENG-WU-BOOK-1000-13-054",
+    "ENG-WU-BOOK-900-20-003"
+  ],
+  "ENG-WU-BOOK-1000-14-042": [
+    "ENG-WU-BOOK-1000-14-042",
+    "ENG-WU-BOOK-900-18-014"
+  ],
+  "ENG-WU-BOOK-1000-14-049": [
+    "ENG-WU-BOOK-1000-14-049",
+    "ENG-WU-BOOK-900-15-030"
+  ],
+  "ENG-WU-BOOK-1000-15-003": [
+    "ENG-WU-BOOK-1000-15-003",
+    "ENG-WU-BOOK-900-02-004"
+  ],
+  "ENG-WU-BOOK-1000-15-007": [
+    "ENG-WU-BOOK-1000-15-007",
+    "ENG-WU-BOOK-900-15-032"
+  ],
+  "ENG-WU-BOOK-1000-15-011": [
+    "ENG-WU-BOOK-1000-15-011",
+    "ENG-WU-BOOK-900-23-022"
+  ],
+  "ENG-WU-BOOK-1000-15-026": [
+    "ENG-WU-BOOK-1000-15-026",
+    "ENG-WU-BOOK-900-18-016"
+  ],
+  "ENG-WU-BOOK-1000-15-035": [
+    "ENG-WU-BOOK-1000-15-035",
+    "ENG-WU-BOOK-900-13-019"
+  ],
+  "ENG-WU-BOOK-1000-15-054": [
+    "ENG-WU-BOOK-1000-15-054",
+    "ENG-WU-BOOK-900-07-012"
+  ],
+  "ENG-WU-BOOK-1000-16-003": [
+    "ENG-WU-BOOK-1000-16-003",
+    "ENG-WU-BOOK-900-11-008"
+  ],
+  "ENG-WU-BOOK-1000-16-029": [
+    "ENG-WU-BOOK-1000-16-029",
+    "ENG-WU-BOOK-900-15-045"
+  ],
+  "ENG-WU-BOOK-1000-16-032": [
+    "ENG-WU-BOOK-1000-16-032",
+    "ENG-WU-BOOK-900-09-046"
+  ],
+  "ENG-WU-BOOK-1000-16-036": [
+    "ENG-WU-BOOK-1000-16-036",
+    "ENG-WU-BOOK-900-13-022"
+  ],
+  "CQZSB-ADJ-AUDIT-20261110-260": [
+    "CQZSB-ADJ-AUDIT-20261110-260",
+    "ENG-WU-BOOK-1000-16-060"
+  ],
+  "ENG-WU-BOOK-1000-17-001": [
+    "ENG-WU-BOOK-1000-17-001",
+    "ENG-WU-BOOK-900-11-009"
+  ],
+  "ENG-WU-BOOK-1000-17-017": [
+    "ENG-WU-BOOK-1000-17-017",
+    "ENG-WU-BOOK-900-02-005"
+  ],
+  "ENG-WU-BOOK-1000-17-020": [
+    "ENG-WU-BOOK-1000-17-020",
+    "ENG-WU-BOOK-900-01-010"
+  ],
+  "ENG-WU-BOOK-1000-17-047": [
+    "ENG-WU-BOOK-1000-17-047",
+    "ENG-WU-BOOK-900-18-022"
+  ],
+  "ENG-WU-BOOK-1000-18-008": [
+    "ENG-WU-BOOK-1000-18-008",
+    "ENG-WU-BOOK-900-18-025"
+  ],
+  "ENG-WU-BOOK-1000-19-014": [
+    "ENG-WU-BOOK-1000-19-014",
+    "ENG-WU-BOOK-900-04-017"
+  ],
+  "ENG-WU-BOOK-1000-20-001": [
+    "ENG-WU-BOOK-1000-20-001",
+    "ENG-WU-BOOK-900-02-009"
+  ],
+  "ENG-WU-BOOK-1000-20-004": [
+    "ENG-WU-BOOK-1000-20-004",
+    "ENG-WU-BOOK-900-01-014"
+  ],
+  "ENG-WU-BOOK-1000-20-016": [
+    "ENG-WU-BOOK-1000-20-016",
+    "ENG-WU-BOOK-900-11-014"
+  ],
+  "ENG-WU-BOOK-1000-20-020": [
+    "ENG-WU-BOOK-1000-20-020",
+    "ENG-WU-BOOK-900-13-028"
+  ],
+  "ENG-WU-BOOK-1000-21-001": [
+    "ENG-WU-BOOK-1000-21-001",
+    "ENG-WU-BOOK-900-02-010"
+  ],
+  "ENG-WU-BOOK-1000-21-002": [
+    "ENG-WU-BOOK-1000-21-002",
+    "ENG-WU-BOOK-900-01-017"
+  ],
+  "ENG-WU-BOOK-1000-21-023": [
+    "ENG-WU-BOOK-1000-21-023",
+    "ENG-WU-BOOK-900-22-014"
+  ],
+  "ENG-WU-BOOK-1000-21-026": [
+    "ENG-WU-BOOK-1000-21-026",
+    "ENG-WU-BOOK-900-06-013"
+  ],
+  "ENG-WU-BOOK-1000-22-002": [
+    "ENG-WU-BOOK-1000-22-002",
+    "ENG-WU-BOOK-900-02-011"
+  ],
+  "ENG-WU-BOOK-1000-22-003": [
+    "ENG-WU-BOOK-1000-22-003",
+    "ENG-WU-BOOK-900-01-022"
+  ],
+  "ENG-WU-BOOK-1000-22-026": [
+    "ENG-WU-BOOK-1000-22-026",
+    "ENG-WU-BOOK-900-12-048"
+  ],
+  "CQZSB-ENG-PAPER-20261028-04": [
+    "CQZSB-ENG-PAPER-20261028-04",
+    "ENG-WU-BOOK-1000-23-003"
+  ],
+  "ENG-WU-BOOK-1000-23-004": [
+    "ENG-WU-BOOK-1000-23-004",
+    "ENG-WU-BOOK-900-10-006"
+  ],
+  "ENG-WU-BOOK-1000-24-001": [
+    "ENG-WU-BOOK-1000-24-001",
+    "ENG-WU-BOOK-900-02-013"
+  ],
+  "ENG-WU-BOOK-1000-24-011": [
+    "ENG-WU-BOOK-1000-24-011",
+    "ENG-WU-BOOK-900-07-015"
+  ],
+  "ENG-WU-BOOK-1000-25-001": [
+    "ENG-WU-BOOK-1000-25-001",
+    "ENG-WU-BOOK-900-02-014"
+  ],
+  "DOCX-NOV15-094-05": [
+    "DOCX-NOV15-094-05",
+    "ENG-WU-BOOK-1000-25-008"
+  ],
+  "ENG-WU-BOOK-1000-25-016": [
+    "ENG-WU-BOOK-1000-25-016",
+    "ENG-WU-BOOK-900-06-055"
+  ],
+  "ENG-WU-BOOK-1000-27-002": [
+    "ENG-WU-BOOK-1000-27-002",
+    "ENG-WU-BOOK-900-02-016"
+  ],
+  "ENG-WU-BOOK-1000-27-019": [
+    "ENG-WU-BOOK-1000-27-019",
+    "ENG-WU-BOOK-900-06-020"
+  ],
+  "ENG-WU-BOOK-1000-28-006": [
+    "ENG-WU-BOOK-1000-28-006",
+    "ENG-WU-BOOK-900-02-017"
+  ],
+  "ENG-WU-BOOK-1000-28-011": [
+    "ENG-WU-BOOK-1000-28-011",
+    "ENG-WU-BOOK-900-11-011"
+  ],
+  "ENG-WU-BOOK-1000-29-001": [
+    "ENG-WU-BOOK-1000-29-001",
+    "ENG-WU-BOOK-900-21-009"
+  ],
+  "ENG-WU-BOOK-1000-29-012": [
+    "ENG-WU-BOOK-1000-29-012",
+    "ENG-WU-BOOK-900-06-021"
+  ],
+  "ENG-WU-BOOK-1000-29-013": [
+    "ENG-WU-BOOK-1000-29-013",
+    "ENG-WU-BOOK-900-10-009"
+  ],
+  "ENG-WU-BOOK-1000-35-005": [
+    "ENG-WU-BOOK-1000-35-005",
+    "ENG-WU-BOOK-900-19-021"
+  ],
+  "ENG-WU-BOOK-1000-35-017": [
+    "ENG-WU-BOOK-1000-35-017",
+    "ENG-WU-BOOK-900-02-018"
+  ],
+  "ENG-WU-BOOK-1000-35-026": [
+    "ENG-WU-BOOK-1000-35-026",
+    "ENG-WU-BOOK-900-01-031"
+  ],
+  "ENG-WU-BOOK-1000-36-006": [
+    "ENG-WU-BOOK-1000-36-006",
+    "ENG-WU-BOOK-900-02-019"
+  ],
+  "ENG-WU-BOOK-1000-36-015": [
+    "ENG-WU-BOOK-1000-36-015",
+    "ENG-WU-BOOK-900-04-008"
+  ],
+  "CQZSB-ENG-20261028-c5606fb84916e2": [
+    "CQZSB-ENG-20261028-c5606fb84916e2",
+    "ENG-WU-BOOK-1000-37-002",
+    "SPARK-EN-ARTICLE-NUMERAL-013"
+  ],
+  "ENG-WU-BOOK-1000-37-009": [
+    "ENG-WU-BOOK-1000-37-009",
+    "ENG-WU-BOOK-900-20-011"
+  ],
+  "ENG-WU-BOOK-1000-37-011": [
+    "ENG-WU-BOOK-1000-37-011",
+    "ENG-WU-BOOK-900-19-022"
+  ],
+  "ENG-WU-BOOK-1000-37-013": [
+    "ENG-WU-BOOK-1000-37-013",
+    "ENG-WU-BOOK-900-02-020"
+  ],
+  "CQZSB-ENG-20261028-2b19ad890a22fd": [
+    "CQZSB-ENG-20261028-2b19ad890a22fd",
+    "ENG-WU-BOOK-900-05-001"
+  ],
+  "CQZSB-ADJ-AUDIT-20261110-156": [
+    "CQZSB-ADJ-AUDIT-20261110-156",
+    "ENG-WU-BOOK-900-05-009"
+  ],
+  "CQZSB-ENG-MAY-BASE-REVIEW-11-06-05": [
+    "CQZSB-ENG-MAY-BASE-REVIEW-11-06-05",
+    "ENG-WU-BOOK-900-06-060"
+  ],
+  "CQZSB-ENG-20261028-13e886edec1077": [
+    "CQZSB-ENG-20261028-13e886edec1077",
+    "CQZSB-ENG-MAY-BASE-REVIEW-12-10-05"
+  ],
+  "CQZSB-ENG-20261028-6047157724e5b4": [
+    "CQZSB-ENG-20261028-6047157724e5b4",
+    "CQZSB-ENG-MAY-BASE-REVIEW-12-11-01"
+  ],
+  "CQZSB-ENG-20261028-c559132982a4ab": [
+    "CQZSB-ENG-20261028-c559132982a4ab",
+    "CQZSB-ENG-MAY-BASE-REVIEW-12-11-03"
+  ],
+  "CQZSB-ENG-20261028-fefcd2fbebd708": [
+    "CQZSB-ENG-20261028-fefcd2fbebd708",
+    "CQZSB-ENG-MAY-BASE-REVIEW-12-11-04"
+  ],
+  "CQZSB-ENG-20261028-0846981cdf5697": [
+    "CQZSB-ENG-20261028-0846981cdf5697",
+    "CQZSB-ENG-MAY-BASE-REVIEW-12-11-05"
+  ],
+  "CQZSB-ENG-20261028-c16e11eae72f7f": [
+    "CQZSB-ENG-20261028-c16e11eae72f7f",
+    "CQZSB-ENG-MAY-BASE-REVIEW-12-11-06"
+  ],
+  "CQZSB-ENG-20261028-3d4c252b0907d6": [
+    "CQZSB-ENG-20261028-3d4c252b0907d6",
+    "CQZSB-ENG-MAY-BASE-REVIEW-12-12-01"
+  ],
+  "CQZSB-ENG-20261028-ccd6ad7c4984ec": [
+    "CQZSB-ENG-20261028-ccd6ad7c4984ec",
+    "CQZSB-ENG-MAY-BASE-REVIEW-12-12-02"
+  ],
+  "CQZSB-ENG-20261028-211b23f047df5a": [
+    "CQZSB-ENG-20261028-211b23f047df5a",
+    "ENG-FOUNDATION27-08-2-10"
+  ],
+  "CQZSB-ENG-20261028-576f963e147151": [
+    "CQZSB-ENG-20261028-576f963e147151",
+    "ENG-FOUNDATION27-08-2-11"
+  ],
+  "CQZSB-ENG-20261028-995be2493fcf10": [
+    "CQZSB-ENG-20261028-995be2493fcf10",
+    "ENG-FOUNDATION27-08-2-12"
+  ],
+  "CQZSB-ENG-20261028-c0356d53e48132": [
+    "CQZSB-ENG-20261028-c0356d53e48132",
+    "ENG-FOUNDATION27-08-11-15"
+  ],
+  "CQZSB-ENG-20261028-74b5cca71f7c0d": [
+    "CQZSB-ENG-20261028-74b5cca71f7c0d",
+    "ENG-FOUNDATION27-08-11-18"
+  ],
+  "CQZSB-ENG-20261028-63581985b51a38": [
+    "CQZSB-ENG-20261028-63581985b51a38",
+    "CQZSB-ENG-MAY-BASE-REVIEW-11-04-04"
+  ],
+  "CQZSB-ENG-20261028-550291ac0a39bf": [
+    "CQZSB-ENG-20261028-550291ac0a39bf",
+    "SPARK-EN-ARTICLE-NUMERAL-001"
+  ],
+  "CQZSB-ENG-20261028-c01d7d9576227b": [
+    "CQZSB-ENG-20261028-c01d7d9576227b",
+    "SPARK-EN-ARTICLE-NUMERAL-002"
+  ],
+  "CQZSB-ENG-20261028-ddbc672944833d": [
+    "CQZSB-ENG-20261028-ddbc672944833d",
+    "SPARK-EN-ARTICLE-NUMERAL-003"
+  ],
+  "CQZSB-ENG-20261028-72bae6a77f824e": [
+    "CQZSB-ENG-20261028-72bae6a77f824e",
+    "SPARK-EN-ARTICLE-NUMERAL-004"
+  ],
+  "CQZSB-ENG-20261028-814c16c0b7cbcf": [
+    "CQZSB-ENG-20261028-814c16c0b7cbcf",
+    "SPARK-EN-ARTICLE-NUMERAL-005"
+  ],
+  "CQZSB-ENG-20261028-47cbe3e431bfbc": [
+    "CQZSB-ENG-20261028-47cbe3e431bfbc",
+    "SPARK-EN-ARTICLE-NUMERAL-006"
+  ],
+  "CQZSB-ENG-20261028-9e444dbc713649": [
+    "CQZSB-ENG-20261028-9e444dbc713649",
+    "SPARK-EN-ARTICLE-NUMERAL-007"
+  ],
+  "CQZSB-ENG-20261028-058b9dcb815158": [
+    "CQZSB-ENG-20261028-058b9dcb815158",
+    "SPARK-EN-ARTICLE-NUMERAL-008"
+  ],
+  "CQZSB-ENG-20261028-253543656d672c": [
+    "CQZSB-ENG-20261028-253543656d672c",
+    "SPARK-EN-ARTICLE-NUMERAL-009"
+  ],
+  "CQZSB-ENG-20261028-7ad0191f6a7453": [
+    "CQZSB-ENG-20261028-7ad0191f6a7453",
+    "SPARK-EN-ARTICLE-NUMERAL-010"
+  ],
+  "CQZSB-ENG-20261028-931f9cb3d8a365": [
+    "CQZSB-ENG-20261028-931f9cb3d8a365",
+    "SPARK-EN-ARTICLE-NUMERAL-011"
+  ],
+  "CQZSB-ENG-20261028-2d87b615435da7": [
+    "CQZSB-ENG-20261028-2d87b615435da7",
+    "SPARK-EN-ARTICLE-NUMERAL-016"
+  ],
+  "CQZSB-ENG-20261028-4ee3ac37a66e86": [
+    "CQZSB-ENG-20261028-4ee3ac37a66e86",
+    "SPARK-EN-ARTICLE-NUMERAL-017"
+  ],
+  "CQZSB-ENG-20261028-d403da434d1c3b": [
+    "CQZSB-ENG-20261028-d403da434d1c3b",
+    "SPARK-EN-ARTICLE-NUMERAL-018"
+  ],
+  "CQZSB-ENG-20261028-6c4a5e52e15dd3": [
+    "CQZSB-ENG-20261028-6c4a5e52e15dd3",
+    "SPARK-EN-ARTICLE-NUMERAL-019"
+  ],
+  "CQZSB-ENG-20261028-935bc8e9fc964a": [
+    "CQZSB-ENG-20261028-935bc8e9fc964a",
+    "SPARK-EN-ARTICLE-NUMERAL-020"
+  ],
+  "CQZSB-ENG-20261028-401df5d6ea043d": [
+    "CQZSB-ENG-20261028-401df5d6ea043d",
+    "SPARK-EN-ARTICLE-NUMERAL-021"
+  ],
+  "CQZSB-ENG-20261028-3c1f261d2fd01c": [
+    "CQZSB-ENG-20261028-3c1f261d2fd01c",
+    "SPARK-EN-ARTICLE-NUMERAL-022"
+  ],
+  "CQZSB-ENG-20261028-8605ce149005eb": [
+    "CQZSB-ENG-20261028-8605ce149005eb",
+    "SPARK-EN-ARTICLE-NUMERAL-023"
+  ],
+  "CQZSB-ENG-20261028-63b421f319bcbf": [
+    "CQZSB-ENG-20261028-63b421f319bcbf",
+    "SPARK-EN-ARTICLE-NUMERAL-024"
+  ],
+  "CQZSB-ENG-20261028-717a542caf9731": [
+    "CQZSB-ENG-20261028-717a542caf9731",
+    "SPARK-EN-ARTICLE-NUMERAL-025"
+  ],
+  "CQZSB-ENG-20261028-b8952096eda71a": [
+    "CQZSB-ENG-20261028-b8952096eda71a",
+    "SPARK-EN-ARTICLE-NUMERAL-027"
+  ],
+  "CQZSB-ENG-20261028-604630ce69cb14": [
+    "CQZSB-ENG-20261028-604630ce69cb14",
+    "SPARK-EN-ARTICLE-NUMERAL-028"
+  ],
+  "CQZSB-ENG-20261028-b92ba463bf36a9": [
+    "CQZSB-ENG-20261028-b92ba463bf36a9",
+    "SPARK-EN-ARTICLE-NUMERAL-029"
+  ],
+  "CQZSB-ENG-20261028-c1526f454340c0": [
+    "CQZSB-ENG-20261028-c1526f454340c0",
+    "SPARK-EN-ARTICLE-NUMERAL-030"
+  ],
+  "CQZSB-ENG-20261028-7203f279856b03": [
+    "CQZSB-ENG-20261028-7203f279856b03",
+    "SPARK-EN-ARTICLE-NUMERAL-031"
+  ],
+  "CQZSB-ENG-20261028-bff1c0180a3c81": [
+    "CQZSB-ENG-20261028-bff1c0180a3c81",
+    "SPARK-EN-ARTICLE-NUMERAL-032"
+  ],
+  "CQZSB-ENG-20261028-ae0a597894aea0": [
+    "CQZSB-ENG-20261028-ae0a597894aea0",
+    "SPARK-EN-ARTICLE-NUMERAL-033"
+  ],
+  "CQZSB-ENG-20261028-172147fa27473c": [
+    "CQZSB-ENG-20261028-172147fa27473c",
+    "SPARK-EN-ARTICLE-NUMERAL-034"
+  ],
+  "CQZSB-ENG-20261028-acadf24cf4c562": [
+    "CQZSB-ENG-20261028-acadf24cf4c562",
+    "SPARK-EN-ARTICLE-NUMERAL-035"
+  ],
+  "CQZSB-ENG-20261028-45c211f1a221da": [
+    "CQZSB-ENG-20261028-45c211f1a221da",
+    "SPARK-EN-ARTICLE-NUMERAL-036"
+  ],
+  "CQZSB-ENG-20261028-eee6776d8ce1fa": [
+    "CQZSB-ENG-20261028-eee6776d8ce1fa",
+    "SPARK-EN-ARTICLE-NUMERAL-037"
+  ],
+  "CQZSB-ENG-20261028-90a490ac4de5e4": [
+    "CQZSB-ENG-20261028-90a490ac4de5e4",
+    "SPARK-EN-ARTICLE-NUMERAL-038"
+  ],
+  "CQZSB-ENG-20261028-87049d455e41a2": [
+    "CQZSB-ENG-20261028-87049d455e41a2",
+    "SPARK-EN-ARTICLE-NUMERAL-039"
+  ],
+  "CQZSB-ENG-20261028-e58b203c37ebc6": [
+    "CQZSB-ENG-20261028-e58b203c37ebc6",
+    "SPARK-EN-ARTICLE-NUMERAL-040"
+  ]
+};
+  function mergeReviewedEnglishDuplicates(list) {
+    const byId = new Map(list.map(question => [question.id, question]));
+    const removed = new Set();
+    const normalize = value => String(value ?? '').trim()
+      .replace(/\s*_{2,}\s*/g, ' ____ ').replace(/\s+/g, ' ').trim();
+    const protectedEdit = id => ['stem','options','answer','verifiedAnswer','practiceExcluded']
+      .some(key => Object.hasOwn(state.edits?.[id] || {}, key));
+    const eligible = question => question?.subject === '英语' && question.type === '单选题'
+      && !question.autoGradeDisabled && !question.needsReview && !question.sourceGradingDispute
+      && !question.practiceExcluded && !(question.aliases || [question.id]).some(protectedEdit);
+    const answerKey = question => question.verifiedAnswer || question.sourceAnswer || question.answer;
+    for (const [root, ids] of Object.entries(englishReviewedDuplicateGroups)) {
+      const target = byId.get(root);
+      if (!eligible(target)) continue;
+      for (const id of ids) {
+        if (id === root) continue;
+        const member = byId.get(id);
+        if (!eligible(member) || normalize(member.stem) !== normalize(target.stem)) continue;
+        const options = Object.entries(member.options || {});
+        const targetOptions = Object.entries(target.options || {});
+        if (options.length !== targetOptions.length || !options.length) continue;
+        const map = {};
+        for (const [letter, value] of options) {
+          const matches = targetOptions.filter(([, text]) => normalize(text) === normalize(value));
+          if (matches.length === 1) map[letter] = matches[0][0];
+        }
+        if (Object.keys(map).length !== options.length || new Set(Object.values(map)).size !== options.length
+          || !map[answerKey(member)] || map[answerKey(member)] !== answerKey(target)) continue;
+        const aliases = member.aliases || [member.id];
+        if (aliases.some(alias => target.aliases.includes(alias))) continue;
+        const remaps = {...target.optionRemaps};
+        for (const alias of aliases) {
+          const oldMap = member.optionRemaps?.[alias];
+          remaps[alias] = oldMap
+            ? Object.fromEntries(Object.entries(oldMap).map(([letter, value]) =>
+                [letter, typeof value === 'string' ? (map[value] ?? value) : value]))
+            : map;
+        }
+        target.optionRemaps = remaps;
+        target.aliases = [...target.aliases, ...aliases];
+        target.occurrences = [...(target.occurrences || []), ...(member.occurrences || [member])];
+        target.sourceImageRefs = [...new Set([...(target.sourceImageRefs || []), ...(member.sourceImageRefs || [])])];
+        target.guessed ||= member.guessed;
+        for (const status of ['错误','蒙对','正确','已完成']) {
+          if (target.groupStatus === status || member.groupStatus === status) {
+            target.groupStatus = status;
+            break;
+          }
+        }
+        removed.add(id);
+      }
+    }
+    // Update this list in place so every consumer uses the same alias resolution.
+    if (removed.size) list.splice(0, list.length, ...list.filter(question => !removed.has(question.id)));
+  }
+
   const all = () => {
     if(renderQuestionsCache)return renderQuestionsCache;
     const groups=new Map();
@@ -109,7 +954,9 @@
     const customRemaps=window.ChapterDedupCore.mergeCustom(groups,customIds,window.CompletionCore.choiceKey);
     const result=[...groups.values()].map(members=>{
       const target=members.find(q=>q.subject==='计算机'&&Object.hasOwn(r19?.targetKeys||{},q.id)&&members.some(row=>activeRoute(row.id)?.after===q.id));
-      const rep=target||members[0];
+      const retainedMath=members[0].subject==='高等数学'?members.filter(row=>!window.BookDirectory.disabledMathSource(row)):members;
+      if(!retainedMath.length)return null;
+      const rep=target||retainedMath[0];
       const storedOptionRemaps=sourceFixes.optionRemaps?.[rep.id];
       const extraOptionRemaps=customRemaps.get(rep.id);
       let optionRemaps=extraOptionRemaps?{...storedOptionRemaps,...extraOptionRemaps}:storedOptionRemaps;
@@ -135,13 +982,44 @@
       const groupStatus=statuses.includes('错误')||historicalAttempts.some(a=>a.result==='不会')?'错误':statuses.includes('蒙对')?'蒙对':statuses.includes('正确')?'正确':statuses.includes('已完成')?'已完成':'待核查';
       const pics=[...new Set(members.flatMap(q=>q.sourceImageRefs?.length?q.sourceImageRefs:(q.image?[q.image]:[])))];
       const wrongWithNote=members.find(q=>(state.edits[q.id]?.firstStatus??q.firstStatus)==='错误'&&(q.memo||q.analysis));
-      return {...rep,practiceExcluded:state.edits[rep.id]?.practiceExcluded===true,...(recoveredBookCode?{bookCode:recoveredBookCode}:{}),questionImage:members.find(q=>q.qb202Figure)?.qb202Figure||members.find(q=>q.questionImage)?.questionImage,stemImage,memo:wrongWithNote?.memo??rep.memo,analysis:rep.choiceReview?rep.analysis:(wrongWithNote?.analysis??rep.analysis),groupStatus,aliases,occurrences:members,optionRemaps,
+      return {...rep,practiceExcluded:state.edits[rep.id]?.practiceExcluded===true,...(recoveredBookCode?{bookCode:recoveredBookCode}:{}),questionImage:members.find(q=>q.qb202Figure)?.qb202Figure||members.find(q=>q.questionImage)?.questionImage,stemImage,memo:wrongWithNote?.memo??rep.memo,analysis:rep.mathR19||rep.choiceReview?rep.analysis:(wrongWithNote?.analysis??rep.analysis),groupStatus,aliases,occurrences:members,optionRemaps,
         sourceImageRefs:pics,guessed:members.some(x=>x.guessed),
         sourceGradingDispute:members.some(x=>x.sourceGradingDispute), autoGradeDisabled:members.some(x=>x.autoGradeDisabled), issue:members.some(x=>x.issue), needsReview:members.some(x=>x.needsReview),
         related:members.length>1 ? members.length+' 次题源/作答记录已合并；任意一次错，按错优先统计。' : rep.related};
     });
-    renderQuestionsCache=result;
-    return result;
+    const u=window.FourUpdates, list=result.filter(Boolean), by=new Map(list.map(q=>[q.id,q])),used=new Set(list.flatMap(q=>q.aliases||[q.id]));
+    for(const q of list){
+      const d=u.en[q.id]||u.computer[q.id];if(!d)continue;
+      const edit=state.edits?.[q.id]||{};
+      if(['stem','options','verifiedAnswer','answer'].some(k=>Object.hasOwn(edit,k)))continue;
+      for(const [k,v] of Object.entries(d))if(!Object.hasOwn(edit,k))q[k]=v;
+    }
+    for(const [id,[rid,m]] of Object.entries(u.alias)){const q=by.get(rid);if(!q||used.has(id))continue;q.aliases=[...(q.aliases||[rid]),id];q.optionRemaps={...q.optionRemaps,[id]:m};used.add(id)}
+    for(const [root,m] of u.groups)for(const id of Object.keys(m))if(id!==root&&by.get(root)?.e27Key&&by.get(id)?.e27Key)by.get(id).reuseRoot=root;
+    for(const q of list){const src=window.gong26Refs?.[q.id];if(src){q.occurrences=[...(q.occurrences||[]),src];q.aliases=[...(q.aliases||[q.id]),src.id];q.gongSources=[...(q.gongSources||[]),{groupQuestion:src.sourceNo,bookLocations:[src.referenceUrl,src.answerSourcePath]}]}}
+    {const refs={"CQZSB-GONG8-SPEED-R1-26-001": [1, ["gong8-lecture/book-text/06.html#gong8-sync-06-0001", "gong8-lecture/book-text/06.html#gong8-sync-06-0002"], "63"], "CQZSB-GONG8-SPEED-R1-26-002": [2, ["gong8-lecture/book-text/06.html#gong8-sync-06-0003"], "38"], "CQZSB-GONG8-SPEED-R1-26-003": [3, ["gong8-lecture/book-text/06.html#gong8-sync-06-0004", "gong8-lecture/book-text/06.html#gong8-sync-06-0005"], "38"], "CQZSB-GONG8-SPEED-R1-26-004": [4, ["gong8-lecture/book-text/06.html#gong8-sync-06-0006"], "38"], "CQZSB-GONG8-SPEED-R1-26-005": [5, ["gong8-lecture/book-text/06.html#gong8-sync-06-0007"], "38"], "CQZSB-GONG8-SPEED-R1-26-006": [6, ["gong8-lecture/book-text/06.html#gong8-sync-06-0008"], "38"], "CQZSB-GONG8-SPEED-R1-26-007": [7, ["gong8-lecture/book-text/06.html#gong8-sync-06-0009"], "38"], "CQZSB-GONG8-SPEED-R1-26-008": [8, ["gong8-lecture/book-text/06.html#gong8-sync-06-0010"], "38"], "CQZSB-GONG8-SPEED-R1-26-009": [9, ["gong8-lecture/book-text/06.html#gong8-sync-06-0011"], "38"], "TANG27-28-011-008": [10, ["gong8-lecture/book-text/06.html#gong8-sync-06-0012"], "38"], "TANG27-28-023-018": [11, ["gong8-lecture/book-text/06.html#gong8-sync-06-0015"], "38"], "CQZSB-GONG8-SPEED-R1-26-012": [12, ["gong8-lecture/book-text/06.html#gong8-sync-06-0014"], "38"], "CQZSB-GONG8-SPEED-R1-26-013": [13, ["gong8-lecture/book-text/06.html#gong8-sync-06-0013"], "38"], "CQZSB-GONG8-SPEED-R1-26-014": [14, ["gong8-lecture/book-text/06.html#gong8-sync-06-0021"], "38"], "CQZSB-GONG8-SPEED-R1-26-015": [15, ["gong8-lecture/book-text/06.html#gong8-sync-06-0016"], "38"], "TANG27-28-018-014": [16, ["gong8-lecture/book-text/06.html#gong8-sync-06-0017"], "38"], "CQZSB-GONG8-SPEED-R1-26-017": [17, ["gong8-lecture/book-text/06.html#gong8-sync-06-0018"], "38"], "CQZSB-GONG8-SPEED-R1-26-018": [18, ["gong8-lecture/book-text/06.html#gong8-sync-06-0019", "gong8-lecture/book-text/06.html#gong8-sync-06-0020"], "38"], "TANG27-28-019-015": [19, ["gong8-lecture/book-text/06.html#gong8-sync-06-0022"], "38"], "CQZSB-GONG8-SPEED-R1-26-020": [20, ["gong8-lecture/book-text/06.html#gong8-sync-06-0023"], "39"], "CQZSB-GONG8-SPEED-R1-26-021": [21, ["gong8-lecture/book-text/06.html#gong8-sync-06-0024"], "39"], "CQZSB-GONG8-SPEED-R1-26-022": [22, ["gong8-lecture/book-text/06.html#gong8-sync-06-0025", "gong8-lecture/book-text/06.html#gong8-sync-06-0026"], "39"], "CQZSB-GONG8-SPEED-R1-26-023": [23, ["gong8-lecture/book-text/06.html#gong8-sync-06-0027"], "39"], "CQZSB-GONG8-SPEED-R1-26-024": [24, ["gong8-lecture/book-text/06.html#gong8-sync-06-0028", "gong8-lecture/book-text/06.html#gong8-sync-06-0029"], "39"], "TANG27-28-036-006": [25, ["gong8-lecture/book-text/06.html#gong8-sync-06-0031"], "39"], "CQZSB-GONG8-SPEED-R1-26-026": [26, ["gong8-lecture/book-text/06.html#gong8-sync-06-0030"], "39"], "CQZSB-GONG8-SPEED-R1-26-027": [27, ["gong8-lecture/book-text/06.html#gong8-sync-06-0032"], "39"], "CQZSB-GONG8-SPEED-R1-26-028": [28, ["gong8-lecture/book-text/06.html#gong8-sync-06-0033"], "39"], "CQZSB-GONG8-SPEED-R1-26-029": [29, ["gong8-lecture/book-text/06.html#gong8-sync-06-0034"], "39"], "CQZSB-GONG8-SPEED-R1-26-030": [30, ["gong8-lecture/book-text/06.html#gong8-sync-06-0035"], "39"], "TANG27-28-042-011": [31, ["gong8-lecture/book-text/06.html#gong8-sync-06-0036"], "39"], "TANG27-28-046-015": [32, ["gong8-lecture/book-text/06.html#gong8-sync-06-0037"], "39"], "KUKE-COMP-P93-1-002": [33, ["gong8-lecture/book-text/06.html#gong8-sync-06-0038"], "39"], "CQZSB-GONG8-SPEED-R1-26-034": [34, ["gong8-lecture/book-text/06.html#gong8-sync-06-0039"], "39"], "CQZSB-GONG8-SPEED-R1-26-035": [35, ["gong8-lecture/book-text/06.html#gong8-sync-06-0040"], "39"], "CQZSB-GONG8-SPEED-R1-26-036": [36, ["gong8-lecture/book-text/06.html#gong8-sync-06-0041"], "39"], "TANG27-28-045-014": [37, ["gong8-lecture/book-text/06.html#gong8-sync-06-0042"], "39"], "CQZSB-GONG8-SPEED-R1-26-038": [38, ["gong8-lecture/book-text/06.html#gong8-sync-06-0043"], "39"]};
+    for(const item of list){
+      const rec=refs[item.id];if(!rec)continue;
+      const [no,urls,point]=rec,src=window.gong26Refs?.[item.id];
+      const entry={groupQuestion:src?.sourceNo||'第26组第'+no+'题',bookLocations:urls,point};
+      if(src)item.gongSources.at(-1).bookLocations.push(...urls);
+      else {item.gongSources=[...(item.gongSources||[]),entry];item.gong26Point=point}
+      if(no===25)item.g26SourceNote='第26组第25题据图6.3选D，传输层。旧卷D项疑有OCR串行，原文保留。';
+      if((no===32||no===37)&&!item.verifiedAnswer&&!item.sourceAnswer&&!state.edits?.[item.id])item.verifiedAnswer=no===32?'传输':'TCP';
+    }}
+    for(const item of list){
+      const src=window.gong2728Refs?.[item.id];
+      if(!src)continue;
+      item.occurrences=[...(item.occurrences||[]),src];
+      item.aliases=[...(item.aliases||[item.id]),src.id];
+      item.gongSources=[...(item.gongSources||[]),...src.gongSources];
+      if(!Object.hasOwn(state.edits?.[item.id]||{},'analysis'))
+        item.analysis=[item.analysis,'龚8速刷 · '+src.sourceNo+'解析\n'+src.analysis].filter(Boolean).join('\n\n');
+    }
+    window.PrepConjImport?.apply(list);
+    mergeReviewedEnglishDuplicates(list);
+    renderQuestionsCache=list;
+    return renderQuestionsCache;
   };
   const change = (q, key) => state.edits[q.id]?.[key] ?? q[key];
   function questionEdit(q,key){
@@ -200,7 +1078,35 @@
   const firstStatus = q => q.groupStatus || change(q,'firstStatus');
   const pointOf = q => change(q,'point') || '未分类';
   const topicOf = q => {const t=change(q,'topic') || '未分类';return /函数/.test(t)?'函数':t;};
-  const attempts = q => {if(attemptEventsCache.has(q.id))return attemptEventsCache.get(q.id);const events=(q.aliases||[q.id]).flatMap(id=>Array.isArray(state.attempts[id])?state.attempts[id].filter(event=>!paperPracticeEvidence(id,event)).map(event=>window.StudyCore.remapChoiceRecord(event,q.optionRemaps?.[id])):[]).filter(e=>!state.ui.cleanStart||e.historyRestored||!e.importedEvidence&&!e.originalTimeUnknown&&!e.viewOnly).sort(window.CompletionCore.compare);attemptEventsCache.set(q.id,events);return events;};
+  const exampleQuestionLinks={"JY-2-例2":["CQZSB-PAPER-170-40"],"JY-5-练习1":["CQZSB-PAPER-167-32"],"JY-6-例1":["CQZSB-PAPER-166-25"],"JY-8-例4":["CQZSB-PAPER-164-22"],"JY-9-练习1":["CQZSB-PAPER-163-17"],"JY-10-选择1":["CQZSB-PAPER-162-09"],"JY-10-选择2":["CQZSB-PAPER-162-10"],"JY-10-选择4":["CQZSB-PAPER-162-12"],"JY-10-填空1":["CQZSB-PAPER-162-14"],"JY-11-计算4":["CQZSB-PAPER-161-08"],"JY-14-例3":["CQZSB-AUDIT-4b9291c23a597ab8"],"JY-14-例4":["CQZSB-AUDIT-8f3909070e629742"],"JY-18-例5":["CQZSB-AUDIT-f2d83c749104cc87"],"JY-20-例3":["CQZSB-AUDIT-6aebf45617fe9ec0"],"JY-27-例4":["CQZSB-AUDIT-4d1bf18f68ee891a"],"JY-28-例7":["CQZSB-AUDIT-f4131cba79e06293"],"JY-28-例8":["CQZSB-AUDIT-572956ebe4519362"],"JY-32-节后填空8":["CQZSB-AUDIT-59707468109a4d74"],"QFW-1-例15":["CQZSB-WORK-155-019"],"LSX-1-选择23":["CQZSB-B2-D01-094-BF-MATH-23"],"LSX-1-选择28":["CQZSB-B2-D11-BF-MATH-FUNC-SEL-28-21"],"LSX-1-选择29":["CQZSB-B2-D11-BF-MATH-FUNC-SEL-29-22"],"LSX-1-计算6":["CQZSB-B2-D11-BF-MATH-FUNC-CALC-6-52"],"LSX-1-计算9":["CQZSB-B2-D11-BF-MATH-FUNC-CALC-9-55"],"QFW-2-例3":["CQZSB-AUDIT-b84708c20765f74a"],"LSX-2-选择29":["CQZSB-20261027-b837103dd35ff6"],"LSX-3-证明9":["MATH-C1-20261104-39"]};
+  const exampleLinksByQuestion=new Map();
+  for(const [exampleId,questionIds] of Object.entries(exampleQuestionLinks)){
+    for(const id of questionIds){
+      if(!exampleLinksByQuestion.has(id))exampleLinksByQuestion.set(id,[]);
+      exampleLinksByQuestion.get(id).push(exampleId);
+    }
+  }
+  function linkedExampleEvents(q){
+    const ids=new Set([q.id,...(q.aliases||[])].flatMap(id=>exampleLinksByQuestion.get(id)||[]));
+    if(!ids.size)return [];
+    const marks=new Map();
+    for(const [key,entry] of Object.entries(state.ui.mathM115?.records||{})){
+      const match=/^example:[^:]+:(read|mastered):(.+)$/.exec(key);
+      if(!match)continue;
+      const id=match[2].split(' · ').at(-1).trim();
+      if(!ids.has(id))continue;
+      const byKind=marks.get(id)||{};
+      if(!byKind[match[1]]||entry.at>byKind[match[1]].at)byKind[match[1]]=entry;
+      marks.set(id,byKind);
+    }
+    return [...marks].flatMap(([id,{mastered,read}])=>{
+      if(!mastered?.read&&!read?.read)return [];
+      const at=mastered?.read?mastered.at:[read.at,mastered?.at||''].sort().at(-1);
+      return [{eventId:'example-link:'+id,at,result:mastered?.read?'会了':'不会',answer:'',
+        note:'来自同题例题 '+id+' · '+(mastered?.read?'已掌握':'仅看完')}];
+    });
+  }
+  const attempts = q => {if(attemptEventsCache.has(q.id))return attemptEventsCache.get(q.id);const events=(q.aliases||[q.id]).flatMap(id=>Array.isArray(state.attempts[id])?state.attempts[id].filter(event=>!paperPracticeEvidence(id,event)).map(event=>window.StudyCore.remapChoiceRecord(event,q.optionRemaps?.[id])):[]).concat(linkedExampleEvents(q)).filter(e=>!state.ui.cleanStart||e.historyRestored||!e.importedEvidence&&!e.originalTimeUnknown&&!e.viewOnly).sort(window.CompletionCore.compare);attemptEventsCache.set(q.id,events);return events;};
   const wrongCount = q => window.WrongCount.count(q,attempts(q),state.edits);
   const isGuessed = q => q.guessed || firstStatus(q)==='蒙对';
   const verdict=q=>window.AnswerJudgement.current(q,attempts(q));
@@ -269,7 +1175,7 @@
     return ['待判定','warn'];
   };
   const countStatus = s => all().filter(q=>s==='错误'?isMistake(q):s==='正确'?isCorrectOnly(q):firstStatus(q)===s).length;
-  async function save(){renderQuestionsCache=null;practiceQuestionsCache=null;dailyQuestionsCache=null;learningBookQuestionsCache=null;directoryQuestionsCache.clear();attemptEventsCache.clear();if(resetInProgress)return false;storageOkay=await persistence.save(state);return storageOkay;}
+  async function save(){renderQuestionsCache=null;practiceQuestionsCache=null;dailyQuestionsCache=null;learningBookQuestionsCache=null;directoryQuestionsCache.clear();attemptEventsCache.clear();if(resetInProgress)return false;storageOkay=await persistence.save(state);if(storageOkay&&window.JournalAccount?.isSignedIn()){window.JournalAccount.save(state).catch(error=>console.warn("云端保存未完成",error));}return storageOkay;}
 
   let toastTimer;
   function toast(s){const el=$('toast');el.textContent=s;el.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('visible'),3800);}
@@ -382,7 +1288,7 @@
     }).join('') : '<div class="empty-state"><h3>没有符合条件的题目</h3><p>可以清除筛选条件，或添加新的题目。</p></div>';
     $('questionList').scrollTop=oldScroll;
   }
-  const answerValue=q=>(q.verifiedAnswer||q.sourceAnswer||'').trim();
+  const answerValue=q=>(q.mathR19?.choice===null?'':q.verifiedAnswer||q.sourceAnswer||'').trim();
   function answerChoice(q){const audited=window.IndividualAudit?.choices(q);if(audited)return audited.join('');return window.StudyCore.answerKey({...q,audit:hasAuditIssue(q)});}
   async function setPracticeExcluded(id,excluded,activeSession){
     const previousEdit=state.edits[id],previousSession=state.ui.studySession;
@@ -408,19 +1314,19 @@
     const opt=Object.entries(q.options||{}).filter(([k,v])=>v);
     const optionMarks=window.OptionCore.normalize(questionEdit(q,'optionMarks'),opt.map(([letter])=>letter));
     const optionsHTML=window.OptionUI.render(q,{answer:selectedOption,marks:optionMarks,revealed:showAnswer,key:answerChoice(q),format:txt=>mathText(q,txt)});
-    const pics=(q.sourceImageRefs||[]).filter(x=>/^images\/[a-z0-9-]+\.(png|jpg|jpeg|webp)$/.test(x));
+    const pics=(q.sourceImageRefs||[]).filter(x=>/^images\/[a-z0-9-]+\.(png|jpg|jpeg|webp)$/.test(x)||(q.id.startsWith('BF-FAST-CTE-')&&/^source-papers\/blueforest-20261210\/\d{2}\.jpg$/.test(x)));
     const original=pics.length?`<div class="detail-section"><button class="collapsible" type="button" id="imageToggle">原始截图（${pics.length}张） <span>${showImage?'收起 −':'展开 ＋'}</span></button>${showImage?pics.map((pic,idx)=>`<figure class="screen-figure"><img src="${escape(pic)}" loading="lazy" alt="原始截图${idx+1}" /></figure>`).join(''):''}</div>`:'';
-    const memoList=[q.memo?`<div class="memo-box"><span class="mini-label">你当时的记录</span><p>${escape(q.memo)}</p></div>`:'',q.analysis?`<div class="memo-box"><span class="mini-label">考点与错因分析</span><p>${mathText(q,q.analysis)}</p></div>`:''].join('');
+    const memoList=[q.memo?`<div class="memo-box"><span class="mini-label">你当时的记录</span><p>${escape(q.memo)}</p></div>`:'',q.analysis?`<div class="memo-box"><span class="mini-label">考点与错因分析</span><p ${q.officialAnswerPage?'style="white-space:pre-line"':''}>${mathText(q,q.analysis)}</p></div>`:''].join('');
     const reviewHistory=attempts(q).slice(-7).reverse().map(a=>`<div class="history-item"><strong>${escape(a.result)}</strong> · ${escape(dateStr(a.at))}${a.answer?' · 作答 '+escape(a.answer):''}${a.note?' · '+escape(concise(a.note,120)):''}</div>`).join('');
     const customMemo=noteDrafts[q.id] ?? questionEdit(q,'notes') ?? '';
     if(window.MathJax?.typesetClear)window.MathJax.typesetClear([$ ('detail')]);
     $('detail').innerHTML=`
-      ${window.AnswerJudgement.render(q,attempts(q))}${feedback}${q.practiceExcluded?'<button type="button" class="btn neutral" id="restorePracticeQuestion">恢复刷题</button>':''}<div class="detail-heading"><span class="wrong-count" data-wrong-count="${wrongCount(q)}">累计错了 ${wrongCount(q)} 次</span><div><div class="pathline">${escape(q.subject)} / ${escape(topicOf(q))} / ${escape(q.batch||'手动记录')} · 编号 ${escape(q.seq)}</div><h2>${escape(pointOf(q))}</h2><p class="knowledge-assignment" data-knowledge-assignment>${escape(window.KnowledgeCore.classify({...q,point:pointOf(q)}).label)}</p><p class="fine-note">题源：${escape(q.source||'未记录')}</p><div class="pills"><span class="pill">${escape(q.type)}</span><span class="pill">难度：${escape(q.difficulty||'待分级')}</span><span class="pill">${escape(q.sourceNo||'原题')}</span><span class="status-chip ${style}">历史：${escape(badge)}</span><span class="pill">当前：${escape(currentState(q))}</span>${hasRegression(q)?'<span class="status-chip bad">先对后错 · 历史保留</span>':''}${hasAuditIssue(q)?'<span class="status-chip warn">题源核查说明</span>':''}${q.related?'<span class="pill">同题重做</span>':''}</div></div></div>
+      ${window.AnswerJudgement.render(q,attempts(q))}${feedback}${q.practiceExcluded?'<button type="button" class="btn neutral" id="restorePracticeQuestion">恢复刷题</button>':''}<div class="detail-heading"><span class="wrong-count" data-wrong-count="${wrongCount(q)}">累计错了 ${wrongCount(q)} 次</span><div><div class="pathline">${escape(q.subject)} / ${escape(topicOf(q))} / ${escape(q.batch||'手动记录')} · 编号 ${escape(q.seq)}</div><h2>${escape(pointOf(q))}</h2>${/^CQZSB-GONG8-SPEED-R1-(24|25)-/.test(q.id)&&/^gong8-lecture\/book-text\/05\.html#p\d+$/.test(q.bookTextUrl||'')?`<p class="fine-note"><a href="${escape(q.bookTextUrl)}" target="_blank" rel="noopener">查看龚8原书对应挖空</a></p>`:''}<p class="knowledge-assignment" data-knowledge-assignment>${escape(window.KnowledgeCore.classify({...q,point:pointOf(q)}).label)}</p><p class="fine-note">题源：${escape(q.source||'未记录')}</p><div class="pills"><span class="pill">${escape(q.type)}</span><span class="pill">难度：${escape(q.difficulty||'待分级')}</span><span class="pill">${escape(q.sourceNo||'原题')}</span><span class="status-chip ${style}">历史：${escape(badge)}</span><span class="pill">当前：${escape(currentState(q))}</span>${hasRegression(q)?'<span class="status-chip bad">先对后错 · 历史保留</span>':''}${hasAuditIssue(q)?'<span class="status-chip warn">题源核查说明</span>':''}${q.related?'<span class="pill">同题重做</span>':''}</div></div></div>
       ${window.JournalMindmaps?.questionEntry(q)||''}${window.QuestionAssist?.render({...q,events:attempts(q)},all().map(x=>({...x,events:attempts(x)})))||''}${window.QuestionCompare?.entry({...q,wrongCount:wrongCount(q)})||''}${window.ExerciseVocabUI?.entry(q)||''}
       <div class="detail-section"><h3 class="section-title">原题 · 完整题干</h3><div class="stem">${mathText(q,q.stem)}</div>${/^english-wu-sources\/[0-9-]+\.webp$/.test(q.stemImage||"")?`<figure class="screen-figure"><img src="${escape(q.stemImage)}" alt="题目原图"></figure>`:""}${q.questionImage&&/^images\/[a-z0-9-]+\.(png|jpg|jpeg|webp)$/.test(q.questionImage)?`<figure class="screen-figure"><img src="${escape(q.questionImage)}" alt="题目所需接口图" /></figure>`:''}${q.examFigure&&/^math-exams\/[A-Za-z0-9_.\/-]+\.(?:png|jpe?g|webp)$/i.test(q.examFigure)&&!q.examFigure.includes('..')?`<figure class="screen-figure"><img src="${escape(q.examFigure)}" alt="原卷题图" /></figure>`:''}${optionsHTML}${window.EnglishPhraseUI?.render({...q,events:attempts(q)})||''}${opt.length?'<p class="fine-note">答案明确的单选题选完即自动判分并保存；首次作答不变。</p>':''}</div>
       <div class="detail-section family-method"><h3 class="section-title">所属题型 · ${escape(spec.name)}</h3><p><strong>共同方法：</strong>${mathText(q,spec.method)}</p><p><strong>易错提醒：</strong>${mathText(q,spec.trap)}</p><button class="mini-link" id="openSameFamily" type="button">统计并查看本类题目</button></div>
       <div class="detail-section"><h3 class="section-title">第一次作答记录</h3><div class="record-strip"><div class="record-box"><span class="mini-label">其中一次答案</span><span class="record-value">${mathText(q,q.ownAnswer||'未记录')}</span></div><div class="record-box"><span class="mini-label">错优先结果</span><span class="record-value">${escape(badge)}</span></div><div class="record-box"><span class="mini-label">知识点</span><span class="record-value">${escape(pointOf(q))}</span></div></div>${memoList||'<p class="fine-note">当时没有记录额外错因。</p>'}${q.occurrences?.length>1?`<div class="memo-box"><span class="mini-label">全部来源与历次作答（错优先统计）</span>${q.occurrences.map(o=>`<p>${escape(o.batch||'')} · ${escape(o.source||'')} · ${escape(o.firstStatus||'待核查')} · ${escape(o.ownAnswer||o.memo||'未记录答案')}</p>`).join('')}</div>`:''}</div>
-      <div class="detail-section"><button class="collapsible" id="answerToggle" type="button">${q.subject==='英语'?'题目翻译 / 详细解析 / 选项辨析':'答案 / 解析与核查'} <span>${showAnswer?'收起 −':'查看 ＋'}</span></button>${showAnswer?`<div class="answer-content"><p class="answer-line">${mathText(q,answer||'暂无可靠参考答案')}</p>${q.verifiedAnswer?`<p>独立核查：${mathText(q,q.verifiedAnswer)}</p><p>原平台给出：${mathText(q,q.sourceAnswer||'未显示')}</p>`:''}${q.subject==='英语'?`<p class="fine-note">核对依据：${escape(q.answerQuality||'')}</p>`:''}${q.referenceUrl&&String(q.referenceUrl).startsWith('https://')?`<p><a href="${escape(q.referenceUrl)}" target="_blank" rel="noopener">查看用法核对依据</a></p>`:''}${(q.subject==='计算机'||(q.subject==='英语'&&!window.EnglishLesson?.get(q)))&&q.analysis?`<p>${mathText(q,q.analysis)}</p>`:''}${q.questionNote?`<p>核查备注：${mathText(q,q.questionNote)}</p>`:''}${/^english-2027\/27-foundation\/[a-f0-9]{20}\.pdf#page=\d+$/.test(q.foundationSource||'')?'<p><a href="'+escape(q.foundationSource)+'" target="_blank" rel="noopener">核对 27 基础评讲原页</a></p>':''}${q.answerSourcePath?`<p><a href="${escape(q.answerSourcePath)}#page=${Number(q.answerSourcePage)}" target="_blank">查看对应官方答案页</a></p>`:''}${hasAuditIssue(q)?`<p class="answer-issue">核查状态：${escape(q.answerQuality||'尚待核对')}。请优先对照原图，不自动判定未经核查的答案。</p>`:''}${window.EnglishLesson?.render(q)||''}${window.MathLesson?.render(q)||''}${!window.EnglishLesson?.get(q)&&!window.MathLesson?.get(q)&&!q.analysis&&!q.questionNote?'<p class="fine-note">此批记录保留原题和原始备注，未另行编造标准解析。</p>':''}</div>`:''}</div>
+      <div class="detail-section"><button class="collapsible" id="answerToggle" type="button">${q.subject==='英语'?'题目翻译 / 详细解析 / 选项辨析':'答案 / 解析与核查'} <span>${showAnswer?'收起 −':'查看 ＋'}</span></button>${showAnswer?`<div class="answer-content"><p class="answer-line">${mathText(q,answer||'暂无可靠参考答案')}</p>${q.verifiedAnswer?`<p>独立核查：${mathText(q,q.verifiedAnswer)}</p><p>原平台给出：${mathText(q,q.sourceAnswer||'未显示')}</p>`:''}${q.subject==='英语'?`<p class="fine-note">核对依据：${escape(q.answerQuality||'')}</p>`:''}${q.id.startsWith('BF-FAST-CTE-')&&Number.isInteger(q.officialAnswerPage)?`<p><a href="source-papers/blueforest-20261210/translation-official-answers.pdf#page=${q.officialAnswerPage}" target="_blank" rel="noopener">查看官方答案 PDF · 第 ${q.officialAnswerPage} 页</a></p>`:''}${q.referenceUrl&&(String(q.referenceUrl).startsWith('https://')||/^source-papers\/tang-2027\/paper-\d{2}\.pdf#page=\d+$/.test(q.referenceUrl))?`<p><a href="${escape(q.referenceUrl)}" target="_blank" rel="noopener">${q.referenceUrl.startsWith('source-papers/')?'查看老唐原题 PDF':'查看用法核对依据'}</a></p>`:''}${(q.subject==='计算机'||(q.subject==='英语'&&!window.EnglishLesson?.get(q)))&&q.analysis?`<p ${q.officialAnswerPage?'style="white-space:pre-line"':''}>${mathText(q,q.analysis)}</p>`:''}${window.MayR29Evidence?.render(q)||''}${q.questionNote?`<p>核查备注：${mathText(q,q.questionNote)}</p>`:''}${/^english-2027\/27-foundation\/[a-f0-9]{20}\.pdf#page=\d+$/.test(q.foundationSource||'')?'<p><a href="'+escape(q.foundationSource)+'" target="_blank" rel="noopener">核对 27 基础评讲原页</a></p>':''}${(q.gongSources||[]).filter(x=>/^第2[78]组第/.test(x.groupQuestion||'')&&x.bookLocations?.[0]?.startsWith('computer-special/gong8-speed-')).map(x=>`<p class="fine-note">${escape(x.groupQuestion.split(' · 原题')[0])}　${x.bookLocations.filter(url=>/^(computer-special\/gong8-speed-2[78]-p[0-9]+-p[0-9]+\.pdf#page=[0-9]+|gong8-lecture\/book-text\/06\.html#g8-speed-p[0-9]+-[0-9]+)$/.test(url)).map((url,i)=>`<a target="_blank" rel="noopener" href="${escape(url)}">${i===0?'原题 PDF':i===1?'解析 PDF':'龚8 原书 P'+Number(url.match(/-p([0-9]+)/)?.[1])}</a>`).join('　')}</p>`).join('')}${q.answerSourcePath&&!/^CQZSB-GONG8-SPEED-R1-2[78]-/.test(q.id)?`<p><a href="${escape(q.answerSourcePath)}#page=${Number(q.answerSourcePage)}" target="_blank">查看对应官方答案页</a></p>`:''}${hasAuditIssue(q)?`<p class="answer-issue">核查状态：${escape(q.answerQuality||'尚待核对')}。请优先对照原图，不自动判定未经核查的答案。</p>`:''}${window.EnglishLesson?.render(q)||''}${window.MathLesson?.render(q)||''}${!window.EnglishLesson?.get(q)&&!window.MathLesson?.get(q)&&!q.analysis&&!q.questionNote?'<p class="fine-note">此批记录保留原题和原始备注，未另行编造标准解析。</p>':''}</div>`:''}</div>
       ${original}
       <div class="detail-section"><div class="review-dock"><h3>${view==='review'?'本次错题重练':'记录本次复习'}</h3><p>答案明确的单选题点击即判分并保存，多选题提交后自动判分；已完成记录按最近结果归类。</p><label class="input-row"><span>本次笔记（可选）</span><textarea id="reviewNote" rows="2" placeholder="这次为什么做对 / 还卡在哪里">${escape(customMemo)}</textarea></label><div class="review-actions">${opt.length&&(!answerChoice(q)||q.type==='多选题')?'<button type="button" class="mark-btn" id="checkChoice">提交并自动判分</button>':''}${!answerChoice(q)?'<button type="button" class="mark-btn good" data-mark="会了">本次会了</button><button type="button" class="mark-btn bad" data-mark="不会">仍然不会</button>':''}<button type="button" class="mark-btn warn" data-mark="蒙对">蒙对 / 不确定</button></div>${reviewHistory?`<div class="review-history"><strong>最近复练记录</strong>${reviewHistory}</div>`:'<p class="fine-note" style="margin-top:10px">暂无再次复习的记录。</p>'}</div></div>
       ${q.related?`<div class="memo-box warning-box"><span class="mini-label">重复 / 关联信息</span><p>${escape(q.related)}。统计按作答记录计算，不等同于独立题目数。</p></div>`:''}
@@ -473,7 +1379,7 @@
     }
     const qs=getFiltered();
     const hidden=familyGroups().filter(g=>g.hidden).reduce((n,g)=>n+g.members.length,0);
-    $('familyNotice').textContent=view==='completed'?'已完成的原题与复练集中在这里：按已会、已订正、未掌握及原答留存情况归类，每题可看原答和核定依据。历史始终保留。':$('showCompleted').checked?'已手动显示正确题；日常练习仍只安排错题。':`正确题默认隐藏，搜索和选择题型也不会自动展开。到“薄弱点追踪”查看同类新题的表现；原题可手动显示。`;
+    $('familyNotice').textContent=view==='completed'?'已完成的原题与复练集中在这里：按已会、已订正、未掌握及原答留存情况归类，每题可看原答和核定依据。历史始终保留。':$('showCompleted').checked?'已手动显示正确题；日常练习仍只安排错题。':`正确题默认隐藏，搜索和选择题型也不会自动展开。原题可手动显示。`;
     if(!qs.some(q=>q.id===chosenId)){chosenId=qs[0]?.id||'';selectedOption='';showAnswer=false;showImage=false;}
     const total=all().length;
     $('listCountNote').textContent=`当前列表显示 ${qs.length} / 全部 ${total} 题。${view==='archive'?'正确题按下方开关隐藏。':view==='review'?'这里只显示仍待复习的题。':'这里只显示已完成的原始作答与复练。'}搜索、学科等筛选会进一步减少列表数量。`;
@@ -499,7 +1405,7 @@
   });
   async function saveOptionMarks(id,value){const q=all().find(q=>q.id===id);if(!q)return false;state.edits[id]={...(state.edits[id]||{}),optionMarks:window.OptionCore.normalize(value,Object.keys(q.options||{})),modifiedAt:nowISO()};return save();}
   async function recordAttempt(q,result){
-    if(!practiceAllowed(q)){toast('题目尚有缺项，请在“题目待整理”中核对；历史记录保留。');return false;}
+    if(!practiceAllowed(q)){toast('题目尚有缺项，请核对原题；历史记录保留。');return false;}
     const n=$('reviewNote')?.value||'';
     const a={eventId:'event-'+Date.now()+'-'+Math.random().toString(36).slice(2),at:nowISO(),result,answer:selectedOption,note:n,optionMarks:window.OptionCore.normalize(questionEdit(q,'optionMarks'),Object.keys(q.options||{}))};
     state.attempts[q.id]=[...(Array.isArray(state.attempts[q.id])?state.attempts[q.id]:[]),a];
@@ -558,7 +1464,7 @@
       if(!host.firstElementChild){
         const reader=document.createElement('iframe');
         reader.title='2027 新版英语专项';
-        reader.src='english-2027/index.html?v=foundation27-tabs';
+        reader.src='english-2027/index.html?v=high-13-14';
         host.append(reader);
       }
       return;
@@ -587,7 +1493,7 @@
       host.querySelector('[data-feature-retry]').onclick=()=>{if(view===target)setViewUI();};
     });
   }
-  function changeView(v){window.ComputerSpeech?.cancel();if(v==='daily')v='notebook';if(v==='library')v='stats';gradedPin='';methodMistakeIds=null;completedCategory='';clearSearchPreserveTopic();view=v;chosenId='';selectedOption='';showAnswer=false;showImage=false;setViewUI();if(['dashboard','notebook','daily','home','practice','library','personalize','listening','reading','computer','english','mathM115','englishEN136'].includes(v))window.scrollTo({top:0,behavior:'auto'});}
+  function changeView(v){window.ComputerSpeech?.cancel();if(v==='daily')v='notebook';if(['library','stats','quality'].includes(v))v='dashboard';gradedPin='';methodMistakeIds=null;completedCategory='';clearSearchPreserveTopic();view=v;chosenId='';selectedOption='';showAnswer=false;showImage=false;setViewUI();if(['dashboard','notebook','daily','home','practice','library','personalize','listening','reading','computer','english','mathM115','englishEN136'].includes(v))window.scrollTo({top:0,behavior:'auto'});}
   async function addQuestion(form){
     let f=new FormData(form);let v=k=>String(f.get(k)||'').trim();
     if(!v('stem')||!v('topic')||!v('subject')){toast('请填写学科、专题和完整题干');return;}
@@ -598,7 +1504,8 @@
   }
   async function exportJson(){
     await window.FeatureLoader.flush();
-    const backup={format:'cqzsb-personal-journal-backup-v1',exportedAt:nowISO(),description:'个人刷题记录中心：基础题目 + 新增题目 + 历次复习 + 个性备注',baseRecordCount:base.length,records:all(),state,wordLink:window.WordLink?.snapshot()};
+    await window.FeatureLoader.ensure('computer');
+    const backup={gong8Shared:await Gong8ClozeSync.snapshot(),format:'cqzsb-personal-journal-backup-v1',exportedAt:nowISO(),description:'个人刷题记录中心：基础题目 + 新增题目 + 历次复习 + 个性备注',baseRecordCount:base.length,records:all(),state,wordLink:window.WordLink?.snapshot()};
     const recovery=persistence.getRecovery();if(recovery.length)backup.storageRecovery=recovery;
     const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json;charset=utf-8'});
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='专升本_刷题记录备份_'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);toast('完整 JSON 备份已导出。换浏览器或更换新版前请保存好。');return true;
@@ -653,6 +1560,17 @@
       const other=data.state;
       const completeRestore=window.PersonalHistory.isCompleteBackup(data);
       if(completeRestore)state.custom=window.PersonalHistory.restoreCustom(state.custom,other.custom);
+      if(completeRestore){
+        // Retired questions stay outside practice, but their original records remain exportable.
+        const activeCustom=new Set(state.custom.map(q=>q.id));
+        const archived={...(other.ui?.backupRetiredCustom||{}),...(state.ui.backupRetiredCustom||{})};
+        for(const q of other.custom||[])if(q?.id&&!activeCustom.has(q.id))archived[q.id]=JSON.parse(JSON.stringify(q));
+        state.ui.backupRetiredCustom=archived;
+        // Keep the original portable objects even when active queue normalization changes derived fields.
+        const originals={...(other.ui?.backupOriginalCustom||{}),...(state.ui.backupOriginalCustom||{})};
+        for(const q of other.custom||[])if(q?.id&&!Object.hasOwn(originals,q.id))originals[q.id]=JSON.parse(JSON.stringify(q));
+        state.ui.backupOriginalCustom=originals;
+      }
       state.ui.cleanStart=window.PersonalHistory.backupCleanStart(state,data);
       window.PersonalHistory.setCleanStart(state.ui.cleanStart);
       // Independent vocabulary queue commits only after the journal is saved.
@@ -673,7 +1591,14 @@
         for(const [id,events] of Object.entries(other.attempts)){
           if(!knownIds.has(id)||!Array.isArray(events))continue;
           const existing=state.attempts[id]||[],evIDs=new Set(existing.map(e=>e.eventId||e.at+'-'+e.result+'-'+e.answer));
-          for(const ev of events){if(!ev||typeof ev!=='object')continue;const key=ev.eventId||ev.at+'-'+ev.result+'-'+ev.answer;if(!evIDs.has(key)){existing.push(ev);evIDs.add(key);newEvents++;}}
+          for(const ev of events){if(!ev||typeof ev!=='object')continue;const key=ev.eventId||ev.at+'-'+ev.result+'-'+ev.answer;
+            if(!evIDs.has(key)){existing.push(ev);evIDs.add(key);newEvents++;}
+            else{
+              // An imported historical event can restore an answer omitted by the seed.
+              const prior=existing.find(row=>(row.eventId||row.at+'-'+row.result+'-'+row.answer)===key);
+              if(prior&&prior.result===ev.result&&!String(prior.answer??'').trim()&&String(ev.answer??'').trim())prior.answer=ev.answer;
+            }
+          }
           existing.sort(window.CompletionCore.compare);state.attempts[id]=existing;
         }
       }
@@ -691,6 +1616,12 @@
     }
     if(!newCount&&!newEvents && data.format!=='cqzsb-personal-journal-backup-v1'){toast(`没有新增：重复 ${duplicates} 条，非题目内容 ${rejected} 条。原记录保留。`);return;}
     window.StudyUI.reset();const ok=await save();journalCommitted=ok;populateFilters();refreshFamilyFilters();updateSummary();setViewUI();toast(ok?`导入已保存：新增 ${newCount}，合并复练 ${newEvents}，重复 ${duplicates}，非题目 ${rejected}。`:'已读入当前页面，但浏览器未能保存；请立即导出备份。');
+    if(ok&&data.format==='cqzsb-personal-journal-backup-v1'){
+      await window.FeatureLoader.ensure('computer');
+      await Gong8ClozeSync.restore(data.gong8Shared);
+      await window.ComputerSpecialUI.reconcile();
+      if(view==='computer')window.ComputerSpecialUI.render();
+    }
     if(ok&&incomingWords&&!window.WordLink.restorePersonal(incomingWords))toast('题目记录已保存；生词待发送队列未能保存，请保留导入文件。');
     window.V3Shell.importResult({saved:ok,added:newCount,events:newEvents,duplicates,rejected,quality:window.QuestionQualityUI.summary(imported)});
     }catch(error){if(journalCommitted){toast('导入记录已保存，但后续显示未完成，请刷新查看：'+error.message);}else{if(previous)state=previous;renderQuestionsCache=null;window.PersonalHistory.setCleanStart(state.ui?.cleanStart===true);window.StudyUI.reset();setViewUI();toast('导入未完成，已保留原记录：'+error.message);}}
@@ -764,11 +1695,24 @@
   window.EnglishStudyUI.init({get:()=>state.ui.englishStudy||{},save:async value=>{state.ui.englishStudy=window.EnglishStudyCore.normalise(value);return save();},navigate:changeView,questions:()=>all().map(q=>({...q,topic:topicOf(q)})),openQuestions:topic=>{changeView('archive');$('subject').value='英语';populateFilters();$('topic').value=topic;$('showCompleted').checked=true;renderQuestions();},async openSource(item){const target=item.source==='reading'?'reading':'listening';const origin=view;try{await window.FeatureLoader.ensure(target);if(view!==origin)return;await window.FeatureLoader.flush();if(target==='reading')window.ReadingUI.focusSentence(item.group,item.sentence);else window.ListeningUI.focusSentence(item.group,item.sentence);changeView(target);}catch{toast('原句资料加载失败，请检查网络后重试。');}}});
   });
   window.FeatureLoader.register('reading',()=>{
-  window.ReadingUI.init({get:()=>state.ui.readingPractice||{},stage:value=>{state.ui.readingPractice=value;},persist:()=>save(),async save(value){state.ui.readingPractice=value;return save();}});
+  document.addEventListener('open-chapter-reading',()=>changeView('reading'));
+  window.ReadingUI.init({openChapter:type=>window.StudyUI.startReadingSection(type),chapterCounts:()=>window.StudyUI.readingSectionCounts(),get:()=>state.ui.readingPractice||{},stage:value=>{state.ui.readingPractice=value;},persist:()=>save(),async save(value){state.ui.readingPractice=value;return save();}});
   });
-  window.FeatureLoader.register('mathM115',()=>window.MathM115Reader.init({get:()=>state.ui.mathM115,save:value=>{state.ui.mathM115=value;return save();}}));
-  window.FeatureLoader.register('computer',()=>{
-  window.ComputerSpecialUI.init({get:()=>state.ui.computerSpecial||{records:{}},save:value=>{state.ui.computerSpecial=value;return save();}});
+  window.FeatureLoader.register('mathM115',()=>window.MathM115Reader.init({get:()=>state.ui.mathM115,linkedQuestion:id=>exampleQuestionLinks[id]?.[0],openQuestion:openArchivedQuestion,save:value=>{state.ui.mathM115=value;return save();}}));
+  window.FeatureLoader.register('computer',async()=>{
+  const before=await window.Gong8ClozeSync.snapshot();
+  await new Promise((resolve,reject)=>{
+   const req=indexedDB.open('journal-before-gong8-r04',1);
+   req.onupgradeneeded=()=>req.result.createObjectStore('backup');
+   req.onerror=()=>reject(req.error);
+   req.onsuccess=()=>{
+    const db=req.result,tx=db.transaction('backup','readwrite'),store=tx.objectStore('backup'),check=store.count('before');
+    check.onsuccess=()=>{if(!check.result)store.add({state,shared:before,at:Date.now()},'before')};
+    tx.oncomplete=()=>{db.close();resolve()};tx.onabort=()=>reject(tx.error);
+   };
+  });
+  window.ComputerSpecialUI.init({openQuestion:openArchivedQuestion,get:()=>state.ui.computerSpecial||{records:{}},save:value=>{state.ui.computerSpecial=value;return save();}});
+  await window.ComputerSpecialUI.reconcile();
   });
   window.QuestionCompare.init({questions:dailyQuestions});
   window.WeaknessUI.init({questions:dailyQuestions,plan:()=>state.ui.dailyNew||{days:{},bank:[]},navigate:changeView,openQuestion:id=>{openArchivedQuestion(id);$('showCompleted').checked=true;chosenId=id;renderQuestions();}});
@@ -837,6 +1781,32 @@
   };
   window.addEventListener('message',event=>{
     const reader=$('englishEN136View')?.querySelector('iframe');
+
+    if(reader && event.source===reader.contentWindow && event.data?.type==='word-list-progress'){
+      const port=event.ports[0];
+      if(!port)return;
+      const request=indexedDB.open('EnglishWordListProgress',1);
+      request.onupgradeneeded=()=>request.result.createObjectStore('progress');
+      request.onerror=()=>port.postMessage({error:true});
+      request.onsuccess=()=>{
+        const db=request.result;
+        const tx=db.transaction('progress','readwrite');
+        const store=tx.objectStore('progress');
+        const read=store.get('lists');
+        let saved;
+        read.onsuccess=()=>{
+          saved=read.result || event.data.initial || {weak:{},reviewed:{}};
+          const change=event.data.change;
+          if(change){
+            for(const field of ['weak','reviewed'])Object.assign(saved[field],change[field]);
+            if(change.selected)saved.selected=change.selected;
+          }
+          store.put(saved,'lists');
+        };
+        tx.oncomplete=()=>{db.close();port.postMessage({saved});};
+        tx.onabort=()=>{db.close();port.postMessage({error:true});};
+      };
+    }
     if(reader&&event.source===reader.contentWindow&&event.data?.type==='english-foundation-chapter')openFoundationChapter(event.data.code);
   });
   const foundationChapter=new URLSearchParams(location.search).get('foundationChapter');
@@ -885,3 +1855,5 @@
   }
   window.addEventListener('beforeunload',e=>{const s=persistence.getStatus();if(s.dirty||s.pending){e.preventDefault();e.returnValue='';}});
 })();
+
+

@@ -96,3 +96,37 @@
 #mathM115View .lecture-supplement svg {max-width:100%}
 .lecture-supplement summary {cursor:pointer;color:var(--accent);font-size:.87em}
 .lecture-supplement[open] summary {margin-bottom:.65em}
+
+/* GONG8-B-STYLE BEGIN — display only; source metadata and controls unchanged. */
+#computerSpecialView .computer-page-part.computer-book-supplement-b {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: 15px 18px 12px;
+  margin-block: 18px 22px;
+  border-inline-start: 3px solid #80a68a;
+  border-radius: 0 8px 8px 0;
+  background: transparent;
+}
+#computerSpecialView .computer-book-supplement-b > .computer-text > :is(p.cloze-paragraph, .cloze-formula) {
+  font-weight: 600;
+}
+#computerSpecialView .computer-book-supplement-b > .computer-text > .computer-guide-heading {
+  font-weight: 700;
+  color: var(--ink, #263d34);
+}
+#computerSpecialView .computer-book-supplement-b > .computer-text > .fine-note {
+  font-weight: 400;
+}
+#computerSpecialView .computer-book-supplement-b > .computer-text > :first-child { margin-block-start: 0; }
+#computerSpecialView .computer-book-supplement-b > .computer-text > :last-child { margin-block-end: 0; }
+#computerSpecialView .computer-book-supplement-b .computer-book-code { font-weight: 400; max-inline-size: 100%; }
+#computerSpecialView .computer-book-supplement-b .computer-inline-figure { max-inline-size: 100%; }
+#computerSpecialView .computer-book-supplement-b .computer-inline-figure img { max-inline-size: 100%; height: auto; }
+:root[data-theme="night"] #computerSpecialView .computer-page-part.computer-book-supplement-b {
+  background: transparent;
+  border-inline-start-color: #779d83;
+}
+@media (max-width: 650px) {
+  #computerSpecialView .computer-page-part.computer-book-supplement-b { padding: 11px 10px; border-inline-start-width: 3px; margin-block: 14px 18px; }
+}
+/* GONG8-B-STYLE END */

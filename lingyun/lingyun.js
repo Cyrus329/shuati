@@ -84,11 +84,12 @@
       <div class="layout"><nav class="paper-nav" aria-label="原卷题号">${[...groups].map(([kind, qs]) => `<h3>${esc(kind)}</h3><div class="numbers">${qs.map(item => `<button type="button" data-number="${item.n}" ${item.n === q.n ? 'aria-current="step"' : ''} class="${finished(progress.answers[item.n]) ? 'marked' : ''}">${item.n}</button>`).join('')}</div>`).join('')}</nav>
       <article class="paper"><div class="page-heading"><h2>第 ${q.n} 题</h2><span>${position + 1} / ${selected.entries.length}</span></div>
       ${q.stem ? `<div class="paper-stem">${format(q.stem)}</div>` : `<p class="note">${esc(q.sourceNote || '题面待核对，原截图可在下方打开。')}</p>`}
+      ${!q.stem&&refs.length ? '<details open><summary>查看本题原卷截图</summary>'+refs.map(i=>`<img class="question" src="images/source-${i}.jpg" alt="原卷截图 ${i}" loading="lazy">`).join('')+'</details>' : ''}
       ${q.figure ? `<img class="question" src="images/${esc(q.figure)}" alt="第 ${q.n} 题配图">` : ''}
-      ${q.stem ? subquestions || answerFields(q,record.answer || '', 'response','本次作答') : ''}
+      ${(q.stem||q.sources?.length) ? subquestions || answerFields(q,record.answer || '', 'response','本次作答') : ''}
       ${subquestions && record.answer ? `<p class="muted">此前填写的答案 · ${format(record.answer)}</p>` : ''}
       <details id="check-answer"><summary>核对答案与原批改</summary>
-        ${reference}${q.analysis ? `<p>${format(q.analysis)}</p>` : ''}
+        ${q.workedExample ? '<h3>凌云卷例题 · 完整解题步骤</h3><p class="muted">依据原题独立推导</p>' : ''}${reference}${q.analysis ? `<p>${format(q.analysis)}</p>` : ''}
         <div class="source-list">${original}</div>
         <div class="result">${['做对','需复刷'].map(v => `<button type="button" data-result="${v}" aria-pressed="${record.result === v}">${v}</button>`).join('')}</div></details>
       <p class="status" role="status"></p>
@@ -135,4 +136,13 @@
     typeset();
   }
   list();
+  const [paperId,number,mode]=location.hash.slice(1).split('/');
+  const paper=bank.find(p=>p.id===paperId);
+  if(paper?.entries.some(q=>q.n===Number(number))){
+    selected=paper;
+    saved[paper.id] ||= {answers:{}};
+    current=Number(number);
+    show();
+    if(mode==='example')root.querySelector('#check-answer').open=true;
+  }
 })();

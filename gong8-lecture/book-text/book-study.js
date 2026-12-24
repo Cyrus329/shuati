@@ -238,7 +238,8 @@
   const blanks = [];
   const storageKey = 'gong8-book-wrong-' + chapter;
   let wrong;
-  try { wrong = new Set(JSON.parse(localStorage.getItem(storageKey) || '[]')); }
+  let localWrong = null;
+  try { localWrong = localStorage.getItem(storageKey); wrong = new Set(JSON.parse(localWrong || '[]')); }
   catch { wrong = new Set(); }
   const hash = location.hash.slice(1);
   const [pageAnchor, savedWrong] = hash.split('~wrong=');
@@ -276,28 +277,49 @@
   const status = document.createElement('span');
   status.setAttribute('role','status');
 
-  const reviewKey = blank => blank.dataset.reviewKey || blank.dataset.answer;
+  const legacyKey = blank => blank.dataset.reviewKey || blank.dataset.answer;
+  const reviewKey = blank => blank.dataset.blankId || legacyKey(blank);
 
   function updateReview(){
     const active = filter.getAttribute('aria-pressed') === 'true';
-    const markedBlanks = blanks.filter(item=>wrong.has(reviewKey(item)));
-    const markedCount = new Set(markedBlanks.map(reviewKey)).size;
+    const markedBlanks = ordered.filter(item=>wrong.has(reviewKey(item)));
+    const markedCount = markedBlanks.length;
     filter.textContent = active ? '返回原书' : '本章只看错题（' + markedCount + '）';
     review.hidden = !active;
     for(const child of main.children) if(child !== review && !child.hasAttribute('data-study-speech')) child.hidden = active;
     review.replaceChildren();
     if(!active)return;
-    for(const item of markedBlanks){
-      const paragraph = item.closest('p, h3, h4').cloneNode(true);
-      for(const control of paragraph.querySelectorAll('button')){
-        if(control.classList.contains('gong8-wrong-flag'))control.remove();
-        else if(reviewKey(control) === reviewKey(item)){
+    const context = [...main.querySelectorAll('section[id^="p"] p, section[id^="p"] h2, section[id^="p"] h3, section[id^="p"] h4, section[id^="p"] li, section[id^="p"] td')];
+    const blocks = new Set();
+    const blockSelector = 'p, h2, h3, h4, li, td';
+    const endsSentence = block=>/[。！？.!?；][”’」』）)]*$/.test(block.textContent.trim());
+    for(const blank of markedBlanks){
+      const block = blank.closest(blockSelector) || blank.parentElement;
+      blocks.add(block);
+      if(block.tagName!=='P')continue;
+      const index=context.indexOf(block);
+      if(index<0)continue;
+      for(let i=index-1;i>=0 && context[i].tagName==='P' && !endsSentence(context[i]);i--){
+        blocks.add(context[i]);
+      }
+      for(let i=index;i+1<context.length && !endsSentence(context[i]) && context[i+1].tagName==='P';i++){
+        blocks.add(context[i+1]);
+      }
+    }
+    const inBookOrder = [...blocks].sort((left,right)=>
+      left.compareDocumentPosition(right)&Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+    for(const block of inBookOrder){
+      const paragraph = block.cloneNode(true);
+      const originals = new Map([...block.querySelectorAll('.gong8-core-blank')].map(blank=>[reviewKey(blank),blank]));
+      for(const flag of paragraph.querySelectorAll('.gong8-wrong-flag,.gong8-progress'))flag.remove();
+      for(const control of paragraph.querySelectorAll('.gong8-core-blank')){
+        const key = reviewKey(control);
+        if(wrong.has(key)){
           setBlank(control,false);
           control.onclick=()=>setBlank(control,true,true);
-        }else if(control.dataset.answer)control.replaceWith(control.dataset.answer);
+          control.after(makeFlag(originals.get(key)));
+        }else control.replaceWith(control.dataset.answer);
       }
-      const flag = makeFlag(item);
-      paragraph.append(' ',flag);
       review.append(paragraph);
     }
     if(!review.childElementCount)review.textContent='本章还没有标错的空。';
@@ -317,10 +339,13 @@
     update();
     flag.onclick = async ()=>{
       await hydrated;
+      await progressReady;
       const next = new Set(wrong);
       const answer = reviewKey(blank);
-      if(next.has(answer))next.delete(answer);else next.add(answer);
+      if(next.has(answer))next.delete(answer);
+      else { next.add(answer); saveProgress(blank,'seen'); }
       wrong=next;
+      if(blank.dataset.gong8Sync)window.Gong8ClozeSync?.set(blank.dataset.gong8Sync,next.has(answer)?'wrong':progress[answer]||'seen');
       refreshFlags();
       updateReview();
       const serialized=JSON.stringify([...next]);
@@ -347,20 +372,69 @@
   for (const legacy of main.querySelectorAll('button.blank')) {
     const answer=legacy.querySelector('.answer')?.textContent;
     if(!answer)continue;
-    legacy.replaceWith(makeBlank(answer, legacy.dataset.reviewKey));
+    legacy.replaceWith(makeBlank(answer, legacy.dataset.reviewKey, legacy.dataset.outlineBlank, legacy.dataset.gong8Sync));
     remaining.delete(answer);
   }
 
-  function makeBlank(answer, previousAnswer){
+  const progressKey = storageKey + '-progress';
+  let progress = {};
+  let localProgress = null;
+  try { localProgress = localStorage.getItem(progressKey); progress = JSON.parse(localProgress || '{}') || {}; } catch {}
+  const progressReady = storedMarks(undefined, progressKey).then(value=>{
+    if(value && localProgress === null){try { progress = JSON.parse(value) || {}; } catch {}}
+    refreshFlags();
+    updateReview();
+  });
+  function saveProgress(blank, value){
+    progress[reviewKey(blank)] = value;
+    if(blank.dataset.gong8Sync)window.Gong8ClozeSync?.set(blank.dataset.gong8Sync,value);
+    const serialized = JSON.stringify(progress);
+    try { localStorage.setItem(progressKey,serialized); } catch {}
+    storedMarks(serialized,progressKey);
+  }
+  function paintProgress(blank){
+    const badge = blank.parentElement?.querySelector('.gong8-progress');
+    if(!badge)return;
+    const state = wrong.has(reviewKey(blank)) ? 'wrong' : progress[reviewKey(blank)] || 'new';
+    badge.dataset.status=state;
+    badge.textContent={new:'未做',seen:'已做 · 待判',right:'✓ 做对',wrong:'错空'}[state];
+  }
+
+  function makeBlank(answer, previousAnswer, outlineId, syncId){
     const blank=document.createElement('button');
     blank.type='button';
     blank.className='gong8-core-blank';
     blank.dataset.answer=answer;
+    if(syncId){blank.id=syncId;blank.dataset.gong8Sync=syncId;}
     if(previousAnswer)blank.dataset.reviewKey=previousAnswer;
-    blank.onclick=()=>setBlank(blank,true,true);
+    if(outlineId)blank.dataset.outlineBlank=outlineId;
+    blank.onclick=async()=>{
+      await progressReady;
+      if(!progress[reviewKey(blank)])saveProgress(blank,'seen');
+      setBlank(blank,true,true);
+      paintProgress(blank);
+    };
     const pair=document.createElement('span');
     pair.className='gong8-blank-pair';
-    pair.append(blank,makeFlag(blank));
+    const flag = makeFlag(blank);
+    const badge = document.createElement('button');
+    badge.type='button';
+    badge.className='gong8-progress';
+    badge.title='核对答案后点击标为做对，再点一次改回待判';
+    badge.onclick=async()=>{
+      await hydrated;
+      await progressReady;
+      if(blank.getAttribute('aria-expanded')!=='true' || !progress[reviewKey(blank)] && !wrong.has(reviewKey(blank))){
+        await blank.onclick();
+        return;
+      }
+      const wasWrong = wrong.has(reviewKey(blank));
+      const next = !wasWrong && progress[reviewKey(blank)]==='right' ? 'seen' : 'right';
+      if(wasWrong)await flag.onclick();
+      saveProgress(blank,next);
+      paintProgress(blank);
+    };
+    pair.append(blank,flag,badge);
     blanks.push(blank);
     setBlank(blank,true);
     return pair;
@@ -406,12 +480,39 @@
     paragraphs.find(p=>pattern.test(p.textContent.replace(/\s+/g,'')))?.classList.add('gong8-priority');
   }
   const ordered=[...main.querySelectorAll('.gong8-core-blank')];
-  ordered.forEach((blank,index)=>{
+  const pageBlankCounts = new Map();
+  const outlineCounts = new Map();
+  let index = 0;
+  for(const blank of main.querySelectorAll('.gong8-core-blank, [data-retired-blank-count]')){
+    const page = blank.closest('section[id^=p]')?.id || 'chapter';
+    const retired = Number(blank.dataset.retiredBlankCount || 0);
+    if(retired){
+      pageBlankCounts.set(page,(pageBlankCounts.get(page) || 0) + retired);
+      continue;
+    }
+    if(blank.dataset.outlineBlank){
+      const key = 'blank:'+page+':outline:'+blank.dataset.outlineBlank;
+      const occurrence = (outlineCounts.get(key) || 0) + 1;
+      outlineCounts.set(key, occurrence);
+      blank.dataset.blankId = occurrence === 1 ? key : key+':'+occurrence;
+    }
+    else{
+      const position = (pageBlankCounts.get(page) || 0) + 1;
+      pageBlankCounts.set(page,position);
+      blank.dataset.blankId = 'blank:' + page + ':' + position;
+      if(blank.closest('section[data-g26-c02]')){
+        const id=blank.dataset.gong8Sync;
+        blank.dataset.blankId=({"gong8-sync-06-0003": "blank:p224:1", "gong8-sync-06-0009": "blank:p225:1", "gong8-sync-06-0010": "blank:p225:2", "局域网(LAN)": "blank:p225:3", "gong8-sync-06-0028": "blank:p226:1", "7层": "blank:p227:1"})[id||blank.dataset.answer]||'blank:'+page+':g26:'+(id||position);
+      }
+    }
+    const stable=(window.Gong8ExtraBlankLinks||[]).find(m=>m.sync===blank.dataset.gong8Sync);
+    if(stable)blank.dataset.blankId=stable.key;
     const number=document.createElement('sup');
     number.className='gong8-blank-number';
     number.textContent=String(index+1).padStart(2,'0');
     blank.before(number);
-  });
+    index++;
+  }
 
   function refreshFlags(){
     for(const blank of blanks){
@@ -421,17 +522,66 @@
       flag.title=marked?'取消不会标记':'标记不太会';
       flag.setAttribute('aria-label',flag.title);
       flag.setAttribute('aria-pressed',String(marked));
+      paintProgress(blank);
     }
   }
 
   const hydrated=storedMarks().then(value=>{
-    if(value!==undefined&&!savedWrong){
+    if(value!==undefined && localWrong===null && !savedWrong){
       try {wrong=new Set(JSON.parse(value));} catch {}
-    }else if(wrong.size){storedMarks(JSON.stringify([...wrong]));}
+    }
+    const migrated = new Set([...wrong].filter(key=>typeof key==='string' && key.startsWith('blank:')));
+    for(const blank of ordered)if(wrong.has(legacyKey(blank)))migrated.add(reviewKey(blank));
+    if(wrong.size || savedWrong){
+      wrong=migrated;
+      const serialized=JSON.stringify([...wrong]);
+      try { localStorage.setItem(storageKey,serialized); } catch {}
+      return storedMarks(serialized).then(()=>{refreshFlags();updateReview();});
+    }
     refreshFlags();
     updateReview();
   });
 
+
+  // Attach incremental book links before the existing history hydration and listeners.
+  for(const m of window.Gong8ExtraBlankLinks||[]){
+    const b=ordered.find(b=>b.dataset.blankId===m.key);
+    if(!b||b.dataset.answer!==m.answer)throw Error('G2728 blank baseline mismatch: '+m.key);
+    b.dataset.gong8Sync=m.sync;if(!b.id)b.id=m.sync;
+    window.Gong8ClozeSync.sections[m.sync]=m.section;
+  }
+  if(window.Gong8ClozeSync){
+    const sync=window.Gong8ClozeSync;
+    const linked=new Map(ordered.filter(blank=>blank.dataset.gong8Sync).map(blank=>[blank.dataset.gong8Sync,blank]));
+    const notes=new Set();
+ for(const [id,blank] of linked){const sec=sync.sections[id];if(!sec||notes.has(sec))continue;
+ const block=blank.closest('table,pre')||blank.closest('p,li,div');if(!block)continue;
+ notes.add(sec);const d=document.createElement('details'),title=document.createElement('summary'),ta=document.createElement('textarea');title.textContent='专项同步笔记 · '+sec;ta.style.width='100%';d.append(title,ta);block.after(d);sync.bindNote(ta,sec)}
+ let paintQueued=false;
+    sync.listen((id,value)=>{
+      const blank=linked.get(id);
+      if(!blank)return;
+      const key=reviewKey(blank);
+      if(value==='wrong')wrong.add(key);
+      else{wrong.delete(key);progress[key]=value;}
+      if(!paintQueued){
+        paintQueued=true;
+        requestAnimationFrame(()=>{paintQueued=false;refreshFlags();updateReview();});
+      }
+    });
+    const reload=()=>sync.load([...linked.keys()]);
+    Promise.all([hydrated,progressReady]).then(async()=>{
+      await reload();
+      for(const [id,blank] of linked){
+        const key=reviewKey(blank);
+        const legacy=wrong.has(key)?'wrong':progress[key];
+        if(legacy&&!sync.get(id))void sync.set(id,legacy);
+      }
+      const target=linked.get(pageAnchor);
+      if(target)target.closest('.gong8-blank-pair')?.scrollIntoView({block:'center'});
+    });
+    window.addEventListener('focus',reload);
+  }
   function setBlank(blank, revealed, highlight=false) {
     blank.classList.toggle('gong8-revealed',highlight);
     blank.textContent = revealed ? blank.dataset.answer : '＿＿＿';
@@ -565,5 +715,6 @@
 
   const style = document.createElement('style');
   style.textContent = '.gong8-priority{border-left:4px solid #a47718;background:transparent;padding:.55em .75em}.gong8-priority:before{content:"重中之重";display:block;font-size:.78em;font-weight:750;color:#72520a}.gong8-blank-number{font-size:.62em;color:#496357;margin-right:.28em}.gong8-blank-pair button.gong8-wrong-flag{border:0;background:transparent;color:#486156;padding:.06em .35em}.gong8-blank-pair button.gong8-wrong-flag[aria-pressed=true]{color:#a12a3b;background:transparent;font-weight:800}button.gong8-core-blank.gong8-revealed:disabled{background:transparent;color:#342605;font-weight:800;border-bottom:2px solid #987217;padding:0 .28em;border-radius:.2em}.gong8-blank-pair:has(.gong8-wrong-flag[aria-pressed=true]) .gong8-revealed:disabled{background:transparent;color:#7c2030;border-color:#a83648}.gong8-blank-pair{display:inline-block;white-space:nowrap;vertical-align:baseline}.gong8-blank-pair .gong8-wrong-flag{padding:.08em .32em}.gong8-wrong-flag{font-size:.8em;margin:0 .2em}.gong8-wrong-flag[aria-pressed=true]{color:#8b2635;background:transparent}.gong8-core-blank{display:inline;padding:0 .2em;border:0;border-bottom:2px solid #20725c;border-radius:0;background:transparent;color:#194d3d;cursor:pointer}.gong8-core-blank:disabled{padding:0;border:0;background:none;color:inherit;opacity:1;cursor:inherit}#gong8BookText [data-study-speech]{background:#d3e4d5;border-radius:.5rem}';
+  style.textContent += '.gong8-blank-pair button.gong8-core-blank{background:#dfeddb;color:#194d3d;font-weight:800;border-bottom:2px solid #417758;padding:0 .24em}.gong8-blank-pair button.gong8-core-blank:disabled{opacity:1}.gong8-blank-pair button.gong8-progress{font-size:.59em;border:1px solid #839b8a;border-radius:.35em;padding:.04em .25em;background:#edf2e7;color:#334b3f}.gong8-blank-pair button.gong8-progress[data-status=seen]{background:#fff0c9;color:#674600}.gong8-blank-pair button.gong8-progress[data-status=right]{background:#dbefda;color:#21512d}.gong8-blank-pair button.gong8-progress[data-status=wrong]{background:#f6dcda;color:#841b30}';
   document.head.append(style);
 })();

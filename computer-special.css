@@ -32,3 +32,6 @@
 .computer-text .computer-map-shared{font-weight:650}
 .computer-map-legend{display:inline-block;margin-left:.65em}
 .computer-text .computer-blank.is-revealed .blank-value:has(.computer-map-shared){border-bottom:0}
+
+.computer-original-art img{width:100%;height:auto;max-height:none}
+.computer-original-art a{display:block}

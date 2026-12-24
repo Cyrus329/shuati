@@ -119,7 +119,17 @@
       graph.alt = data.title;
       graph.width = 420;
       graph.height = 286;
-      figure.append(graph);
+      if (data.sourceMindmap) {
+        figure.style.width = 'min(72vw, 980px)';
+        const link = el('a');
+        link.href = data.graph;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.append(graph);
+        figure.append(link);
+      } else {
+        figure.append(graph);
+      }
       item.append(figure);
       return item;
     }
@@ -575,6 +585,13 @@
         const map = maps[index];
         chapterSelect.value = String(index);
         guide.textContent = map.note || '展开小节，查看知识点、例子和易错用法。';
+        if (map.title.startsWith('计算机 14 ·')) {
+          const template = el('a', '第14章程序设计模板 ↗');
+          template.href = 'source-papers/tang-2027/programming-template.pdf';
+          template.target = '_blank';
+          template.rel = 'noopener';
+          guide.append(' ', template);
+        }
         const tree = el('ul', '', 'mm-tree');
         tree.append(branch(map, 0, map.title.startsWith('数学')));
         canvas.replaceChildren(tree);
@@ -642,6 +659,15 @@
     const subject = q.subject === '高等数学' ? '数学' : q.subject;
     const chapters = (window.JOURNAL_MINDMAPS || []).filter(map => map.title.startsWith(subject + ' '));
     if (!chapters.length) return null;
+    if (subject === '计算机') {
+      const rows = [q, ...(q.occurrences || [])];
+      for (const chapter of chapters) {
+        const group = chapter.children[0];
+        const focus = group?.children.find(node => rows.some(row => row.syllabusPoint
+          && node.title.startsWith(String(row.syllabusPoint).padStart(2, '0') + ' · ')));
+        if (focus) return {node:group, focus, path:chapter.title};
+      }
+    }
     const source = [q, ...(q.occurrences || [])].find(row =>
       /^QFW-(20260821-COMP-CH3|26-LAST800-COMPUTER-CH03)-/.test(row.id));
     const code = window.BookDirectory?.locate(source || q).code || '';

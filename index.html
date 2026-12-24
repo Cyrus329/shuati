@@ -57,9 +57,22 @@
 <script defer src="r300-text.js?v=classic-20261130"></script>
 <script defer src="r300-reader.js?v=classic-20261130"></script>
 <link rel="stylesheet" href="computer-r300-ch1.css?v=compact-formulas">
-<link rel="stylesheet" href="math-m115/reader.css?v=math-formula-text">
+<link rel="stylesheet" href="math-m115/r23/layout.css?v=R23">
+<link rel="stylesheet" href="math-m115/reader.css?v=wide-example-20261209">
 <link rel="stylesheet" href="english-2027/integrated.css?v=en136">
-<link rel="stylesheet" href="./cloze-pilot.css?v=1"><script defer src="./cloze-pilot-data.js?v=2"></script><link rel="stylesheet" href="lecture-minimal.css?v=original-lecture-mode"><link rel="stylesheet" href="math-m115/chapter-one.css?v=rollout"><link rel="stylesheet" href="math-lecture-2027/reader.css"><style id="computer-map-red">#computerSpecialView .computer-map-shared,#computerSpecialView .computer-map-legend{color:#aa2334!important;text-decoration:none!important;font-weight:650}#computerSpecialView .computer-map-legend{display:inline-block;margin-left:.65em}#computerSpecialView .computer-blank.is-revealed .blank-value:has(.computer-map-shared){border-bottom:0!important}</style></head>
+<link rel="stylesheet" href="./cloze-pilot.css?v=1"><script defer src="./cloze-pilot-data.js?v=2"></script><link rel="stylesheet" href="lecture-minimal.css?v=original-lecture-mode"><link rel="stylesheet" href="math-m115/chapter-one.css?v=rollout"><link rel="stylesheet" href="math-lecture-2027/reader.css"><style id="computer-map-red">#computerSpecialView .computer-map-shared,#computerSpecialView .computer-map-legend{color:#aa2334!important;text-decoration:none!important;font-weight:650}#computerSpecialView .computer-map-legend{display:inline-block;margin-left:.65em}#computerSpecialView .computer-blank.is-revealed .blank-value:has(.computer-map-shared){border-bottom:0!important}</style><link rel="stylesheet" href="reading.css?v=r02-1215">
+<style id="reading-r02-site">
+#readingView .read-workspace .read-columns{align-items:stretch;gap:14px}
+#readingView .read-workspace .read-pane-scroll{min-height:0;overflow-y:auto;max-height:none;margin:0;padding:16px 18px;border:0;border-radius:0}
+#readingView .read-workspace .read-pane{min-height:0;overflow:hidden}
+#readingView .read-bar .read-mode-buttons{align-items:center;flex-wrap:wrap}
+@media(min-width:801px){
+#readingView .read-workspace .read-columns{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:clamp(350px,calc(100dvh - 96px),1100px)}
+#readingView .read-mobile-tabs{display:none}
+}
+@media(max-width:800px){#readingView .read-workspace .read-columns{display:block}}
+</style>
+</head>
 <body>
 <div class="app-shell">
   <header class="topbar">
@@ -80,20 +93,17 @@
     <button type="button" class="nav-tab selected" data-view="dashboard"><span class="nav-icon" aria-hidden="true">⌂</span><span class="nav-label">今天练什么</span><span class="nav-short">今天</span></button>
     <button type="button" class="nav-tab" data-view="notebook"><span class="nav-icon" aria-hidden="true">册</span><span class="nav-label">按章节刷题</span><span class="nav-short">章节</span></button>
     <button type="button" class="nav-tab" data-view="english"><span class="nav-icon" aria-hidden="true">Aa</span><span class="nav-label">英语专题</span><span class="nav-short">英语</span></button>
-<a class="nav-tab" href="math-exams/index.html" target="_blank" rel="noopener"><span class="nav-icon" aria-hidden="true">卷</span><span class="nav-label">数学套卷</span><span class="nav-short">套卷</span></a>
-<a class="nav-tab" href="english-exams/index.html" target="_blank" rel="noopener"><span class="nav-icon" aria-hidden="true">卷</span><span class="nav-label">英语套卷</span><span class="nav-short">英语卷</span></a>
 <details class="v3-tools"><summary><span class="nav-tools-label">记录与工具</span><span class="nav-tools-symbol" aria-hidden="true">＋</span><span class="nav-short">记录</span></summary><div class="v3-tools-items">
     <button type="button" class="nav-tab" data-view="englishEN136"><span class="nav-icon" aria-hidden="true">Aa</span><span class="nav-label">2027 新版英语专项</span></button>
     <button type="button" class="nav-tab" data-view="mathM115"><span class="nav-icon" aria-hidden="true">∑</span><span class="nav-label">数学专项 · 2027新版</span></button>
     <button type="button" class="nav-tab" data-view="computer"><span class="nav-icon" aria-hidden="true">▣</span><span class="nav-label">计算机专项</span></button>
+    <a class="nav-tab" href="flowstudio/index.html" target="_blank" rel="noopener" style="text-decoration:none"><span class="nav-icon" aria-hidden="true">◇</span><span class="nav-label">程序流程图专项</span></a>
     <a class="nav-tab" href="gong8-lecture/book-text/01.html" target="_blank" rel="noopener"><span class="nav-icon" aria-hidden="true">▣</span><span class="nav-label">龚8原书文字版</span></a><a class="nav-tab" href="pdf-map/index.html"><span class="nav-icon" aria-hidden="true">▤</span><span class="nav-label">PDF 导图</span></a><a class="nav-tab" href="english-pdf-map/index.html"><span class="nav-icon" aria-hidden="true">▤</span><span class="nav-label">英语 PDF 导图</span></a>
     <button type="button" class="nav-tab" data-view="home"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span class="nav-label">原题复习</span></button>
     <button type="button" class="nav-tab" data-view="archive"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="nav-label">题目档案</span></button>
     <button type="button" class="nav-tab" data-view="review"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/><path d="M12 7v5l3 2"/></svg></span><span class="nav-label">错题复习</span><span class="nav-number" id="reviewTabCount">0</span></button>
     <button type="button" class="nav-tab" data-view="completed"><span class="nav-icon" aria-hidden="true">✓</span><span class="nav-label">已完成记录</span><span class="nav-number" id="completedTabCount">0</span></button>
-    <button type="button" class="nav-tab" data-view="stats"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h17M7 16v-5M12 16V5M17 16V8"/></svg></span><span class="nav-label">薄弱点追踪</span></button>
     <button type="button" class="nav-tab" data-view="personalize"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 5 5-13 13H3v-5zM13 6l5 5M4 4v4M2 6h4"/></svg></span><span class="nav-label">个性化</span></button>
-    <button type="button" class="nav-tab" data-view="quality"><span class="nav-icon">✓</span><span class="nav-label">题目待整理</span></button>
 <a class="nav-tab" href="lingyun/index.html"><span class="nav-icon" aria-hidden="true">凌</span><span class="nav-label">凌云班专区</span><span class="nav-short">凌云</span></a>
 </div></details>
     <div class="nav-caption"><span class="sidebar-mark">学</span><strong>慢慢来，也会到达。</strong><span>LOCAL LEARNING SPACE</span></div>
@@ -201,12 +211,14 @@
 <script>window.MathJax={startup:{typeset:false},tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:'local'},options:{enableMenu:false}};</script>
 <script defer src="data.js?v=commitment-single-answer-1"></script>
 <script defer src="vocab-380-bank.js?v=chapter-20261203"></script>
-<script defer src="dec3-word-chapter-bank.js?v=20261203"></script>
+<script defer src="dec3-word-chapter-bank.js?v=20261208-original-figures"></script>
 <script defer src="english-wu-chapter-bank.js?v=1616"></script>
-<script defer src="english-foundation27-bank.js?v=text1"></script>
+<script defer src="english-foundation27-bank.js?v=20261208-may-foundation-review"></script>
 <script defer src="chapter-import-data.js?v=fbf84ac6ec"></script>
 <script defer src="supplement-20261028.js?v=6bd801cb73"></script>
-<script defer src="book-directory.js?v=exclude-practice-20261207"></script>
+<script defer src="computer-speed-bank.js?v=gong8-24-25"></script>
+<script defer src="computer-speed-provenance.js?v=20261208-gap-recovery"></script>
+<script defer src="book-directory.js?v=R10-20261215"></script>
 <script defer src="english-lessons.js?v=61700442a3"></script>
 <script defer src="lesson-reader.js?v=73d1cf6892"></script>
 <script defer src="english-lesson.js?v=20261113-review"></script>
@@ -221,7 +233,7 @@
 <script defer src="individual-audit-data.js?v=66061c6c6b"></script>
 <script defer src="question-content-fixes.js?v=mindmap-tree-2"></script>
 <script defer src="question-review-links.js?v=20261113"></script>
-<script defer src="individual-audit.js?v=20261113-review"></script>
+<script defer src="individual-audit.js?v=20261210-english-may-r29"></script>
 <script defer src="math-chapter1-20261104.js?v=9022f1c427"></script>
 <script defer src="answer-judgement.js?v=20261115-history-queue"></script>
 <script defer src="review-policy.js?v=chapter-dedup-20261123"></script>
@@ -235,12 +247,12 @@
 <script defer src="question-compare.js?v=ce3e5b381f"></script>
 <script defer src="math-foundation-variants.js?v=all-sections-2"></script>
 <script defer src="math-slim-r19.js?v=1"></script>
-<script defer src="study-ui.js?v=exclude-practice-20261207"></script>
+<script defer src="study-ui.js?v=20261210-english-may-r29"></script>
 <script defer src="library.js?v=ab2977238c"></script>
 <script defer src="personalize.js?v=265ce4c459"></script>
 <script defer src="desk-core.js?v=8b4e681bce"></script>
 <script defer src="desk.js?v=7576438a50"></script>
-<script defer src="completion-core.js?v=20261113-review"></script>
+<script defer src="completion-core.js?v=20261210-english-may-r29"></script>
 <script defer src="confirmed-progress.js?v=83ce3e680c"></script>
 <script defer src="chapter-import-progress.js?v=7614f2db81"></script>
 <script defer src="chapter-audit-data.js?v=ocr-repair-1"></script>
@@ -272,14 +284,14 @@
 <script defer src="knowledge-ui.js?v=d5e61808f8"></script>
 <script defer src="learning-book-core.js?v=bd1898952c"></script>
 <script defer src="learning-guides.js?v=ce8e27bfc6"></script>
-<script defer src="learning-book-ui.js?v=section-sources-20261126"></script>
+<script defer src="learning-book-ui.js?v=R10-20261215"></script>
 <script defer src="english-phrase-core.js?v=f77b8233df"></script>
 <script defer src="english-phrase-ui.js?v=8c0f35b2ab"></script>
 <script defer src="english-study-data.js?v=0eba437bb8"></script>
 <script defer src="reading-houseplants-cards.js?v=64a0801a54"></script>
 <script defer src="translation-import.js?v=study-20261202"></script>
 <script defer src="english-study-core.js?v=translation-20261126"></script>
-<script defer src="feature-loader.js?v=computer-visible-weak-20261207"></script>
+<script defer src="feature-loader.js?v=dec15-neumann-math-continuation"></script>
 <script defer src="question-quality-core.js?v=67a35f4338"></script>
 <script defer src="question-quality-ui.js?v=mindmap-tree-2"></script>
 <script defer src="v3-shell.js?v=8a8c037132"></script>
@@ -305,9 +317,19 @@
 <script defer src="bf-information-20261124.js"></script>
 <script defer src="math-paper-progress-20261124.js?v=four-verified"></script>
 <script defer src="spark-article-import.js?v=20261126"></script>
-<script defer src="translation-question-bank.js?v=study-20261202"></script>
+<script defer src="translation-question-bank.js?v=20261210-source-import"></script>
+<script defer src="translation-blueforest-20261210.js?v=20261210-blueforest-official"></script>
 <script defer src="computer-dedup-r19.js?v=1"></script>
-<script defer src="app.js?v=exclude-practice-20261207"></script>
+
+
+<script defer src="computer-syllabus-2027-bank.js?v=20261209"></script>
+<script defer src="computer-content-repair.js?v=20261218"></script>
+<script defer src="math-r19-reviewed-20261210.js?v=1"></script>
+<script defer src="english-may-r29.js?v=1"></script>
+<script defer src="revision-four.js"></script>
+<script src="prepositions-conjunctions-import.js?v=20261216"></script>
+<script defer src="account-auth.js?v=20261224"></script>
+<script defer src="app.js?four=1&v=dec14-gong8-special"></script>
 <dialog id="englishChunks" aria-labelledby="englishChunksTitle">
 <header><h2 id="englishChunksTitle">划分意群</h2><form method="dialog"><button class="btn neutral">关闭</button></form></header>
 <label for="englishChunksInput">英文原句</label>
@@ -330,6 +352,10 @@
     frame.setAttribute('scrolling', 'no');
   });
 })();</script></body></html>
+
+
+
+
 
 
 

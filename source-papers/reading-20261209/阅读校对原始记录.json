@@ -1,0 +1,487 @@
+{
+  "task": "六篇英语阅读原文校对与疑点记录",
+  "version": "2026-12-09",
+  "sources": [
+    {
+      "file": "choice-09-12.pdf",
+      "covers": "阅读选择练习 9–12",
+      "pdfPhysicalPages": "1–9",
+      "printedPages": "196–204"
+    },
+    {
+      "file": "fill-05-06.pdf",
+      "covers": "阅读填空练习 5–6",
+      "pdfPhysicalPages": "1–4",
+      "printedPages": "233–236"
+    },
+    {
+      "file": "阅读题目数据.json",
+      "covers": "六篇文章的当前结构化文本及题目"
+    }
+  ],
+  "pageNumberConvention": "printedPage 是 PDF 页面上印刷的页码；pdfPhysicalPage 是该文件从第一页开始计算的 PDF 物理页序号。",
+  "scopeNote": "以附件 PDF 为核对依据。对 PDF 本身疑似错误的内容，只提出建议并保留原句；词汇讲解、空括号、标题粘连、数据分句等作为排版/数据清理项记录。没有用外部来源替换原文。",
+  "passageReviews": [
+    {
+      "passageId": "READ-ADV-CHOICE-09",
+      "title": "美国青年离家独立与婚恋",
+      "printedPages": [
+        196,
+        197
+      ],
+      "pdfPhysicalPages": [
+        1,
+        2
+      ],
+      "review": "已逐页核对。主要内容可辨认；数据中的中文词汇注释占位、残留逗号及个别题目词汇讲解混入正文/选项，需要清理。原卷有一处单复数用法疑点：social relationship。",
+      "cleaning": "英文正文保留原意，删除 future spouses、autonomy、basis 等词后的中文词汇讲解；将 self—reliance 统一为 self-reliance 属排版规范化，不改变内容。"
+    },
+    {
+      "passageId": "READ-ADV-CHOICE-10",
+      "title": "快乐与健康",
+      "printedPages": [
+        198,
+        199,
+        200
+      ],
+      "pdfPhysicalPages": [
+        3,
+        4,
+        5
+      ],
+      "review": "已逐页核对。标题与正文在数据第一句中粘连；正文存在一处疑似错误插入的短语，以及一处比较对象表达不清。词汇注释混入正文，需清理。",
+      "cleaning": "将标题“Happiness May Improve Health”独立保存；删除或隔离 impairments、gait test、Epidemiology、chronic illnesses 等中文释义；保留原卷疑点，不直接改写。"
+    },
+    {
+      "passageId": "READ-ADV-CHOICE-11",
+      "title": "空气悬浮颗粒物 PM",
+      "printedPages": [
+        201,
+        202
+      ],
+      "pdfPhysicalPages": [
+        6,
+        7
+      ],
+      "review": "已逐页核对。主要定义和来源信息可辨认；原卷有粒径单位单复数、动词搭配和 wood(s) burning 表达疑点。PM2.5 第 4 题选项将 PM10 句中的 accumulate 与 PM2.5 深入肺部的描述混合。",
+      "cleaning": "删除 respiratory system、fine、coarse、pose 等词后的中文讲解及多余标点；科学内容和原卷答案不静默改动。"
+    },
+    {
+      "passageId": "READ-ADV-CHOICE-12",
+      "title": "饮酒与记忆力下降",
+      "printedPages": [
+        203,
+        204
+      ],
+      "pdfPhysicalPages": [
+        8,
+        9
+      ],
+      "review": "已逐页核对。标题与正文在数据第一句中粘连；多个复合形容词缺连字符；“those ardent spirits”句子结构不完整。词汇注释混入标题和正文。",
+      "cleaning": "分离标题，删除 Alcohol、Speeds、memory loss 等词后的中文词汇提示；保留原句并将语法/措辞疑点单列。"
+    },
+    {
+      "passageId": "READ-ADV-FILL-05",
+      "title": "如何应对压力",
+      "printedPages": [
+        233,
+        234
+      ],
+      "pdfPhysicalPages": [
+        1,
+        2
+      ],
+      "review": "已逐页核对。正文内容与数据基本一致。标题中的“=pressure”是词义提示，不属于标题正文；部分词汇释义和中文讲解混在正文中。",
+      "cleaning": "标题保留为“How to deal with stress”；删除“=pressure”及 disorganization、Set out 等词后的中文讲解。原卷 over-all well-being 保留，若统一现代拼写可写 overall well-being，但不属于必须修正的内容错误。"
+    },
+    {
+      "passageId": "READ-ADV-FILL-06",
+      "title": "三门课程的选择",
+      "printedPages": [
+        235,
+        236
+      ],
+      "pdfPhysicalPages": [
+        3,
+        4
+      ],
+      "review": "已逐页核对。数据已把原卷中的“twelve-course”改成“twelve-hour course”，该修正符合课程时长信息；原卷另有“typing course before”的搭配问题。数据把 Dr. John 拆成两个句子，并把费用、材料费、课程时间等信息串接在同一条句子中。",
+      "cleaning": "保留三个课程的标题和各自的费用、日期、上课时间、材料/设备费用；合并 Dr. John；把课程安排按信息单元拆分。不要将练习题答案区的内容并入课程介绍正文。"
+    }
+  ],
+  "passageErrata": [
+    {
+      "id": "P09-01",
+      "passageId": "READ-ADV-CHOICE-09",
+      "printedPage": 196,
+      "pdfPhysicalPage": 1,
+      "category": "原卷用词疑点",
+      "severity": "建议核对",
+      "originalFragment": "they often find social relationship and financial support outside the family.",
+      "suggestion": "they often find social relationships and financial support outside the family.",
+      "reason": "PDF 原文确实印作单数 social relationship。此处泛指离家后建立的社会关系，复数 relationships 更自然。属于原卷措辞/语法疑点，不是 OCR 可确定的错字。",
+      "handling": "保留原卷原句；如制作清洁阅读文本，可在勘误记录后采用建议表达。"
+    },
+    {
+      "id": "P09-02",
+      "passageId": "READ-ADV-CHOICE-09",
+      "printedPage": 196,
+      "pdfPhysicalPage": 1,
+      "category": "词汇注释清理",
+      "severity": "排版清理",
+      "originalFragment": "future spouses（配偶）",
+      "suggestion": "future spouses",
+      "reason": "括号中的中文是教材词汇注释，不属于英文阅读原文。数据中的空括号占位也应一并清除。",
+      "handling": "清理中文释义，不改英文词句。"
+    },
+    {
+      "id": "P09-03",
+      "passageId": "READ-ADV-CHOICE-09",
+      "printedPage": 196,
+      "pdfPhysicalPage": 1,
+      "category": "词汇注释清理",
+      "severity": "排版清理",
+      "originalFragment": "autonomy n. 自主，自主权，独立自主 in his father’s workplace",
+      "suggestion": "autonomy in his father’s workplace",
+      "reason": "autonomy 后的词性和中文释义是教学注释，插入了英文句子中间。数据中对应位置残留多个逗号。",
+      "handling": "移除注释和注释残留标点，保留英文原句。"
+    },
+    {
+      "id": "P09-04",
+      "passageId": "READ-ADV-CHOICE-09",
+      "printedPage": 196,
+      "pdfPhysicalPage": 1,
+      "category": "标点规范化",
+      "severity": "低",
+      "originalFragment": "self—reliance",
+      "suggestion": "self-reliance",
+      "reason": "PDF 使用长横线连接复合词，常规英文拼写使用连字符。属于排版规范化，不影响含义。",
+      "handling": "可统一为 self-reliance。"
+    },
+    {
+      "id": "P10-01",
+      "passageId": "READ-ADV-CHOICE-10",
+      "printedPage": 198,
+      "pdfPhysicalPage": 3,
+      "category": "数据排版",
+      "severity": "排版清理",
+      "originalFragment": "Happiness May Improve Health Being healthy can make a person happy...",
+      "suggestion": "将“Happiness May Improve Health”单独作为标题；正文从“Being healthy can make a person happy...”开始。",
+      "reason": "PDF 中标题有独立标题格式，题目数据将标题和第一句正文合并成一个 sentence。",
+      "handling": "拆分标题与正文，不改正文。"
+    },
+    {
+      "id": "P10-02",
+      "passageId": "READ-ADV-CHOICE-10",
+      "printedPage": 198,
+      "pdfPhysicalPage": 3,
+      "category": "原卷疑似插入错误",
+      "severity": "较高",
+      "originalFragment": "“I enjoy being in the company of others”of seven Things That Will Make You Happy. Using in-person interviews...",
+      "suggestion": "建议阅读正文止于“...the company of others.”；将“of seven Things That Will Make You Happy.”隔离为疑似误插内容，不并入正文。若要正式替换，需另找原始英文来源确认。",
+      "reason": "该短语紧接在完整引语 others 后，语法上无法与前句衔接，也与研究方法叙述无关。它确实出现在 PDF 页面上，因此不是单纯由本次 OCR 产生；更像原资料编辑/复制时混入的网页标题或残片。",
+      "handling": "原文勘误中保留原片段和建议，不静默删除。"
+    },
+    {
+      "id": "P10-03",
+      "passageId": "READ-ADV-CHOICE-10",
+      "printedPage": 198,
+      "pdfPhysicalPage": 3,
+      "category": "原卷语义疑点",
+      "severity": "较高",
+      "originalFragment": "people who enjoy life tend to maintain better physical function than those who don’t do daily activities as they age.",
+      "suggestion": "疑似本意为“...than those who don’t [enjoy life] as they age.”；但仅凭本 PDF 无法确认缺失/误植内容，必须保留原句并标记待核。",
+      "reason": "前半句比较“enjoy life”的人，后半句却变成“不做日常活动的人”，比较维度不一致，且会改变句意。没有外部原始来源，不能把推测当作确定修正。",
+      "handling": "不得直接替换；用于解析时只引用前半句明确支持的“享受生活者保持较好身体机能”。"
+    },
+    {
+      "id": "P10-04",
+      "passageId": "READ-ADV-CHOICE-10",
+      "printedPage": 198,
+      "pdfPhysicalPage": 3,
+      "category": "词汇注释清理",
+      "severity": "排版清理",
+      "originalFragment": "impairments（损害，伤害）；gait test（步行试验）；Epidemiology（流行病学）；chronic illnesses（慢性病）",
+      "suggestion": "阅读正文中只保留 impairments、gait test、Epidemiology、chronic illnesses 等英文词组，删除括号内中文词汇释义。",
+      "reason": "括号内内容是词汇讲解，不属于英文阅读原文；数据中部分括号变成空括号或标点残留。",
+      "handling": "清理词汇注释，不改英文内容。"
+    },
+    {
+      "id": "P11-01",
+      "passageId": "READ-ADV-CHOICE-11",
+      "printedPage": 201,
+      "pdfPhysicalPage": 6,
+      "category": "原卷语法疑点",
+      "severity": "建议核对",
+      "originalFragment": "Particles less than 10 micrometer in diameter (PM10)",
+      "suggestion": "Particles less than 10 micrometers in diameter (PM10)",
+      "reason": "10 后的可数长度单位通常使用复数 micrometers。PDF 原文确实印作 micrometer，属于原卷单复数用法问题。",
+      "handling": "保留原卷文本并记录；清洁版可按建议修正。"
+    },
+    {
+      "id": "P11-02",
+      "passageId": "READ-ADV-CHOICE-11",
+      "printedPage": 201,
+      "pdfPhysicalPage": 6,
+      "category": "原卷搭配疑点",
+      "severity": "较高",
+      "originalFragment": "fine particles can stay deeply into the lungs.",
+      "suggestion": "fine particles can penetrate deep into the lungs.",
+      "reason": "stay deeply into 属不自然搭配；表达颗粒物进入肺部深处，通常用 penetrate deep into。PDF 本身如此印刷，不是数据提取时产生的错字。",
+      "handling": "作为原卷疑点列出，不静默改写。"
+    },
+    {
+      "id": "P11-03",
+      "passageId": "READ-ADV-CHOICE-11",
+      "printedPage": 201,
+      "pdfPhysicalPage": 6,
+      "category": "原卷用词疑点",
+      "severity": "建议核对",
+      "originalFragment": "power plants, woods burning, etc.",
+      "suggestion": "power plants, wood burning, etc.",
+      "reason": "wood burning 是常见表达；woods burning 在此处不自然。PDF 本身印作 woods burning，建议核对原始资料。",
+      "handling": "建议改为 wood burning，但保留原卷记录。"
+    },
+    {
+      "id": "P11-04",
+      "passageId": "READ-ADV-CHOICE-11",
+      "printedPage": 201,
+      "pdfPhysicalPage": 6,
+      "category": "词汇注释清理",
+      "severity": "排版清理",
+      "originalFragment": "respiratory system（呼吸系统）；fine（微小的）；coarse（粗的）；pose v. 造成、引起",
+      "suggestion": "删除括号中的中文词义和 pose 后的词性/中文讲解，只保留英文阅读原文。",
+      "reason": "这些内容是嵌入原文的教学词汇注释；数据中出现空括号和逗号残留。",
+      "handling": "清理教学注释，不改变英文句子。"
+    },
+    {
+      "id": "P12-01",
+      "passageId": "READ-ADV-CHOICE-12",
+      "printedPage": 203,
+      "pdfPhysicalPage": 8,
+      "category": "数据排版",
+      "severity": "排版清理",
+      "originalFragment": "How Alcohol 酒精 Speeds 加速 Memory Loss in Men Middle aged men...",
+      "suggestion": "标题单独为“How Alcohol Speeds Memory Loss in Men”；正文另起，从“Middle-aged men...”开始。",
+      "reason": "PDF 中标题与正文有独立版式，且酒精、加速等中文是词汇注释；题目数据把标题和正文合并。",
+      "handling": "拆分标题、删除词汇注释；不改正文含义。"
+    },
+    {
+      "id": "P12-02",
+      "passageId": "READ-ADV-CHOICE-12",
+      "printedPage": 203,
+      "pdfPhysicalPage": 8,
+      "category": "复合词拼写规范",
+      "severity": "低",
+      "originalFragment": "Middle aged men；over a ten year period；lighter to moderate drinkers；the heavier drinking women；low risk drinking",
+      "suggestion": "可分别规范为 middle-aged men；a ten-year period；light-to-moderate drinkers；heavier-drinking women；low-risk drinking。",
+      "reason": "这些表达涉及复合形容词或复合名词的连字符规范。PDF 原文未使用或未正确使用连字符，属于语言编辑层面的修订。",
+      "handling": "建议统一拼写；不改变事实内容。"
+    },
+    {
+      "id": "P12-03",
+      "passageId": "READ-ADV-CHOICE-12",
+      "printedPage": 203,
+      "pdfPhysicalPage": 8,
+      "category": "原卷句法疑点",
+      "severity": "较高",
+      "originalFragment": "while those ardent spirits like vodka, gin or whiskey showed the fastest declines",
+      "suggestion": "建议改为“while those who drank ardent spirits such as vodka, gin or whiskey experienced the fastest declines [in memory]”。",
+      "reason": "those ardent spirits 字面上把烈性酒本身当作出现记忆力下降的主体，句法关系不成立；结合后文 those drinking beer or wine，推测原意是饮用烈性酒的人记忆力下降更快。",
+      "handling": "这是根据上下文作出的修订建议，需保留原句并标记为原卷疑点。"
+    },
+    {
+      "id": "P12-04",
+      "passageId": "READ-ADV-CHOICE-12",
+      "printedPage": 203,
+      "pdfPhysicalPage": 8,
+      "category": "词汇注释清理",
+      "severity": "排版清理",
+      "originalFragment": "Alcohol（酒精）；Speeds（加速）；assessed（评估）；deficits（短缺、缺乏）；beer（啤酒）；wine（葡萄酒）；liquor（烈酒）；vodka（伏特加酒）；gin（杜松子酒）；cognitive（认知的）",
+      "suggestion": "删除英文词汇之间插入的中文释义，仅保留英文阅读原文。",
+      "reason": "这些是教学词汇注释，插入标题或句子中间，破坏了原文连续性。",
+      "handling": "清理词汇注释，不改英文词语。"
+    },
+    {
+      "id": "P05-01",
+      "passageId": "READ-ADV-FILL-05",
+      "printedPage": 233,
+      "pdfPhysicalPage": 1,
+      "category": "标题词汇注释清理",
+      "severity": "排版清理",
+      "originalFragment": "How to deal with stress=pressure",
+      "suggestion": "标题保留为“How to deal with stress”。",
+      "reason": "“=pressure”是 stress 的同义词提示，不属于文章标题。",
+      "handling": "清理标题注释，不改正文。"
+    },
+    {
+      "id": "P05-02",
+      "passageId": "READ-ADV-FILL-05",
+      "printedPage": 233,
+      "pdfPhysicalPage": 1,
+      "category": "词汇注释清理",
+      "severity": "排版清理",
+      "originalFragment": "Stress can result from 由于、由..导致 disorganization；Set out 开始做，着手",
+      "suggestion": "正文保留“Stress can result from disorganization...”及“Set out to do...”，删除中文词义注释。",
+      "reason": "中文内容是插入的词汇讲解，不属于阅读原文。",
+      "handling": "清理注释；over-all well-being 按原卷保留，若全库统一拼写可另行规范为 overall well-being。"
+    },
+    {
+      "id": "P06-01",
+      "passageId": "READ-ADV-FILL-06",
+      "printedPage": 235,
+      "pdfPhysicalPage": 3,
+      "category": "原卷明显笔误",
+      "severity": "较高",
+      "originalFragment": "You can stop smoking, and this twelve-course will help you do it.",
+      "suggestion": "You can stop smoking, and this twelve-hour course will help you do it.",
+      "reason": "PDF 原文漏掉 hour，形成不成立的“twelve-course”。课程介绍中的 UNDERSTANDING COMPUTERS 明确写作 twelve-hour course；STOP SMOKING 的四次课程安排每次 3 小时，总计 12 小时。题目数据已经采用 twelve-hour course，属于正确修正。",
+      "handling": "清洁版采用 twelve-hour course；勘误记录保留 PDF 原句。"
+    },
+    {
+      "id": "P06-02",
+      "passageId": "READ-ADV-FILL-06",
+      "printedPage": 235,
+      "pdfPhysicalPage": 3,
+      "category": "原卷语法疑点",
+      "severity": "建议核对",
+      "originalFragment": "who have successfully taught typing course before.",
+      "suggestion": "who have successfully taught typing courses before.",
+      "reason": "泛指以往教授过打字课程，复数 typing courses 更自然；也可写成 taught a typing course before。PDF 原句缺少冠词或复数标记。",
+      "handling": "建议采用 typing courses；保留原卷记录。"
+    },
+    {
+      "id": "P06-03",
+      "passageId": "READ-ADV-FILL-06",
+      "printedPage": 235,
+      "pdfPhysicalPage": 3,
+      "category": "数据分句修复",
+      "severity": "排版清理",
+      "originalFragment": "Dr. John is a practicing psychologist...",
+      "suggestion": "将数据中的“Dr.”与下一条“John is a practicing psychologist...”合并为完整句子“Dr. John is a practicing psychologist...”。",
+      "reason": "PDF 中 Dr. John 连续排印；题目数据因换行将称谓与姓名拆成两条 sentence。",
+      "handling": "合并数据句，不改原文。"
+    },
+    {
+      "id": "P06-04",
+      "passageId": "READ-ADV-FILL-06",
+      "printedPage": 235,
+      "pdfPhysicalPage": 3,
+      "category": "数据结构整理",
+      "severity": "排版清理",
+      "originalFragment": "Course fee: $125 Materials: $25 Two hours for each evening for two weeks.",
+      "suggestion": "按独立信息项拆分：课程费用 $125；材料费 $25；每晚两小时，持续两周。",
+      "reason": "这是课程信息的排版串接，不是一个连续英文句子。数据应将费用、材料费和上课时长分别保存。",
+      "handling": "只拆分数据字段，不改原卷信息。"
+    }
+  ],
+  "questionIssues": [
+    {
+      "id": "Q10-04",
+      "questionId": "READ-ADV-CHOICE-10-Q4",
+      "printedPage": 199,
+      "pdfPhysicalPage": 4,
+      "answerKept": "D",
+      "issue": "原文说健康状况差与较低幸福感相关，并把 depression 列为慢性疾病之一；但没有直接写“健康状况差的人往往会感到抑郁”。",
+      "suggestion": "保留原卷 D，但解析标注为根据 depression 作出的推断，不要表述成原文直接说过。",
+      "reason": "答案方向可理解，但题干与选项的对应不够直接。"
+    },
+    {
+      "id": "Q11-03",
+      "questionId": "READ-ADV-CHOICE-11-Q3",
+      "printedPage": 202,
+      "pdfPhysicalPage": 7,
+      "answerKept": "B",
+      "issue": "题干问 particulate matter 的全部来源，但 B 只说各种燃烧活动。原文还列出某些工业过程、粉碎/研磨作业和道路扬尘等来源。",
+      "suggestion": "保留原卷 B 为现有选项中的预期答案，同时在解析中说明它只概括部分来源，题干范围比选项覆盖面更宽。",
+      "reason": "题目问法过宽，选项 B 并非完整来源清单。"
+    },
+    {
+      "id": "Q11-04",
+      "questionId": "READ-ADV-CHOICE-11-Q4",
+      "printedPage": 202,
+      "pdfPhysicalPage": 7,
+      "answerKept": "D",
+      "issue": "D 选项写“go deep into and accumulate in the lungs”。原文 PM2.5 句只说细颗粒物能深入肺部；“accumulate in the respiratory system”出现在前一句 PM10 的描述中。",
+      "suggestion": "建议将 D 改为“Because it can reach deep into the lungs.”；当前答案字母 D 暂时保留。",
+      "reason": "选项混合了相邻两句中分别针对 PM10 和 PM2.5 的信息。"
+    },
+    {
+      "id": "Q12-01",
+      "questionId": "READ-ADV-CHOICE-12-Q1",
+      "printedPage": 204,
+      "pdfPhysicalPage": 9,
+      "answerKept": "D",
+      "issue": "B 选项“The study showed drinking can lead to memory loss”把特定饮酒量与男性记忆力更早下降的关联概括成饮酒会导致记忆丧失，因果和范围都扩大了。",
+      "suggestion": "保留 D；解析中说明研究对象包括男女，且研究结果不是对所有饮酒者作出的因果结论。",
+      "reason": "B 是过度概括，容易把相关性或加速风险说成确定因果。"
+    },
+    {
+      "id": "Q12-03",
+      "questionId": "READ-ADV-CHOICE-12-Q3",
+      "printedPage": 204,
+      "pdfPhysicalPage": 9,
+      "answerKept": "D",
+      "issue": "题干问哪种酒不会加速记忆力下降，但原文说饮用啤酒或葡萄酒的人之间似乎没有记忆力下降差异；两个类别都符合这一描述，选项只给了啤酒，没有葡萄酒。",
+      "suggestion": "保留 D 为现有选项中的答案；若修订题目，建议改问“Which drink is not associated with faster memory decline in the passage?”，或补入 wine 选项并调整题干。",
+      "reason": "题干绝对化，选项覆盖不完整。"
+    }
+  ],
+  "dataCleanup": [
+    {
+      "recordId": "READ-ADV-CHOICE-09",
+      "issue": "sentence 9 中 autonomy 后有多个中文逗号残留；sentence 4 的中文释义占位不应保留为空括号。",
+      "action": "删除词汇注释和残留标点。"
+    },
+    {
+      "recordId": "READ-ADV-CHOICE-10",
+      "issue": "sentence 1 把标题和正文合并；sentence 4 含有 PDF 中疑似误插短语；多处词汇注释被替换为空括号或残留标点。",
+      "action": "分离标题；将疑似误插短语单独标记；删除空括号和注释残留。"
+    },
+    {
+      "recordId": "READ-ADV-CHOICE-11",
+      "issue": "sentence 7、11 有空括号；sentence 8 的 pose 后有多余逗号；sentence 9 末尾有多余空格/句点。",
+      "action": "清理空括号和标点，不改科学内容。"
+    },
+    {
+      "recordId": "READ-ADV-CHOICE-12",
+      "issue": "sentence 1 把标题和正文合并；sentence 6 deficits 后有多余逗号；sentence 7 多处中文注释被清空后留下空括号。",
+      "action": "分离标题，清除空括号和多余标点。"
+    },
+    {
+      "recordId": "READ-ADV-FILL-05",
+      "issue": "title 的 stress=pressure 混合词义提示；部分正文词汇注释嵌入句中。",
+      "action": "标题只保留英文标题；删除中文词义提示。"
+    },
+    {
+      "recordId": "READ-ADV-FILL-06",
+      "issue": "sentence 13 将 equipment fee 与 David 的人物介绍合并；sentence 20 的 Dr. 与 sentence 21 的 John 被拆开；课程费用、材料费、上课时长和时间表串接。",
+      "action": "按完整句子和课程信息项重新分段；保留所有原始信息。"
+    },
+    {
+      "recordId": "READ-ADV-CHOICE-10-Q2",
+      "issue": "题目 stem 后混入“participate in = take part in = join in”词汇提示。",
+      "action": "词汇提示不应作为题干内容；如清理题干，保留“What did the participants report?”。"
+    },
+    {
+      "recordId": "READ-ADV-CHOICE-09-Q3",
+      "issue": "选项 A、C 混入 be likely to do、process、possession 等词汇讲解；选项 B 附近的“绝对化”是教师提示。",
+      "action": "选项文本只保留题目本身英文，词汇讲解和解题提示移出选项字段。"
+    },
+    {
+      "recordId": "READ-ADV-CHOICE-09-Q1/Q5",
+      "issue": "Q1 题干末尾有“----”残留；Q5 题干末尾附近有多余括号/逗号样式符号。",
+      "action": "若清理题干字段，删除非题干标记和多余符号，保留英文问题本身。"
+    },
+    {
+      "recordId": "READ-ADV-CHOICE-11-Q1",
+      "issue": "Q1 题干“ What does PM2.5 refer to ... ?”后出现连续逗号，属于排版/录入噪声。",
+      "action": "清理连续逗号，保留“What does PM2.5 refer to?”。"
+    },
+    {
+      "recordId": "READ-ADV-CHOICE-12-Q1",
+      "issue": "Q1 的 B 选项末尾带有多余逗号；其后红色中文解释属于教师提示。",
+      "action": "选项字段只保留“The study showed drinking can lead to memory loss.”，教师提示移出选项。"
+    }
+  ]
+}

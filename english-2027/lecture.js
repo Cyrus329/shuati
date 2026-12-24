@@ -15,6 +15,9 @@
   const sentenceMerged = window.EN136SentenceMerged;
   const allReading=window.EnglishAllReading;
   let view = 'chapter', selected = data.chapters[0].sections[0].id, group = '', weakOnly = false;
+  const readerLayoutKey='personalStudy.english2027.readerLayout.v1';
+  let readerLayout='flow';try{if(localStorage.getItem(readerLayoutKey)==='compare')readerLayout='compare';}catch{}
+  const readerLayoutButtons=()=>'<span class="reader-mode-switch" role="group" aria-label="讲义排版"><button type="button" data-action="reader-layout" data-value="flow" aria-pressed="'+(readerLayout==='flow')+'">D 分类阅读</button><button type="button" data-action="reader-layout" data-value="compare" aria-pressed="'+(readerLayout==='compare')+'">D 分类 + 对照</button></span>';
 
   // Prioritize a single, short retrieval cue and retain the rest of the source sentence.
   const prep = /\b(?:from|into|with|for|about|upon|over|against|throughout|to|of|in|on|at|by)\b/gi;
@@ -239,11 +242,8 @@
           sentenceMerged.render(sourceKey,h,blankMarkup,mergedActive,false,state.weak)+'</div></section>';
       }
       const renderLine=(line,i)=>{
-        const text=line.split(/\s+\|\s+\d+\/\d+\s+\|/u)[0];
         const b=pointBlanks.find(x=>x.index===i);
-        const at=b?text.indexOf(b.answer):-1;
-        const body=at<0?h(text):h(text.slice(0,at))+blankMarkup(b)+h(text.slice(at+b.answer.length));
-        return '<p class="bc-core-line">'+body+'</p>';
+        return allReading.coreLine(line,h,b,blankMarkup);
       };
       let core='';
       const exampleAt=lines.findIndex(l=>/^例句[：:]/u.test(l));
@@ -300,6 +300,8 @@
     const pilot = view==='chapter'||view==='topic';
     const sentence = view==='chapter'&&section.id===sentencePilot.id;
     root.classList.toggle('english-bc',view==='chapter'&&!weakOnly);
+    root.classList.toggle('reader-layout-active',reading&&!weakOnly);
+    root.classList.toggle('reader-compare',reading&&!weakOnly&&readerLayout==='compare');
     const moduleNav = button('基础语法','view','chapter',view==='chapter')+button('专题讲义','view','topic',view==='topic')+button('不太会','view','weak',view==='weak')+button('单词系列','view','vocab',view==='vocab');
     const sectionList = links.map(([id,label,n],i)=>`<button type="button" class="computer-section ${id===(group||selected)?'selected':''}" data-action="${view==='chapter'?'select':'jump'}" data-value="${h(id)}"><span>${String(i+1).padStart(2,'0')}</span><strong>${h(label)}</strong>${n?`<small>不会 ${n} 空</small>`:''}</button>`).join('');
     const chapterNav = data.chapters.map((c,i)=>button('第'+(i+1)+'章 · '+c.title,'select',c.sections[0].id,c===chapter)).join('');
@@ -311,9 +313,10 @@
       <article class="computer-paper"><div class="computer-section-title">${view==='chapter'?`<span>${h(chapter.title)}</span>`:''}<h3>${h(title)}</h3></div>
       ${!pilot&&['topic','chapter'].includes(view)?`<button type="button" class="study-stamp computer-reviewed" data-action="reviewed" data-value="${readId}" aria-pressed="${!!state.reviewed[readId]}"><i aria-hidden="true">▣</i><strong>${state.reviewed[readId]?'已复习完':'标记已复习完'}</strong></button>`:''}
       ${!reading&&['topic','chapter','weak'].includes(view)?`<div class="computer-cloze-toolbar"><div><strong>当前 ${active.length} 个空</strong><span>已看 ${active.filter(r=>answers.has(r.blank.id)).length} 个 · 不太会 ${countWeak(current)} 个</span></div><div>${view!=='weak'?`<label class="computer-weak-filter"><input type="checkbox" ${weakOnly?'checked':''}>只看不太会</label>`:''}${button(pilot?'完整答案':'显示全部答案','show', '', pilot&&active.length>0&&active.every(r=>answers.has(r.blank.id)))}${button(pilot?'挖空阅读':'全部遮住','hide', '', pilot&&active.every(r=>!answers.has(r.blank.id)))}${pilot?`<button type="button" class="btn neutral" data-action="reviewed" data-value="${readId}" aria-pressed="${!!state.reviewed[readId]}">${state.reviewed[readId]?'已复习完':'标记已复习完'}</button>`:''}</div></div>`:''}
-      ${reading?'<div class="computer-cloze-toolbar"><div>'+button('显示答案','show')+button('重新挖空','hide')+reviewButton(readId,view==='topic'?'本专题':'本节')+(view==='chapter'?reviewButton(chapter.id,'本章'):'')+'</div><div><label class="computer-weak-filter"><input type="checkbox" data-lecture-weak-filter '+(weakOnly?'checked':'')+'>'+(view==='chapter'?'本章只看不会':'本专题只看不会')+'<span data-lecture-weak-count>（'+(view==='chapter'?countWeak(chapterRowsForReview)+window.EnglishGrammarText.wrongCount(chapterNumber):countWeak(current))+'）</span></label><span role="status">'+h(saveMessage)+'</span></div></div>':''}
+      ${reading?'<div class="computer-cloze-toolbar"><div>'+(weakOnly?'':readerLayoutButtons())+button('显示答案','show')+button('重新挖空','hide')+reviewButton(readId,view==='topic'?'本专题':'本节')+(view==='chapter'?reviewButton(chapter.id,'本章'):'')+'</div><div><label class="computer-weak-filter"><input type="checkbox" data-lecture-weak-filter '+(weakOnly?'checked':'')+'>'+(view==='chapter'?'本章只看不会':'本专题只看不会')+'<span data-lecture-weak-count>（'+(view==='chapter'?countWeak(chapterRowsForReview)+window.EnglishGrammarText.wrongCount(chapterNumber):countWeak(current))+'）</span></label><span role="status">'+h(saveMessage)+'</span></div></div>':''}
       <div class="computer-text computer-reading-flow">${contents||'<p class="computer-weak-empty">这里还没有标记为“不太会”的空。</p>'}</div></article></div>
       <details class="lecture-backup"><summary>英语学习记录备份</summary>${button('导出英语进度','export')} <label>导入英语进度 <input type="file" accept=".json,application/json"></label><output></output></details>`;
+    if (reading&&!weakOnly) window.EnglishReaderD.enhance(root);
     if (view==='chapter') window.EnglishGrammarText.bind(root);
     window.EnglishWordLists.bind(root);
     if (preserve) scrollTo(0,pos);
@@ -350,6 +353,7 @@
     const control=event.target.closest('button[data-action]');
     if (!control) return;
     const {action,value}=control.dataset;
+    if(action==='reader-layout'){if(value!=='flow'&&value!=='compare')return;readerLayout=value;try{localStorage.setItem(readerLayoutKey,value);}catch{}root.classList.toggle('reader-compare',value==='compare');root.querySelectorAll('[data-action="reader-layout"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===value)));return;}
     if (action==='view') {view=value;select(view==='chapter'?data.chapters[0].sections[0].id:topics[0].id);return;}
     if (action==='select') {select(value);return;}
     if (action==='jump') {group=value;if(view==='chapter'&&selected===sentencePilot.id){const reader=root.querySelector('.wu-chapter-reading');if(reader)reader.dataset.activePanel='points';}render(true);document.getElementById(value)?.scrollIntoView({block:'start'});return;}

@@ -6,11 +6,11 @@ const computerReviewVersion='network-access-tables-gong8-c018';
 const groups={
  maps:['chapter-mindmaps-data.js','chapter-mindmaps-ui.js'],
  mathRender:['mathjax/tex-svg.js'],
- reading:['reading-data.js','reading-sentence-data.js','reading-matching-20261108.js','reading-houseplants-20261101.js','reading-houseplants-lookup.js','reading-phrase-supplement.js','reading-sentence-core.js','reading-sentence-ui.js','reading-core.js','reading.js'],
+ reading:['reading-data.js','reading-sentence-data.js','reading-matching-20261108.js','reading-blueforest-source-20261210.js','reading-houseplants-20261101.js','reading-houseplants-lookup.js','reading-phrase-supplement.js','reading-sentence-core.js','reading-sentence-ui.js','reading-core.js','reading.js'],
  listening:['listening-data.js','phonology-core.js','phonology-lexicon.js','phonology-ui.js','listening-speed.js','shadow-practice.js','listening-route-data.js','listening-route-ui.js','listening-phrases.js','listening-simple.js'],
- mathM115:['computer-cloze-core.js','math-m115/topics.js','math-m115/chapter-data.js','math-m115/chapter-one.js','math-lecture-2027/lecture-data.js','math-m115/reader.js'],
- computer:['computer-special-data.js','computer-cloze-core.js','computer-special.js'],
- english:['reading-data.js','reading-sentence-data.js','reading-matching-20261108.js','reading-houseplants-20261101.js','reading-houseplants-lookup.js','reading-phrase-supplement.js','listening-data.js','writing-practice-data.js','writing-practice-core.js','writing-practice-ui.js','english-study-ui.js']
+ mathM115:['computer-cloze-core.js','math-m115/topics.js','math-m115/chapter-data.js','math-m115/chapter-one.js','math-lecture-2027/lecture-data.js','math-m115/r23/data.js','lingyun/data.js','math-m115/reader.js'],
+ computer:['computer-special-data.js','computer-cloze-core.js','gong8-cloze-sync.js','computer-special-speed-refs.js','computer-special.js'],
+ english:['reading-data.js','reading-sentence-data.js','reading-matching-20261108.js','reading-blueforest-source-20261210.js','reading-houseplants-20261101.js','reading-houseplants-lookup.js','reading-phrase-supplement.js','listening-data.js','writing-practice-data.js','writing-practice-core.js','writing-practice-ui.js','english-study-ui.js']
 };
 function script(file){if(scripts.has(file))return scripts.get(file);const promise=new Promise((resolve,reject)=>{const el=document.createElement('script');const url=new URL(file,base);url.searchParams.set('v',new URL(documentLoaderURL).searchParams.get('v')||window.JournalRelease?.build||'');if(file==='math-m115/reader.js')url.searchParams.set('layout','chapter-study-controls');if(file==='computer-special.js'||file==='computer-cloze-core.js')url.searchParams.set('computer',computerReviewVersion);el.src=url.href;el.async=false;el.onload=()=>resolve();el.onerror=()=>{el.remove();scripts.delete(file);reject(Error('专题文件加载失败：'+file));};document.head.appendChild(el);});scripts.set(file,promise);return promise;}
 function register(name,init){if(features.has(name))throw Error('重复专题注册：'+name);features.set(name,{init,ready:false,pending:null});}

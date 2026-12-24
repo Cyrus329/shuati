@@ -1,0 +1,63 @@
+/* R54 D semantic presentation. Scoped to the lecture; no changes to Word Lists. */
+#computerSpecialView.reader-layout-active .computer-text .d-table-wrap{width:100%;max-width:100%;min-width:0;overflow-x:auto;margin:12px 0 16px;border:1px solid #b9cec0;border-radius:7px;background:#fcfdfb;box-sizing:border-box}
+#computerSpecialView.reader-layout-active .computer-text .d-table{width:100%;border-collapse:collapse;table-layout:auto;font-size:15px;line-height:1.6;margin:0;max-width:none;background:#fcfdfb;color:#273b31}
+#computerSpecialView.reader-layout-active .computer-text .d-table :is(th,td){border:1px solid #c9d8cd;padding:8px 11px;text-align:left;vertical-align:top;overflow-wrap:break-word;word-break:normal;white-space:normal}
+#computerSpecialView.reader-layout-active .computer-text .d-table thead th{background:#dbe9dd;color:#214e3c;font-weight:700;border-top:0}
+#computerSpecialView.reader-layout-active .computer-text .d-table tbody th{background:#edf3eb;color:#265440;font-weight:600;min-width:45px;white-space:normal}
+#computerSpecialView.reader-layout-active .computer-text .d-table tbody tr:nth-child(even) td{background:#f2f6f1}
+#computerSpecialView.reader-layout-active .computer-text .d-table :is(td,th) p{margin:0!important;padding:0!important;line-height:1.6!important;background:none!important;border:0!important;max-width:none!important;font-size:inherit!important}
+#computerSpecialView.reader-layout-active .computer-text .d-table :is(th,td):first-child{border-left:0}
+#computerSpecialView.reader-layout-active .computer-text .d-table :is(th,td):last-child{border-right:0}
+#computerSpecialView.reader-layout-active .computer-text .d-table tbody tr:last-child :is(th,td){border-bottom:0}
+#computerSpecialView.reader-layout-active .computer-text .d-negatives tbody th{width:29%}
+#computerSpecialView.reader-layout-active .computer-text .d-examples tbody th{width:42px;text-align:center;font-size:12px;color:#607b68}
+#computerSpecialView.reader-layout-active .computer-text .d-judgement th:first-child{width:24%}
+#computerSpecialView.reader-layout-active .computer-text .d-subrule:not(.reader-core-row){font-weight:700;color:#24533f!important;margin:17px 0 7px!important;padding:8px 10px!important;background:#e8f0e7!important;border-left:3px solid #6b9177!important;border-radius:0 4px 4px 0;line-height:1.65}
+#computerSpecialView.reader-layout-active .computer-text .d-warning{background:#f7f1e8!important;border-left:3px solid #ad8a4f!important;padding:8px 10px!important;color:#674c28!important}
+#computerSpecialView.reader-layout-active .computer-text .d-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 9px;margin:8px 0 13px;min-width:0}
+#computerSpecialView.reader-layout-active .computer-text .d-options>p{margin:0!important;padding:7px 9px!important;border:1px solid #cddbd0!important;border-radius:4px;background:#fcfdfb!important;min-width:0;line-height:1.5;overflow-wrap:break-word}
+#computerSpecialView.reader-layout-active .computer-text .d-case{border:1px solid #cbdacf!important;border-radius:7px;padding:12px!important;margin:14px 0!important;background:#fcfdfb!important}
+#computerSpecialView.reader-layout-active .computer-text .d-original{margin:4px 0 12px;font-size:13px;color:#667d6c}
+#computerSpecialView.reader-layout-active .computer-text .d-original summary{cursor:pointer}
+#computerSpecialView.reader-layout-active .computer-text .reader-phrase-table :is(td,th),#computerSpecialView.reader-layout-active .computer-text .grammar-table :is(td,th),#computerSpecialView.reader-layout-active .computer-text .sentence-pilot-table :is(td,th){border:1px solid #c3d3c7!important}
+#computerSpecialView.reader-layout-active .computer-text .bc-example{background:#f4f7f2!important;padding:11px 12px!important}
+#computerSpecialView.reader-layout-active .computer-text .bc-rule{background:#fcfdfb!important}
+@media(max-width:660px){#computerSpecialView.reader-layout-active .computer-text .d-options{grid-template-columns:minmax(0,1fr)}#computerSpecialView.reader-layout-active .computer-text .d-table :is(th,td){padding:7px 6px;font-size:13px}#computerSpecialView.reader-layout-active .computer-text .d-judgement{overflow-x:auto}#computerSpecialView.reader-layout-active .computer-text .d-judgement table{min-width:440px}}
+#computerSpecialView.reader-layout-active .computer-text .d-examples thead th:first-child,#computerSpecialView.reader-layout-active .computer-text .d-examples tbody th:first-child{width:55px!important;min-width:42px;max-width:64px}
+#computerSpecialView.reader-layout-active .computer-text .d-expression thead th:first-child,#computerSpecialView.reader-layout-active .computer-text .d-expression tbody th:first-child{width:55px!important}
+#computerSpecialView.reader-layout-active .computer-text .d-long-rule:not(.reader-core-row){font-weight:500; background:#f3f6f1!important;border-left-width:2px!important}
+#computerSpecialView.reader-layout-active .computer-text .d-labelled tbody th{width:28%}
+/* R55: visible semantic boundaries and independent question reveals. */
+#computerSpecialView.reader-layout-active .computer-text :is(.bc-rule,.bc-example){border:1px solid #cbdacf;border-radius:8px;padding:12px 15px;background:#fafcf9}
+#computerSpecialView.reader-layout-active .computer-text .bc-example{background:#f0f5f0}
+#computerSpecialView.reader-layout-active .computer-text .bc-label{display:block;border-bottom:1px solid #cadbcf;padding-bottom:7px;margin-bottom:9px}
+#computerSpecialView.reader-layout-active .computer-text .d55-fields :is(th,td){border:1px solid #bacfc0!important;padding:9px 12px;vertical-align:top}
+#computerSpecialView.reader-layout-active .computer-text .d55-fields tbody th{width:20%;font-size:15px}
+#computerSpecialView.reader-layout-active .computer-text .d55-question{margin:13px 0 17px;border:1px solid #b9cfc0;border-radius:9px;padding:14px 16px;background:#fff;min-width:0}
+#computerSpecialView.reader-layout-active .computer-text .d55-kicker{font-size:12px;color:#547564;font-weight:700;margin-bottom:8px}
+#computerSpecialView.reader-layout-active .computer-text .d55-question>p{font-size:16px;line-height:1.7;margin:0 0 12px;white-space:normal}
+#computerSpecialView.reader-layout-active .computer-text .d55-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0 12px}
+#computerSpecialView.reader-layout-active .computer-text .d55-choice{display:flex;gap:9px;align-items:baseline;padding:8px 10px;border:1px solid #d2dfd5;border-radius:5px;background:#f9fbf8;min-width:0;overflow-wrap:anywhere;font-size:15px}
+#computerSpecialView.reader-layout-active .computer-text .d55-letter{color:#315e49;font-size:13px;flex:none}
+#computerSpecialView.reader-layout-active .computer-text .d55-answer>summary{display:inline-block;cursor:pointer;border:1px solid #abc5b3;border-radius:6px;color:#24553f;padding:6px 12px;font-size:13px;font-weight:650;background:#eef5ee}
+#computerSpecialView.reader-layout-active .computer-text .d55-answer-body{border:1px solid #e1c9ca;border-radius:6px;background:#fff7f7;padding:10px 12px;margin:8px 0;color:#733b3c}
+#computerSpecialView.reader-layout-active .computer-text .d55-correct{color:#a12835}
+#computerSpecialView.reader-layout-active .computer-text .d55-answer-body p{margin:6px 0;font-size:14px}
+#computerSpecialView.reader-layout-active .computer-text .d55-answer-body small{color:#6a746c;font-size:12px}
+#computerSpecialView.reader-layout-active .computer-text .d55-original{font-size:12px;margin-top:8px;color:#65786c}
+@media(max-width:560px){#computerSpecialView.reader-layout-active .computer-text .d55-choices{grid-template-columns:1fr}#computerSpecialView.reader-layout-active .computer-text .d55-question{padding:11px}#computerSpecialView.reader-layout-active .computer-text .d55-fields :is(th,td){padding:6px}}
+/* Vocabulary only: preserve existing markup, mode, button actions and data. */
+#computerSpecialView .word-workspace{max-width:1000px;line-height:1.65}
+#computerSpecialView .word-workspace .word-list-nav{max-height:220px;overflow:auto;align-content:start;padding:12px 4px;gap:7px}
+#computerSpecialView .word-workspace .word-list-title{background:#f9fbf9;border:1px solid #d5e3d8;border-radius:9px;padding:14px;margin:8px 0}
+#computerSpecialView .word-workspace .word-group{background:#f0f5f1;padding:10px;border-color:#c5d7ca;border-radius:10px}
+#computerSpecialView .word-workspace .word-group>h4{background:transparent;padding:4px 4px 10px;font-size:16px}
+#computerSpecialView .word-workspace .word-row{background:white;border:1px solid #cdded1;border-radius:8px;grid-template-columns:minmax(145px,.75fr) minmax(0,1.25fr);gap:14px;margin:0 0 8px;padding:12px 14px}
+#computerSpecialView .word-workspace .word-prompt{align-items:baseline;min-width:0;overflow-wrap:anywhere;line-height:1.55}
+#computerSpecialView .word-workspace .word-num{border:1px solid #d1ded3;border-radius:5px;padding:2px 5px;background:#eef4ee;color:#315c46}
+#computerSpecialView .word-workspace .word-reveal{font-size:13px;padding:7px 10px;border-style:solid;background:#f4f8f4;min-height:34px}
+#computerSpecialView .word-workspace .word-answer{border:1px solid #e4c9ca;border-radius:6px;padding:11px 12px;line-height:1.65;font-size:14px}
+#computerSpecialView .word-workspace .word-response .word-btn{margin-top:7px}
+#computerSpecialView .word-workspace .word-original{border:1px solid #d1ded3;border-radius:6px;background:#fafcfa;padding:9px 11px;font-size:13px}
+@media(max-width:720px){#computerSpecialView .word-workspace .word-row{grid-template-columns:1fr;gap:7px;padding:10px}#computerSpecialView .word-workspace .word-list-nav{max-height:180px}}
+#computerSpecialView.reader-layout-active .computer-text .d55-fill-stem{font-size:16px;line-height:1.7;margin:0 0 10px;overflow-wrap:anywhere}
