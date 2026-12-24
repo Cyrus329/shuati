@@ -30,7 +30,7 @@
   }});
   await window.JournalAccount?.ready;
   let state={...defaults(),...await persistence.load()};
-  if(window.JournalAccount?.isSignedIn()){try{state=window.JournalAccount.merge(state,await window.JournalAccount.load());await persistence.save(state);}catch(error){console.warn("云端同步未完成",error);}}
+  if(window.JournalAccount?.isSignedIn()){try{const bundle={__bundle:{journal:state,gong8:await window.Gong8ClozeSync?.snapshot?.()||{},wordlink:window.WordLink?.snapshot?.()||{}}};const cloud=await window.JournalAccount.sync(bundle);state=cloud.__bundle?.journal||cloud;await window.Gong8ClozeSync?.restore?.(cloud.__bundle?.gong8||{});window.WordLink?.restorePersonal?.(cloud.__bundle?.wordlink||{});await persistence.save(state);}catch(error){console.warn("云端同步未完成",error);}}
   await window.WordLink?.ready;
   {const before=await new Promise((resolve,reject)=>{
   const r=indexedDB.open('gong8-cloze-shared',1);r.onupgradeneeded=()=>r.result.createObjectStore('blanks');
@@ -1856,6 +1856,7 @@
   }
   window.addEventListener('beforeunload',e=>{const s=persistence.getStatus();if(s.dirty||s.pending){e.preventDefault();e.returnValue='';}});
 })();
+
 
 
 
