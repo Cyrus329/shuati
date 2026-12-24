@@ -36,6 +36,8 @@ const legacyQueueChanged=data.pending.length!==previousPending.length||data.pend
 
 function normalizedAddress(value){try{const u=new URL(value,location.href);return decodeURI(u.href.split(/[?#]/)[0]).replaceAll('\\','/').toLowerCase();}catch{return '';}}
 const localRoute=location.protocol==='file:'?(window.WORDLINK_LOCATIONS||[]).find(route=>normalizedAddress(route.page)===normalizedAddress(location.href)):null;
+const githubWordTarget='https://cyrus329.github.io/shuati/B226-%E7%9F%AD%E8%AF%AD220%E5%88%86%E9%A1%B9%E5%AD%A6%E4%B9%A0%E7%89%88/B226-%E7%9F%AD%E8%AF%AD220%E5%88%86%E9%A1%B9%E5%AD%A6%E4%B9%A0%E7%89%88/index.html';
+if(!data.target||/^file:/i.test(data.target)&&/(E:|D:|Downloads)/i.test(data.target)){data.target=githubWordTarget;repairedTarget=true;}
 const bundledAddress=new URL('word-memory/index.html',location.href).href;let repairedTarget=false;
 if(localRoute?.target&&(!data.target||normalizedAddress(data.target)===normalizedAddress(bundledAddress))){data.target=localRoute.target;repairedTarget=true;}
 
@@ -160,3 +162,5 @@ function restorePersonal(value){if(!value||typeof value!=='object')return false;
 document.addEventListener('click',e=>{if(e.target.closest('[data-wordlink-open]'))panel();});
 queueReady?.then(()=>{if(repairedTarget||legacyQueueChanged)persist();});label();window.WordLink={ready:queueReady,confirmed,enqueue,panel,connect,status:label,pending:()=>structuredClone(data.pending),snapshot:()=>structuredClone(data),resetPending,restorePersonal};
 })();
+
+
