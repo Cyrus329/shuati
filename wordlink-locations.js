@@ -1,2 +1,2 @@
 'use strict';
-window.WORDLINK_LOCATIONS=[{page:'file:///E:/Codex%E4%BA%A4%E4%BB%98/%E8%AE%A1%E5%88%92/%E4%B8%AA%E4%BA%BA%E5%AD%A6%E4%B9%A0%E5%86%8C/personal-records-v226-polished/index.html',target:'file:///E:/Codex%E4%BA%A4%E4%BB%98/%E8%AE%A1%E5%88%92/%E4%B8%AA%E4%BA%BA%E5%AD%A6%E4%B9%A0%E5%86%8C/B226-%E7%9F%AD%E8%AF%AD220%E5%88%86%E9%A1%B9%E5%AD%A6%E4%B9%A0%E7%89%88/B226-%E7%9F%AD%E8%AF%AD220%E5%88%86%E9%A1%B9%E5%AD%A6%E4%B9%A0%E7%89%88/index.html'}];
+window.WORDLINK_LOCATIONS=[{page:'https://cyrus329.github.io/shuati/',target:'https://cyrus329.github.io/shuati/B226-%E7%9F%AD%E8%AF%AD220%E5%88%86%E9%A1%B9%E5%AD%A6%E4%B9%A0%E7%89%88/B226-%E7%9F%AD%E8%AF%AD220%E5%88%86%E9%A1%B9%E5%AD%A6%E4%B9%A0%E7%89%88/index.html'}];
