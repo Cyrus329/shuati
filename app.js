@@ -1176,9 +1176,10 @@
     return ['待判定','warn'];
   };
   const countStatus = s => all().filter(q=>s==='错误'?isMistake(q):s==='正确'?isCorrectOnly(q):firstStatus(q)===s).length;
-  async function save(){renderQuestionsCache=null;practiceQuestionsCache=null;dailyQuestionsCache=null;learningBookQuestionsCache=null;directoryQuestionsCache.clear();attemptEventsCache.clear();if(resetInProgress)return false;storageOkay=await persistence.save(state);if(storageOkay&&window.JournalAccount?.isSignedIn()){window.JournalAccount.save({__bundle:{journal:state,gong8:await window.Gong8ClozeSync?.snapshot?.()||{},wordlink:window.WordLink?.snapshot?.()||{}}}).catch(error=>console.warn("云端保存未完成",error));}return storageOkay;}
+  async function save(){renderQuestionsCache=null;practiceQuestionsCache=null;dailyQuestionsCache=null;learningBookQuestionsCache=null;directoryQuestionsCache.clear();attemptEventsCache.clear();if(resetInProgress)return false;storageOkay=await persistence.save(state);if(storageOkay&&window.JournalAccount?.isSignedIn()){try{await window.JournalAccount.save({__bundle:{journal:state,gong8:await window.Gong8ClozeSync?.snapshot?.()||{},wordlink:window.WordLink?.snapshot?.()||{}}});}catch(error){console.warn("云端保存未完成",error);toast("本机已保存，但云端同步失败，请检查网络后重试");}}return storageOkay;}
   window.addEventListener("journal-account-signed-in",async()=>{try{const bundle={__bundle:{journal:state,gong8:await window.Gong8ClozeSync?.snapshot?.()||{},wordlink:window.WordLink?.snapshot?.()||{}}};const mergedBundle=await window.JournalAccount.sync(bundle);state=mergedBundle.__bundle?.journal||mergedBundle;await window.Gong8ClozeSync?.restore?.(mergedBundle.__bundle?.gong8||{});window.WordLink?.restorePersonal?.(mergedBundle.__bundle?.wordlink||{});await persistence.save(state);updateSummary();refreshFamilyFilters();setViewUI();window.JournalAccountStatus?.set?.("已同步");}catch(error){console.warn("登录后同步未完成",error);toast("登录成功，但云端学习记录同步失败，请稍后重试");}});
 
+  setInterval(async()=>{if(!window.JournalAccount?.isSignedIn())return;try{const bundle={__bundle:{journal:state,gong8:await window.Gong8ClozeSync?.snapshot?.()||{},wordlink:await window.WordLink?.snapshot?.()||{}}};const cloud=await window.JournalAccount.sync(bundle);const next=cloud.__bundle?.journal||cloud;if(JSON.stringify(next.attempts)!==JSON.stringify(state.attempts)){state=next;await persistence.save(state);updateSummary();refreshFamilyFilters();setViewUI();}}catch(error){console.warn("定时同步失败",error);}},30000);
   let toastTimer;
   function toast(s){const el=$('toast');el.textContent=s;el.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('visible'),3800);}
   let summaryDirty=true,familyFiltersDirty=true;
@@ -1857,6 +1858,8 @@
   }
   window.addEventListener('beforeunload',e=>{const s=persistence.getStatus();if(s.dirty||s.pending){e.preventDefault();e.returnValue='';}});
 })();
+
+
 
 
 
